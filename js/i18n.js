@@ -85,8 +85,20 @@ const I18n = (function () {
           btn.classList.remove('active');
         }
       });
+      document.querySelectorAll('.lang-select-dropdown, #langSelectDropdown').forEach(sel => {
+        sel.value = currentLang;
+      });
     }
   };
 })();
+
+// Global change listener for dropdown selector
+if (typeof $ !== 'undefined') {
+  $(document).on('change', '.lang-select-dropdown, #langSelectDropdown', function () {
+    if (window.PedalPalI18n) {
+      PedalPalI18n.setLanguage($(this).val());
+    }
+  });
+}
 
 window.PedalPalI18n = I18n;

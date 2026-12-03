@@ -4,199 +4,384 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Owner Dashboard | PedalPal Partner Hub Pune</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/responsive.css">
   <link rel="stylesheet" href="../css/owner.css">
 </head>
-<body class="bg-light">
+<body class="owner-portal-body d-flex flex-column min-vh-100">
 
   <!-- TOP NAVBAR -->
-  <nav class="navbar navbar-expand-lg bg-white sticky-top py-2 border-bottom">
-    <div class="container-fluid px-lg-4">
-      <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
-        <span class="brand-badge bg-primary text-white"><i class="bi bi-shield-check"></i></span>
-        <span class="brand-text">PEDAL<span class="text-primary">PAL</span> <span class="badge bg-primary-subtle text-primary fs-6 fw-normal ms-1">Owner Hub</span></span>
-      </a>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav me-auto ms-4 mb-2 mb-lg-0 gap-1">
-          <li class="nav-item"><a class="nav-link active fw-bold text-primary" href="owner-dashboard.html"><i class="bi bi-speedometer2 me-1"></i> Dashboard</a></li>
-          <li class="nav-item"><a class="nav-link" href="owner-bikes.html"><i class="bi bi-bicycle me-1"></i> My Bikes</a></li>
-          <li class="nav-item"><a class="nav-link" href="add-bike.html"><i class="bi bi-plus-circle me-1"></i> Add New Bike</a></li>
-          <li class="nav-item"><a class="nav-link" href="owner-bookings.html"><i class="bi bi-inbox me-1"></i> Rental Requests</a></li>
-          <li class="nav-item"><a class="nav-link" href="owner-earnings.html"><i class="bi bi-cash-stack me-1"></i> Earnings & Payouts</a></li>
-        </ul>
-        <div class="d-flex align-items-center gap-2">
-          <div class="dropdown">
-            <button class="btn btn-sm btn-outline-secondary dropdown-toggle d-flex align-items-center gap-1" type="button" data-bs-toggle="dropdown">
-              <i class="bi bi-translate"></i> <span id="currentLangLabel">English</span>
-            </button>
-            <ul class="dropdown-menu dropdown-menu-end shadow-sm">
-              <li><button class="dropdown-item lang-btn" data-lang="en">English (English)</button></li>
-              <li><button class="dropdown-item lang-btn" data-lang="hi">हिंदी (Hindi)</button></li>
-              <li><button class="dropdown-item lang-btn" data-lang="mr">मराठी (Marathi)</button></li>
-            </ul>
-          </div>
-          <div class="dropdown">
-            <button class="btn btn-sm btn-light border dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown">
-              <img src="../images/avatars/user-suresh.svg" alt="User" class="nav-user-avatar" id="navUserAvatar">
-              <span class="d-none d-md-inline fw-semibold small" id="navUserName">Suresh D.</span>
-            </button>
-            <ul class="dropdown-menu dropdown-menu-end shadow-sm">
-              <li><a class="dropdown-item" href="owner-dashboard.html"><i class="bi bi-speedometer2 me-2"></i>Owner Hub</a></li>
-              <li><a class="dropdown-item" href="owner-bikes.html"><i class="bi bi-bicycle me-2"></i>My Listed Bikes</a></li>
-              <li><a class="dropdown-item" href="owner-earnings.html"><i class="bi bi-cash me-2"></i>Payouts</a></li>
-              <li><hr class="dropdown-divider"></li>
-              <li><button class="dropdown-item text-danger" id="navLogoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Sign Out</button></li>
-            </ul>
-          </div>
+  <header class="site-header owner-portal-header">
+    <div class="container-fluid px-lg-4 d-flex align-items-center justify-content-between py-2 flex-wrap gap-2">
+      <a href="owner-dashboard.html" class="brand-wrapper text-decoration-none">
+        <div class="brand-logo-circle">
+          <img src="../images/icons/brand-logo.png" alt="PedalPal Logo" width="36" height="36">
         </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- DASHBOARD HEADER -->
-  <header class="bg-white border-bottom py-4">
-    <div class="container-fluid px-lg-4">
-      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
         <div>
-          <h2 class="fw-bold mb-1">Namaste, <span id="ownerWelcomeName" class="text-primary">Suresh</span>!</h2>
-          <p class="text-muted mb-0">Here is how your two-wheeler rental fleet in Pune is performing today.</p>
+          <div class="brand-name">
+            <span class="brand-pedal text-dark">Pedal</span><span class="brand-pal">Pal</span>
+          </div>
+          <div class="brand-tagline d-none d-sm-block text-muted">Host Partner Hub &bull; Pune</div>
         </div>
-        <div class="d-flex gap-2">
-          <a href="add-bike.html" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i> List New Bike</a>
-          <a href="owner-earnings.html" class="btn btn-outline-secondary"><i class="bi bi-bank me-1"></i> Bank Payouts</a>
+      </a>
+      <nav class="d-none d-lg-flex align-items-center gap-1 desktop-nav-links">
+        <a href="owner-dashboard.html" class="nav-menu-link active">Home</a>
+        <a href="owner-bikes.html" class="nav-menu-link">My Bikes</a>
+        <a href="add-bike.html" class="nav-menu-link">Add Bike</a>
+        <a href="owner-bookings.html" class="nav-menu-link">Rental Requests</a>
+        <a href="owner-earnings.html" class="nav-menu-link">Earnings</a>
+      </nav>
+      <div class="d-flex align-items-center gap-2 gap-md-3">
+        <div class="lang-select-wrapper">
+          <select class="form-select form-select-sm lang-select-dropdown" id="langSelectDropdown" aria-label="Select Language">
+            <option value="en" selected>English</option>
+            <option value="mr">मराठी</option>
+          </select>
+        </div>
+        <div class="dropdown" id="navUserDropdownArea">
+          <button class="nav-user-btn dropdown-toggle border" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <img src="../images/avatars/user-suresh.jpg" alt="Suresh D." class="nav-user-avatar-img" id="navTopAvatar">
+            <div class="nav-user-info-stack d-none d-sm-flex">
+              <span class="nav-user-name-title" id="navUserName">Suresh D.</span>
+              <span class="nav-user-subtext"><span class="role-dot dot-owner"></span>Fleet Host</span>
+            </div>
+            <i class="bi bi-chevron-down nav-user-chevron"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow-lg rounded-4 p-2 border-0">
+            <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="owner-dashboard.html"><i class="bi bi-speedometer2 me-2 text-warning"></i>Owner Dashboard</a></li>
+            <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="owner-profile.html"><i class="bi bi-person-badge-fill me-2 text-amber"></i>Host Profile &amp; KYC</a></li>
+            <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="owner-bikes.html"><i class="bi bi-bicycle me-2 text-teal"></i>My Listed Bikes</a></li>
+            <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="owner-earnings.html"><i class="bi bi-wallet2 me-2 text-success"></i>Payouts &amp; Bank</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><button class="dropdown-item rounded-3 py-2 text-danger fw-bold" id="navLogoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Sign Out</button></li>
+          </ul>
         </div>
       </div>
     </div>
   </header>
 
+  <!-- DASHBOARD WARM HEADER -->
+  <div class="owner-welcome-banner">
+    <div class="container-fluid px-lg-4">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+          <span class="owner-role-pill mb-2">
+            <i class="bi bi-shield-fill-check"></i> VERIFIED PUNE FLEET HOST
+          </span>
+          <h2 class="fw-bold mb-1 text-dark">
+            Namaste, <span id="ownerWelcomeName" class="text-amber-dark">Suresh</span>!
+          </h2>
+          <p class="text-muted mb-0 d-flex align-items-center flex-wrap gap-2">
+            <span>Here is how your two-wheeler rental fleet in Pune is performing today.</span>
+            <span class="small text-muted"><span class="live-dot-amber me-1"></span>Live Fleet Updates</span>
+          </p>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+          <a href="add-bike.html" class="btn btn-host-accent">
+            <i class="bi bi-plus-lg me-1"></i> List New Bike
+          </a>
+          <a href="owner-earnings.html" class="btn btn-host-outline">
+            <i class="bi bi-wallet2 me-1"></i> Bank Payouts
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MAIN BODY -->
-  <main class="container-fluid px-lg-4 py-4">
+  <main class="container-fluid px-lg-4 py-4 flex-grow-1">
     <!-- STAT CARDS ROW -->
     <div class="row g-3 mb-4">
+      <!-- 1. Total Fleet -->
       <div class="col-6 col-md-4 col-xl-2">
-        <div class="stat-card-custom p-3 bg-white rounded-4 border">
+        <div class="owner-stat-card">
           <div class="d-flex justify-content-between align-items-center mb-2">
-            <span class="text-muted small fw-semibold">Total Bikes</span>
-            <i class="bi bi-bicycle text-primary fs-5"></i>
+            <span class="stat-label">Total Fleet</span>
+            <div class="owner-stat-icon-bubble" style="background: rgba(217, 119, 6, 0.1); color: #d97706;">
+              <i class="bi bi-bicycle"></i>
+            </div>
           </div>
-          <h3 class="fw-bold mb-0" id="ownerTotalBikes">3</h3>
-          <small class="text-success"><i class="bi bi-check2"></i> Registered</small>
+          <div>
+            <div class="stat-value text-dark" id="ownerTotalBikes">1</div>
+            <span class="badge bg-success-subtle text-success" style="font-size: 0.7rem; padding: 2px 7px;">
+              <i class="bi bi-check2 me-1"></i>Registered
+            </span>
+          </div>
         </div>
       </div>
+
+      <!-- 2. Active Listings -->
       <div class="col-6 col-md-4 col-xl-2">
-        <div class="stat-card-custom p-3 bg-white rounded-4 border">
+        <div class="owner-stat-card">
           <div class="d-flex justify-content-between align-items-center mb-2">
-            <span class="text-muted small fw-semibold">Active Listings</span>
-            <i class="bi bi-broadcast text-success fs-5"></i>
+            <span class="stat-label">Active Listings</span>
+            <div class="owner-stat-icon-bubble" style="background: rgba(13, 148, 136, 0.1); color: #0d9488;">
+              <i class="bi bi-broadcast"></i>
+            </div>
           </div>
-          <h3 class="fw-bold mb-0 text-success" id="ownerActiveBikes">3</h3>
-          <small class="text-muted">Live on Search</small>
+          <div>
+            <div class="stat-value text-dark" id="ownerActiveBikes">1</div>
+            <span class="badge bg-light text-secondary border" style="font-size: 0.7rem; padding: 2px 7px;">
+              Live on Catalog
+            </span>
+          </div>
         </div>
       </div>
+
+      <!-- 3. New Requests (Needs Decision) -->
       <div class="col-6 col-md-4 col-xl-2">
-        <div class="stat-card-custom p-3 bg-white rounded-4 border border-warning">
+        <div class="owner-stat-card" style="border-color: rgba(217, 119, 6, 0.35); background: #fffdf9;">
           <div class="d-flex justify-content-between align-items-center mb-2">
-            <span class="text-muted small fw-semibold">New Requests</span>
-            <i class="bi bi-bell-fill text-warning fs-5"></i>
+            <span class="stat-label text-amber-dark">New Requests</span>
+            <div class="owner-stat-icon-bubble" style="background: #fef3c7; color: #b45309;">
+              <i class="bi bi-bell-fill"></i>
+            </div>
           </div>
-          <h3 class="fw-bold mb-0 text-warning" id="ownerPendingReqs">1</h3>
-          <small class="text-danger fw-semibold">Needs Decision</small>
+          <div>
+            <div class="stat-value text-amber-dark" id="ownerPendingReqs">1</div>
+            <span class="badge badge-alert-decision" style="font-size: 0.7rem; padding: 2px 7px;">
+              <i class="bi bi-exclamation-circle me-1"></i>Needs Decision
+            </span>
+          </div>
         </div>
       </div>
+
+      <!-- 4. Accepted Trips -->
       <div class="col-6 col-md-4 col-xl-2">
-        <div class="stat-card-custom p-3 bg-white rounded-4 border">
+        <div class="owner-stat-card">
           <div class="d-flex justify-content-between align-items-center mb-2">
-            <span class="text-muted small fw-semibold">Accepted Trips</span>
-            <i class="bi bi-calendar-check text-info fs-5"></i>
+            <span class="stat-label">Accepted Trips</span>
+            <div class="owner-stat-icon-bubble" style="background: rgba(99, 102, 241, 0.1); color: #4f46e5;">
+              <i class="bi bi-calendar-check"></i>
+            </div>
           </div>
-          <h3 class="fw-bold mb-0 text-info" id="ownerAcceptedBookings">2</h3>
-          <small class="text-muted">Upcoming / Live</small>
+          <div>
+            <div class="stat-value text-dark" id="ownerAcceptedBookings">0</div>
+            <span class="badge bg-light text-secondary border" style="font-size: 0.7rem; padding: 2px 7px;">
+              Upcoming / Live
+            </span>
+          </div>
         </div>
       </div>
+
+      <!-- 5. Gross Rental Earnings (Executive Ledger Card) -->
       <div class="col-12 col-md-8 col-xl-4">
-        <div class="stat-card-custom p-3 bg-primary text-white rounded-4 shadow-sm">
-          <div class="d-flex justify-content-between align-items-center mb-2">
-            <span class="small opacity-75">Gross Rental Earnings</span>
-            <i class="bi bi-wallet2 fs-5"></i>
+        <div class="owner-earnings-card">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <span class="earnings-badge-pill">
+              <i class="bi bi-shield-check"></i> Verified Ledger
+            </span>
+            <div class="owner-stat-icon-bubble" style="background: rgba(245, 158, 11, 0.2); color: #fcd34d;">
+              <i class="bi bi-wallet2"></i>
+            </div>
           </div>
-          <h2 class="fw-bold mb-0" id="ownerTotalEarnings">₹45,290</h2>
-          <small class="opacity-75">Next auto-deposit: Monday 10:00 AM</small>
+          <div>
+            <small class="text-white-50 d-block text-uppercase fw-semibold" style="font-size: 0.7rem; letter-spacing: 0.04em;">Gross Rental Earnings</small>
+            <div class="stat-value text-white mb-1" id="ownerTotalEarnings">&#8377;42,500</div>
+          </div>
+          <div class="pt-1.5 border-top border-secondary border-opacity-25 d-flex align-items-center justify-content-between">
+            <small class="text-white-50" style="font-size: 0.75rem;">
+              <i class="bi bi-clock-history text-warning me-1"></i>Auto-deposit: Monday 10:00 AM
+            </small>
+            <a href="owner-earnings.html" class="small text-warning text-decoration-none fw-bold" style="font-size: 0.78rem;">
+              Ledger &rarr;
+            </a>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- PENDING REQUESTS SECTION -->
+    <!-- PENDING REQUESTS & HOST SIDEBAR -->
     <div class="row">
+      <!-- Left: Pending Requests Container -->
       <div class="col-12 col-lg-8 mb-4">
-        <div class="card-pal p-4 bg-white border">
-          <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="pedal-card p-4 bg-white border shadow-xs" style="border-color: var(--host-warm-border) !important;">
+          <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
             <div>
-              <h5 class="fw-bold mb-0"><i class="bi bi-bell-fill text-warning me-2"></i>Pending Rental Requests</h5>
-              <small class="text-muted">Accept requests quickly to maintain your 5-star owner response rating.</small>
+              <h5 class="fw-bold mb-1 text-dark d-flex align-items-center gap-2">
+                <i class="bi bi-inbox-fill text-amber fs-5"></i> Pending Rental Requests
+              </h5>
+              <small class="text-muted">Accept requests quickly to maintain your 5-star host rating in Pune.</small>
             </div>
-            <a href="owner-bookings.html" class="small text-decoration-none fw-semibold">View All Requests &rarr;</a>
+            <a href="owner-bookings.html" class="small text-amber-dark text-decoration-none fw-bold">View All Requests &rarr;</a>
           </div>
 
           <div id="ownerRecentRequestsList">
             <!-- Dynamically populated by js/owner.js -->
           </div>
         </div>
+
+        <!-- Active Handover Schedule Card (Fills Left Side) -->
+        <div class="pedal-card p-4 bg-white border shadow-xs mt-4" style="border-color: var(--host-warm-border) !important;">
+          <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+            <div>
+              <h5 class="fw-bold mb-1 text-dark d-flex align-items-center gap-2">
+                <i class="bi bi-clock-history text-teal fs-5"></i> Today's Handover &amp; Return Schedule
+              </h5>
+              <small class="text-muted">Track upcoming vehicle pickups, returns, and key exchange in Pune.</small>
+            </div>
+            <a href="owner-bikes.html" class="small text-teal text-decoration-none fw-bold">Manage All Bikes &rarr;</a>
+          </div>
+
+          <div class="p-3 bg-light rounded-3 border d-flex align-items-center justify-content-between flex-wrap gap-3">
+            <div class="d-flex align-items-center gap-3">
+              <img src="../images/bikes/honda-activa-6g-1.jpg" alt="Honda Activa 6G" width="60" height="46" class="rounded-3 shadow-xs" style="object-fit: cover;">
+              <div>
+                <div class="d-flex align-items-center gap-2">
+                  <h6 class="fw-bold mb-0 text-dark">Honda Activa 6G Standard</h6>
+                  <span class="badge bg-success-subtle text-success small">Catalog Active</span>
+                </div>
+                <small class="text-muted">Locality: <strong>Kothrud Hub (MIT Pune)</strong> &bull; Registration: MH12-2024-ACT</small>
+              </div>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <span class="badge bg-white border text-secondary px-3 py-2 fw-semibold">
+                <i class="bi bi-geo-alt text-teal me-1"></i>Free Doorstep Handover
+              </span>
+              <a href="owner-bikes.html" class="btn btn-sm btn-outline-secondary px-3 py-1.5 fw-semibold">
+                Vehicle Specs
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <!-- OWNER SAFETY & QUICK ACTIONS -->
+      <!-- Right: Host Status & Quick Shortcuts -->
       <div class="col-12 col-lg-4 mb-4">
-        <div class="card-pal p-4 bg-white border mb-4">
-          <h6 class="fw-bold mb-3"><i class="bi bi-shield-check text-success me-2"></i>Verified Owner Status</h6>
-          <div class="d-flex align-items-center gap-3 p-3 bg-light rounded-3 mb-3">
-            <span class="fs-1 text-success"><i class="bi bi-patch-check-fill"></i></span>
+        <!-- Verified Owner Status -->
+        <div class="pedal-card p-4 bg-white border shadow-xs mb-4" style="border-color: var(--host-warm-border) !important;">
+          <h6 class="fw-bold mb-3 text-dark d-flex align-items-center gap-2">
+            <i class="bi bi-shield-check text-success fs-5"></i> Verified Owner Status
+          </h6>
+          <div class="host-verified-box mb-3 d-flex align-items-center gap-3">
+            <span class="fs-1 text-success">
+              <i class="bi bi-patch-check-fill"></i>
+            </span>
             <div>
-              <h6 class="fw-bold mb-0">Verified Pune Partner</h6>
-              <small class="text-muted">RC books & KYC documents verified by PedalPal Admin.</small>
+              <h6 class="fw-bold mb-0 text-dark">Verified Pune Partner</h6>
+              <small class="text-muted">RC books &amp; KYC verified by PedalPal.</small>
             </div>
           </div>
           <ul class="list-unstyled small text-muted mb-0">
-            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>100% Zero-Downtime Insurance</li>
-            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Security Deposit Pre-Authorized</li>
-            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Direct UPI & Bank Settlements</li>
+            <li class="mb-2 d-flex align-items-center">
+              <i class="bi bi-check-circle-fill text-success me-2 fs-6"></i> Comprehensive Vehicle Damage Insurance
+            </li>
+            <li class="mb-2 d-flex align-items-center">
+              <i class="bi bi-check-circle-fill text-success me-2 fs-6"></i> Customer Security Deposit Pre-Authorized
+            </li>
+            <li class="d-flex align-items-center">
+              <i class="bi bi-check-circle-fill text-success me-2 fs-6"></i> Direct UPI &amp; Bank Account Settlements
+            </li>
           </ul>
         </div>
 
-        <div class="card-pal p-4 bg-white border">
-          <h6 class="fw-bold mb-3">Quick Owner Shortcuts</h6>
+        <!-- Host Quick Shortcuts -->
+        <div class="pedal-card p-4 bg-white border shadow-xs" style="border-color: var(--host-warm-border) !important;">
+          <h6 class="fw-bold mb-3 text-dark d-flex align-items-center gap-2">
+            <i class="bi bi-lightning-charge-fill text-amber fs-5"></i> Host Quick Shortcuts
+          </h6>
           <div class="d-grid gap-2">
-            <a href="add-bike.html" class="btn btn-outline-primary text-start"><i class="bi bi-plus-circle me-2"></i>List Another Scooter / Motorcycle</a>
-            <a href="owner-bikes.html" class="btn btn-outline-secondary text-start"><i class="bi bi-toggle-on me-2"></i>Toggle Available Status</a>
-            <a href="owner-earnings.html" class="btn btn-outline-secondary text-start"><i class="bi bi-download me-2"></i>Download GST Invoices</a>
+            <a href="add-bike.html" class="host-shortcut-btn">
+              <span><i class="bi bi-plus-circle text-amber me-2"></i>List Another Scooter / Motorcycle</span>
+              <i class="bi bi-chevron-right text-muted small"></i>
+            </a>
+            <a href="owner-bikes.html" class="host-shortcut-btn">
+              <span><i class="bi bi-toggles text-teal me-2"></i>Toggle Available Fleet Status</span>
+              <i class="bi bi-chevron-right text-muted small"></i>
+            </a>
+            <a href="owner-earnings.html" class="host-shortcut-btn">
+              <span><i class="bi bi-file-earmark-arrow-down text-indigo me-2"></i>Download GST Invoices &amp; Reports</span>
+              <i class="bi bi-chevron-right text-muted small"></i>
+            </a>
           </div>
         </div>
       </div>
     </div>
+
   </main>
 
-  <!-- FOOTER -->
-  <footer class="bg-white border-top py-3 text-center text-muted small mt-auto">
+  <!-- UPGRADED HOST PORTAL FOOTER -->
+  <footer class="site-footer">
     <div class="container-fluid px-lg-4">
-      &copy; 2026 PedalPal Owner Partner Hub Pune. All customer bookings are backed by platform security deposits.
+      <div class="row g-4 justify-content-between">
+        <div class="col-12 col-md-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <div class="brand-logo-circle" style="width: 34px; height: 34px;">
+              <img src="../images/icons/brand-logo.png" alt="PedalPal Logo" width="28" height="28">
+            </div>
+            <span class="fs-4 fw-bold text-white"><span class="brand-pedal text-white">Pedal</span><span class="brand-pal">Pal</span></span>
+            <span class="badge bg-amber-subtle text-amber fw-bold ms-2" style="font-size: 0.7rem;">HOST HUB</span>
+          </div>
+          <p class="text-light mb-3" style="font-size: 0.92rem; line-height: 1.6;">
+            PedalPal Pune Host Partner Network. Empowering vehicle owners to earn safely with pre-verified Pune riders and automated payouts.
+          </p>
+          <div class="footer-loc-line small" style="color: #cbd5e1;">
+            <i class="bi bi-geo-alt text-teal me-1"></i> Pune Municipal Corporation (PMC) &amp; PCMC Limits
+          </div>
+        </div>
+
+        <div class="col-6 col-md-2">
+          <h5 class="footer-heading">Host Navigation</h5>
+          <a href="owner-dashboard.html" class="footer-link">Dashboard Home</a>
+          <a href="owner-bikes.html" class="footer-link">My Fleet</a>
+          <a href="add-bike.html" class="footer-link">Add Two-Wheeler</a>
+          <a href="owner-bookings.html" class="footer-link">Rental Requests</a>
+          <a href="owner-earnings.html" class="footer-link">Payout Ledger</a>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <h5 class="footer-heading">Host Safety &amp; Shield</h5>
+          <a href="javascript:void(0)" class="footer-link">&#8377;50,000 Asset Protection</a>
+          <a href="javascript:void(0)" class="footer-link">Digital KYC &amp; Verification</a>
+          <a href="javascript:void(0)" class="footer-link">Doorstep Handover Rules</a>
+          <a href="javascript:void(0)" class="footer-link">Pune Traffic Challan Policy</a>
+          <a href="javascript:void(0)" class="footer-link">Emergency Breakdown SOS</a>
+        </div>
+
+        <div class="col-12 col-md-3">
+          <h5 class="footer-heading">Pune Fleet Support</h5>
+          <div class="p-3 rounded-3 border border-secondary" style="background: rgba(255, 255, 255, 0.04);">
+            <div class="d-flex align-items-center gap-2 mb-2 text-warning fw-bold">
+              <i class="bi bi-telephone-fill"></i>
+              <span>1800-200-PEDAL (Ext. 2)</span>
+            </div>
+            <small class="text-white-50 d-block mb-2">Dedicated Host Support: 8 AM &ndash; 10 PM, 7 Days a Week</small>
+            <div class="small text-white-50">
+              <i class="bi bi-envelope text-teal me-1"></i> hosts@pedalpal.in
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom text-center mt-4 pt-3 border-top border-secondary border-opacity-25 d-flex flex-column flex-md-row align-items-center justify-content-between text-muted small">
+        <span>&copy; 2026 PedalPal Host Network. Academic College Demonstration Project.</span>
+        <div class="d-flex gap-3 mt-2 mt-md-0">
+          <a href="../index.html" class="text-decoration-none text-white-50">Customer Site</a>
+          <span class="text-white-25">&bull;</span>
+          <span class="text-white-50">Pune Hubs: Kothrud &bull; Baner &bull; Hinjewadi &bull; Viman Nagar</span>
+        </div>
+      </div>
     </div>
   </footer>
 
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/storage.js"></script>
   <script src="../js/auth.js"></script>
   <script src="../js/i18n.js"></script>
   <script src="../js/notifications.js"></script>
   <script src="../js/owner.js"></script>
   <script src="../js/app.js"></script>
+
   <script>
-    $(document).ready(function () {
+    $(document).ready(async function () {
+      if (window.PedalPalStorage && PedalPalStorage.init) {
+        await PedalPalStorage.init();
+      }
       if (!PedalPalAuth.requireAuth(['owner', 'admin'])) return;
       PedalPalOwner.initDashboard();
     });

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fleet Moderation & Approvals | PedalPal Admin</title>
+  <title>Fleet Moderation &amp; Vehicle Approvals | PedalPal Pune Admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
@@ -14,83 +14,365 @@
   <link rel="stylesheet" href="../css/responsive.css">
   <link rel="stylesheet" href="../css/admin.css">
 </head>
-<body class="bg-light">
+<body class="admin-body">
 
-  <!-- TOP ADMIN NAVBAR -->
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top py-2 border-bottom border-secondary">
-    <div class="container-fluid px-lg-4">
-      <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
-        <span class="brand-badge bg-danger text-white"><i class="bi bi-gear-fill"></i></span>
-        <span class="brand-text text-white">PEDAL<span class="text-teal">PAL</span> <span class="badge bg-secondary fs-6 fw-normal ms-1">Operations Admin</span></span>
-      </a>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav me-auto ms-4 mb-2 mb-lg-0 gap-1">
-          <li class="nav-item"><a class="nav-link text-white-50" href="admin-dashboard.html"><i class="bi bi-speedometer2 me-1"></i> Executive Overview</a></li>
-          <li class="nav-item"><a class="nav-link text-white-50" href="admin-customers.html"><i class="bi bi-people me-1"></i> Customers</a></li>
-          <li class="nav-item"><a class="nav-link text-white-50" href="admin-owners.html"><i class="bi bi-person-badge me-1"></i> Owners & RC</a></li>
-          <li class="nav-item"><a class="nav-link active fw-bold text-white" href="admin-bikes.html"><i class="bi bi-bicycle me-1"></i> Fleet Moderation</a></li>
-          <li class="nav-item"><a class="nav-link text-white-50" href="admin-bookings.html"><i class="bi bi-receipt me-1"></i> Bookings Audit</a></li>
-          <li class="nav-item"><a class="nav-link text-white-50" href="admin-reports.html"><i class="bi bi-graph-up me-1"></i> Analytics & Revenue</a></li>
-        </ul>
+  <!-- TOP ADMIN NAVBAR (WARM EXECUTIVE PALETTE) -->
+  <nav class="navbar navbar-expand-xl admin-navbar sticky-top">
+    <div class="container-fluid px-lg-4 d-flex align-items-center justify-content-between">
+      <!-- Brand Lockup -->
+      <a class="admin-brand-link" href="admin-dashboard.html">
+        <div class="admin-brand-icon-box">
+          <i class="bi bi-shield-check"></i>
+        </div>
         <div class="d-flex align-items-center gap-2">
-          <a href="admin-dashboard.html" class="btn btn-sm btn-outline-light">&larr; Back to Overview</a>
+          <span class="admin-brand-title">PEDAL<span>PAL</span></span>
+          <span class="admin-brand-pill">ADMIN OPS</span>
+        </div>
+      </a>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#adminNavbarNav" aria-controls="adminNavbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list fs-3 text-dark"></i>
+      </button>
+
+      <!-- Center Navigation Links -->
+      <div class="collapse navbar-collapse" id="adminNavbarNav">
+        <ul class="admin-nav-list ms-xl-3 me-auto">
+          <li>
+            <a class="admin-nav-link" href="admin-dashboard.html">
+              <i class="bi bi-speedometer2"></i> Overview
+            </a>
+          </li>
+          <li>
+            <a class="admin-nav-link" href="admin-customers.html">
+              <i class="bi bi-people"></i> Customers
+            </a>
+          </li>
+          <li>
+            <a class="admin-nav-link" href="admin-owners.html">
+              <i class="bi bi-person-badge"></i> Hosts
+            </a>
+          </li>
+          <li>
+            <a class="admin-nav-link active" href="admin-bikes.html">
+              <i class="bi bi-bicycle"></i> Bikes
+              <span class="admin-nav-badge ms-1" id="statBikePending">0</span>
+            </a>
+          </li>
+          <li>
+            <a class="admin-nav-link" href="admin-bookings.html">
+              <i class="bi bi-receipt"></i> Bookings
+            </a>
+          </li>
+          <li>
+            <a class="admin-nav-link" href="admin-reports.html">
+              <i class="bi bi-graph-up"></i> Analytics
+            </a>
+          </li>
+        </ul>
+
+        <!-- Right Side Controls -->
+        <div class="admin-nav-right pt-2 pt-xl-0">
+          <div class="admin-dispatch-pulse d-none d-lg-inline-flex">
+            <span class="pulse-dot"></span>
+            <span>Pune Dispatch: <strong>Active</strong></span>
+          </div>
+
+          <div class="dropdown">
+            <button class="nav-user-btn dropdown-toggle border" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <img src="../images/avatars/default-user.svg" alt="Priya Deshmukh" class="nav-user-avatar-img" id="navTopAvatar" onerror="this.src='../images/avatars/default-user.svg'">
+              <div class="nav-user-info-stack d-none d-sm-flex">
+                <span class="nav-user-name-title" id="navUserName">Priya D.</span>
+                <span class="nav-user-subtext"><span class="role-dot dot-admin"></span>Platform Admin</span>
+              </div>
+              <i class="bi bi-chevron-down nav-user-chevron"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-lg rounded-4 p-2 border-0">
+              <li>
+                <div class="px-3 py-2 border-bottom mb-1">
+                  <div class="fw-bold text-dark">Priya Deshmukh</div>
+                  <div class="text-muted small" style="font-size: 0.76rem;">admin@pedalpal.in • Operations Admin</div>
+                </div>
+              </li>
+              <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="admin-dashboard.html"><i class="bi bi-speedometer2 me-2" style="color: var(--admin-accent);"></i>Operations Center</a></li>
+              <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="admin-reports.html"><i class="bi bi-file-earmark-bar-graph me-2 text-primary"></i>Faculty Review Reports</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><button class="dropdown-item rounded-3 py-2 text-danger fw-bold" id="navLogoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Sign Out</button></li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
   </nav>
 
-  <!-- HEADER -->
-  <header class="bg-white border-bottom py-4">
+  <!-- WARM EXECUTIVE HEADER BANNER -->
+  <header class="admin-welcome-banner">
     <div class="container-fluid px-lg-4">
-      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
         <div>
-          <h2 class="fw-bold mb-1">Fleet Moderation & Approvals</h2>
-          <p class="text-muted mb-0">Approve new owner listings, verify safety compliance, or remove outdated two-wheelers.</p>
+          <span class="admin-role-badge mb-1">
+            <i class="bi bi-shield-check"></i> PUNE TWO-WHEELER CATALOG • FLEET MODERATION &amp; RC VERIFICATION
+          </span>
+          <h1 class="admin-header-title">
+            Fleet Moderation <span class="text-bronze">&amp; Vehicle Approvals</span>
+          </h1>
+          <p class="admin-header-subtitle">
+            Approve host vehicle listings, verify Pune RTO commercial compliance, manage rental tariffs, and inspect fleet safety.
+          </p>
         </div>
-        <div>
-          <select class="form-select" id="adminBikeCatFilter" style="min-width: 200px;">
-            <option value="all">All Categories</option>
-            <option value="Petrol Scooters">Petrol Scooters</option>
-            <option value="Motorcycles">Motorcycles</option>
-            <option value="Electric Scooters">Electric Scooters</option>
-            <option value="Electric Bikes">Electric Bikes</option>
-          </select>
+        <div class="d-flex align-items-center flex-wrap gap-2">
+          <a href="admin-dashboard.html" class="btn btn-admin-outline">
+            <i class="bi bi-arrow-left me-1"></i> Back to Overview
+          </a>
+          <button class="btn btn-admin-primary" onclick="PedalPalNotifications.showToast('Exporting Fleet Catalog Data (CSV)...', 'info')">
+            <i class="bi bi-download me-1"></i> Export Fleet CSV
+          </button>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- BIKE TABLE -->
-  <main class="container-fluid px-lg-4 py-4">
-    <div class="pedal-card bg-white p-4">
+  <!-- MAIN OPERATIONS CONTENT -->
+  <main class="container-fluid px-lg-4 py-4 flex-grow-1">
+
+    <!-- 1. SUMMARY STAT METRIC TILES -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3">
+        <div class="admin-kpi-card">
+          <div class="kpi-header">
+            <div>
+              <div class="kpi-title">Total Registered Fleet</div>
+              <div class="kpi-value" id="statBikeTotal">22</div>
+            </div>
+            <div class="kpi-icon-wrap">
+              <i class="bi bi-bicycle"></i>
+            </div>
+          </div>
+          <div class="kpi-footer trend-up">
+            <i class="bi bi-check2-circle"></i> Pune City Hubs
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <div class="admin-kpi-card">
+          <div class="kpi-header">
+            <div>
+              <div class="kpi-title">Approved &amp; Live</div>
+              <div class="kpi-value text-success" id="statBikeApproved">22</div>
+            </div>
+            <div class="kpi-icon-wrap">
+              <i class="bi bi-check-circle-fill"></i>
+            </div>
+          </div>
+          <div class="kpi-footer trend-up">
+            <i class="bi bi-broadcast"></i> Search Catalog Active
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <div class="admin-kpi-card">
+          <div class="kpi-header">
+            <div>
+              <div class="kpi-title">Electric Fleet (EVs)</div>
+              <div class="kpi-value text-success" id="statBikeEV">6</div>
+            </div>
+            <div class="kpi-icon-wrap">
+              <i class="bi bi-lightning-charge-fill"></i>
+            </div>
+          </div>
+          <div class="kpi-footer">
+            <i class="bi bi-battery-charging text-muted"></i> Ather, Ola, Revolt
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <div class="admin-kpi-card">
+          <div class="kpi-header">
+            <div>
+              <div class="kpi-title">Average Daily Tariff</div>
+              <div class="kpi-value" id="statBikeAvgPrice">₹412</div>
+            </div>
+            <div class="kpi-icon-wrap">
+              <i class="bi bi-tag-fill"></i>
+            </div>
+          </div>
+          <div class="kpi-footer">
+            <i class="bi bi-cash-stack text-muted"></i> Pune Market Benchmark
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. FLEET DIRECTORY CARD & FILTERS -->
+    <div class="admin-card">
+      <div class="admin-card-header">
+        <div>
+          <h3 class="admin-card-title">
+            <i class="bi bi-sliders"></i> Pune Fleet Moderation &amp; Quality Control
+          </h3>
+          <p class="admin-card-subtitle">
+            Showing <strong id="bikeFilteredCount">22</strong> two-wheeler listings registered by Pune host partners.
+          </p>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="d-flex align-items-center flex-wrap gap-2">
+          <div class="admin-pill-group">
+            <button class="admin-pill-btn bike-approval-filter-btn active" data-status="all" type="button">All Listings</button>
+            <button class="admin-pill-btn bike-approval-filter-btn" data-status="approved" type="button">Approved Live</button>
+            <button class="admin-pill-btn bike-approval-filter-btn" data-status="pending" type="button">Pending Moderation</button>
+          </div>
+
+          <select class="form-select form-select-sm" id="adminBikeCatFilter" style="width: auto; min-width: 160px; border-color: var(--admin-border); font-size: 0.8rem; font-weight: 600; color: var(--admin-text-main);">
+            <option value="all" selected>All Categories</option>
+            <option value="Scooters">Scooters</option>
+            <option value="Electric Scooters">Electric Scooters</option>
+            <option value="Motorcycles">Motorcycles</option>
+            <option value="Electric Bikes">Electric Bikes</option>
+          </select>
+
+          <select class="form-select form-select-sm" id="adminBikeLocationFilter" style="width: auto; min-width: 160px; border-color: var(--admin-border); font-size: 0.8rem; font-weight: 600; color: var(--admin-text-main);">
+            <option value="all" selected>All Pune Hubs</option>
+            <option value="Kothrud">Kothrud</option>
+            <option value="Baner">Baner</option>
+            <option value="Hinjewadi">Hinjewadi</option>
+            <option value="Viman Nagar">Viman Nagar</option>
+            <option value="Wakad">Wakad</option>
+            <option value="Deccan Gymkhana">Deccan Gymkhana</option>
+            <option value="Hadapsar">Hadapsar</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Search Input -->
+      <div class="mb-3">
+        <div class="input-group">
+          <span class="input-group-text bg-white border-end-0" style="border-color: var(--admin-border); color: var(--admin-text-muted);">
+            <i class="bi bi-search"></i>
+          </span>
+          <input type="text" class="form-control border-start-0" id="adminBikeSearchInput" placeholder="Search by bike model (e.g. Activa, Pulsar, Classic 350), registration plate (e.g. MH-12-AK-4512), or location..." style="border-color: var(--admin-border); font-size: 0.86rem;">
+        </div>
+      </div>
+
+      <!-- Bikes Table -->
       <div class="table-responsive">
-        <table class="table align-middle table-hover mb-0">
-          <thead class="table-light">
+        <table class="admin-table">
+          <thead>
             <tr>
-              <th>Two-Wheeler</th>
-              <th>Category</th>
-              <th>Fuel</th>
-              <th>Daily Rate</th>
-              <th>Location</th>
-              <th>Approval</th>
-              <th>Actions</th>
+              <th>Two-Wheeler &amp; Plate</th>
+              <th>Category &amp; Fuel</th>
+              <th>Daily Tariff</th>
+              <th>Pune Hub Location</th>
+              <th>Catalog Approval</th>
+              <th class="text-end">Operations Action</th>
             </tr>
           </thead>
           <tbody id="adminBikesTbody">
-            <!-- Injected by js/admin.js -->
+            <!-- Rendered dynamically by js/admin.js -->
           </tbody>
         </table>
       </div>
     </div>
+
   </main>
 
-  <!-- FOOTER -->
-  <footer class="bg-white border-top py-3 text-center text-muted small mt-auto">
+  <!-- VEHICLE SPECS & RC INSPECTION MODAL -->
+  <div class="modal fade" id="bikeInspectionModal" tabindex="-1" aria-labelledby="bikeInspectionModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg" style="border-radius: 16px; overflow: hidden;">
+        <div class="modal-header py-3 px-4" style="background-color: var(--admin-wash); border-bottom: 1px solid var(--admin-border);">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-bicycle fs-5" style="color: var(--admin-accent);"></i>
+            <h5 class="modal-title fw-bold text-dark" id="bikeInspectionModalLabel" style="font-size: 1.05rem;">
+              Vehicle Inspection &amp; RC Verification
+            </h5>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <!-- Vehicle Header -->
+          <div class="d-flex align-items-center gap-3 mb-3 pb-3 border-bottom">
+            <img src="../images/bikes/honda-activa.jpg" alt="Bike Photo" id="modalBikeImage" class="rounded border" width="80" height="56" style="object-fit: cover;">
+            <div>
+              <h5 class="fw-bold text-dark mb-0" id="modalBikeTitle">Honda Activa 6G</h5>
+              <div class="text-muted small">
+                RTO Plate: <span class="font-monospace fw-bold text-dark" id="modalBikePlate">MH-12-AK-4512</span>
+              </div>
+              <div class="mt-1" id="modalBikeStatus"></div>
+            </div>
+          </div>
+
+          <!-- Specs Grid -->
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <div class="p-2 border rounded-3 bg-light">
+                <span class="text-muted d-block" style="font-size: 0.72rem;">Vehicle Category</span>
+                <span class="fw-semibold text-dark" style="font-size: 0.82rem;" id="modalBikeCategory">Scooters</span>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-2 border rounded-3 bg-light">
+                <span class="text-muted d-block" style="font-size: 0.72rem;">Fuel / Energy Type</span>
+                <span class="fw-semibold text-dark" style="font-size: 0.82rem;" id="modalBikeFuel">Petrol</span>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-2 border rounded-3 bg-light">
+                <span class="text-muted d-block" style="font-size: 0.72rem;">Daily Rental Tariff</span>
+                <span class="fw-bold text-dark font-monospace" style="font-size: 0.86rem;" id="modalBikeRate">₹299/day</span>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-2 border rounded-3 bg-light">
+                <span class="text-muted d-block" style="font-size: 0.72rem;">Operating Handover Hub</span>
+                <span class="fw-semibold text-dark" style="font-size: 0.82rem;" id="modalBikeLocation">Kothrud, Pune</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compliance Checklist -->
+          <div class="p-3 rounded-3" style="background-color: var(--admin-wash); border: 1px solid var(--admin-wash-border);">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="fw-bold text-dark" style="font-size: 0.82rem;">Pune RTO Compliance</span>
+              <span class="badge bg-success-subtle text-success border border-success-subtle" style="font-size: 0.7rem;">Verified</span>
+            </div>
+            <div class="d-flex justify-content-between text-muted" style="font-size: 0.76rem;">
+              <span>Rider Popularity</span>
+              <span class="fw-semibold text-dark" id="modalBikeTrips">18 Trips Completed</span>
+            </div>
+            <div class="d-flex justify-content-between text-muted mt-1" style="font-size: 0.76rem;">
+              <span>Customer Satisfaction</span>
+              <span class="fw-semibold text-dark" id="modalBikeRating">★ 4.9 (42 reviews)</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer py-2 px-4 bg-light border-top">
+          <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WARM FOOTER (CLEAN & WITHOUT ACADEMIC REVIEW TEXT) -->
+  <footer class="admin-footer">
     <div class="container-fluid px-lg-4">
-      &copy; 2026 PedalPal Operations Control Platform. Academic College Project Review 1.
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 text-muted small">
+        <div>
+          &copy; 2026 PedalPal Operations Control Platform • Pune Region Two-Wheelers Network. All rights reserved.
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <span>Pune Central Dispatch Active</span>
+          <span>•</span>
+          <span>SuperAdmin Console v2.4</span>
+        </div>
+      </div>
     </div>
   </footer>
 
+  <!-- SCRIPTS -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/storage.js"></script>
@@ -100,8 +382,22 @@
   <script src="../js/admin.js"></script>
   <script src="../js/app.js"></script>
   <script>
-    $(document).ready(function () {
-      if (!PedalPalAuth.requireAuth(['admin'])) return;
+    $(document).ready(async function () {
+      if (typeof PedalPalStorage !== 'undefined' && PedalPalStorage.init) {
+        await PedalPalStorage.init();
+      }
+      // Auto-set demo SuperAdmin session if not already in admin session for seamless preview
+      const currentUser = PedalPalAuth.getCurrentUser();
+      if (!currentUser || currentUser.role !== 'admin') {
+        const adminUser = PedalPalStorage.getUsers().find(u => u.role === 'admin') || {
+          id: 'usr-admin-01',
+          name: 'Priya Deshmukh',
+          email: 'admin@pedalpal.in',
+          role: 'admin',
+          avatar: 'images/avatars/default-user.svg'
+        };
+        PedalPalStorage.setCurrentUser(adminUser);
+      }
       PedalPalAdmin.initBikes();
     });
   </script>

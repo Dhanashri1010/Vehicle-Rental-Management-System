@@ -3,202 +3,548 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Earnings & Bank Payouts | PedalPal Owner Hub</title>
+  <title>Earnings & Bank Payouts | PedalPal Host Partner Hub Pune</title>
+  <link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/responsive.css">
   <link rel="stylesheet" href="../css/owner.css">
 </head>
-<body class="bg-light">
+<body class="owner-portal-body d-flex flex-column min-vh-100">
 
   <!-- TOP NAVBAR -->
-  <nav class="navbar navbar-expand-lg bg-white sticky-top py-2 border-bottom">
-    <div class="container-fluid px-lg-4">
-      <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
-        <span class="brand-badge bg-primary text-white"><i class="bi bi-shield-check"></i></span>
-        <span class="brand-text">PEDAL<span class="text-primary">PAL</span> <span class="badge bg-primary-subtle text-primary fs-6 fw-normal ms-1">Owner Hub</span></span>
-      </a>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav me-auto ms-4 mb-2 mb-lg-0 gap-1">
-          <li class="nav-item"><a class="nav-link" href="owner-dashboard.html"><i class="bi bi-speedometer2 me-1"></i> Dashboard</a></li>
-          <li class="nav-item"><a class="nav-link" href="owner-bikes.html"><i class="bi bi-bicycle me-1"></i> My Bikes</a></li>
-          <li class="nav-item"><a class="nav-link" href="add-bike.html"><i class="bi bi-plus-circle me-1"></i> Add New Bike</a></li>
-          <li class="nav-item"><a class="nav-link" href="owner-bookings.html"><i class="bi bi-inbox me-1"></i> Rental Requests</a></li>
-          <li class="nav-item"><a class="nav-link active fw-bold text-primary" href="owner-earnings.html"><i class="bi bi-cash-stack me-1"></i> Earnings & Payouts</a></li>
-        </ul>
-        <div class="d-flex align-items-center gap-2">
-          <a href="owner-dashboard.html" class="btn btn-sm btn-outline-secondary">&larr; Back to Dashboard</a>
+  <header class="site-header owner-portal-header">
+    <div class="container-fluid px-lg-4 d-flex align-items-center justify-content-between py-2 flex-wrap gap-2">
+      <a href="owner-dashboard.html" class="brand-wrapper text-decoration-none">
+        <div class="brand-logo-circle">
+          <img src="../images/icons/brand-logo.png" alt="PedalPal Logo" width="36" height="36">
         </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- HEADER -->
-  <header class="bg-white border-bottom py-4">
-    <div class="container-fluid px-lg-4">
-      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
         <div>
-          <h2 class="fw-bold mb-1">Earnings & Bank Payouts</h2>
-          <p class="text-muted mb-0">Track your gross revenue, platform commission (10%), and direct bank settlements.</p>
+          <div class="brand-name">
+            <span class="brand-pedal text-dark">Pedal</span><span class="brand-pal">Pal</span>
+          </div>
+          <div class="brand-tagline d-none d-sm-block text-muted">Host Partner Hub &bull; Pune</div>
         </div>
-        <button class="btn btn-success" onclick="PedalPalNotifications.showToast('Instant payout request submitted! Transferred via IMPS in 15 mins.', 'success')">
-          <i class="bi bi-lightning-charge me-1"></i> Request Instant Payout
-        </button>
+      </a>
+      <nav class="d-none d-lg-flex align-items-center gap-1 desktop-nav-links">
+        <a href="owner-dashboard.html" class="nav-menu-link">Home</a>
+        <a href="owner-bikes.html" class="nav-menu-link">My Bikes</a>
+        <a href="add-bike.html" class="nav-menu-link">Add Bike</a>
+        <a href="owner-bookings.html" class="nav-menu-link">Rental Requests</a>
+        <a href="owner-earnings.html" class="nav-menu-link active">Earnings</a>
+      </nav>
+      <div class="d-flex align-items-center gap-2 gap-md-3">
+        <div class="lang-select-wrapper">
+          <select class="form-select form-select-sm lang-select-dropdown" id="langSelectDropdown" aria-label="Select Language">
+            <option value="en" selected>English</option>
+            <option value="mr">मराठी</option>
+          </select>
+        </div>
+        <div class="dropdown" id="navUserDropdownArea">
+          <button class="nav-user-btn dropdown-toggle border" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <img src="../images/avatars/user-suresh.jpg" alt="Suresh D." class="nav-user-avatar-img" id="navTopAvatar">
+            <div class="nav-user-info-stack d-none d-sm-flex">
+              <span class="nav-user-name-title" id="navUserName">Suresh D.</span>
+              <span class="nav-user-subtext"><span class="role-dot dot-owner"></span>Fleet Host</span>
+            </div>
+            <i class="bi bi-chevron-down nav-user-chevron"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow-lg rounded-4 p-2 border-0">
+            <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="owner-dashboard.html"><i class="bi bi-speedometer2 me-2 text-warning"></i>Owner Dashboard</a></li>
+            <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="owner-profile.html"><i class="bi bi-person-badge-fill me-2 text-amber"></i>Host Profile &amp; KYC</a></li>
+            <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="owner-bikes.html"><i class="bi bi-bicycle me-2 text-teal"></i>My Listed Bikes</a></li>
+            <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="owner-earnings.html"><i class="bi bi-wallet2 me-2 text-success"></i>Payouts &amp; Bank</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><button class="dropdown-item rounded-3 py-2 text-danger fw-bold" id="navLogoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Sign Out</button></li>
+          </ul>
+        </div>
       </div>
     </div>
   </header>
 
+  <!-- BREADCRUMB & HEADER BANNER -->
+  <div class="owner-welcome-banner">
+    <div class="container-fluid px-lg-4">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <nav aria-label="breadcrumb">
+              <ol class="breadcrumb small mb-0">
+                <li class="breadcrumb-item"><a href="owner-dashboard.html" class="text-decoration-none text-muted">Owner Hub</a></li>
+                <li class="breadcrumb-item active text-amber fw-semibold" aria-current="page">Earnings &amp; Payouts</li>
+              </ol>
+            </nav>
+            <span class="text-muted small">&bull;</span>
+            <span class="owner-role-pill">
+              <i class="bi bi-shield-fill-check"></i> VERIFIED PUNE FLEET HOST
+            </span>
+          </div>
+          <h2 class="fw-bold mb-1 text-dark d-flex align-items-center flex-wrap gap-2">
+            <span>Earnings &amp; Bank Payouts</span>
+            <span class="badge bg-amber-subtle text-amber fw-bold rounded-pill px-3 py-1" style="font-size: 0.85rem;">
+              <i class="bi bi-shield-check me-1"></i>Direct Bank IMPS
+            </span>
+          </h2>
+          <p class="text-muted mb-0 d-flex align-items-center flex-wrap gap-2">
+            <span>Track gross fleet revenue, 90% owner earnings share, TDS deductions, and weekly automated settlements.</span>
+            <span class="small text-muted"><span class="live-dot-amber me-1"></span>Next Auto-Deposit: Monday 10:00 AM</span>
+          </p>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+          <button type="button" class="btn btn-host-accent" id="btnRequestPayout">
+            <i class="bi bi-lightning-charge-fill me-1"></i> Request Instant Payout
+          </button>
+          <a href="owner-dashboard.html" class="btn btn-host-outline">
+            <i class="bi bi-speedometer2 me-1"></i> Host Dashboard
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MAIN BODY -->
-  <main class="container-fluid px-lg-4 py-4">
-    <!-- METRICS -->
+  <main class="container-fluid px-lg-4 py-4 flex-grow-1">
+
+    <!-- METRICS STRIP -->
     <div class="row g-3 mb-4">
-      <div class="col-12 col-md-4">
-        <div class="pedal-card p-4 bg-white border">
+      <!-- 1. Executive Gross Earnings Card -->
+      <div class="col-12 col-md-6 col-xl-3">
+        <div class="owner-earnings-card">
           <div class="d-flex justify-content-between align-items-center mb-2">
-            <span class="text-muted small fw-semibold">Earned This Month</span>
-            <i class="bi bi-calendar2-check text-primary fs-4"></i>
+            <span class="stat-label text-white-50 small text-uppercase fw-bold" style="letter-spacing: 0.05em;">Gross Revenue (MTD)</span>
+            <span class="earnings-badge-pill">
+              <i class="bi bi-graph-up-arrow"></i> +18.4%
+            </span>
           </div>
-          <h2 class="fw-bold text-primary mb-1" id="earnMonthVal">₹42,500</h2>
-          <small class="text-success"><i class="bi bi-arrow-up-right me-1"></i>+18.4% compared to last month</small>
+          <div>
+            <div class="stat-value text-white fw-bold mb-1" id="earnMonthVal" style="font-size: 1.6rem;">&#8377;42,500</div>
+            <div class="small text-white-50">90% Net Host Share Calculated</div>
+          </div>
         </div>
       </div>
-      <div class="col-12 col-md-4">
-        <div class="pedal-card p-4 bg-white border border-warning">
-          <div class="d-flex justify-content-between align-items-center mb-2">
-            <span class="text-muted small fw-semibold">Available for Payout</span>
-            <i class="bi bi-clock-history text-warning fs-4"></i>
-          </div>
-          <h2 class="fw-bold text-dark mb-1" id="earnPayoutVal">₹3,450</h2>
-          <small class="text-muted">Settles automatically every Monday</small>
-        </div>
-      </div>
-      <div class="col-12 col-md-4">
-        <div class="pedal-card p-4 bg-white border">
-          <div class="d-flex justify-content-between align-items-center mb-2">
-            <span class="text-muted small fw-semibold">Total Completed Rides</span>
-            <i class="bi bi-check2-all text-teal fs-4"></i>
-          </div>
-          <h2 class="fw-bold text-teal mb-1" id="earnTotalRides">18</h2>
-          <small class="text-muted">Across all listed two-wheelers in Pune</small>
-        </div>
-      </div>
-    </div>
 
-    <!-- LINKED BANK ACCOUNT & GST -->
-    <div class="row mb-4">
-      <div class="col-12 col-lg-6 mb-3 mb-lg-0">
-        <div class="pedal-card p-4 bg-white border h-100">
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <h5 class="fw-bold mb-0"><i class="bi bi-bank me-2 text-primary"></i>Settlement Bank Account</h5>
-            <span class="badge bg-success-subtle text-success border"><i class="bi bi-check-circle me-1"></i>Active</span>
-          </div>
-          <div class="p-3 bg-light rounded-3 mb-3">
-            <div class="d-flex justify-content-between align-items-center mb-1">
-              <strong>HDFC Bank Ltd.</strong>
-              <span class="text-muted small">Savings A/C</span>
+      <!-- 2. Available for Payout -->
+      <div class="col-6 col-md-6 col-xl-3">
+        <div class="owner-stat-card" style="border-color: rgba(217, 119, 6, 0.35); background: #fffdf9;">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="stat-label text-amber-dark">Available for Payout</span>
+            <div class="owner-stat-icon-bubble" style="background: #fef3c7; color: #b45309;">
+              <i class="bi bi-wallet2"></i>
             </div>
-            <div class="small text-muted mb-1">Account Number: <strong>•••• •••• •••• 9102</strong></div>
-            <div class="small text-muted">IFSC Code: <strong>HDFC0001042 (Kothrud Branch, Pune)</strong></div>
           </div>
-          <small class="text-muted">To update your settlement account, submit an updated cancelled cheque to <a href="mailto:support@pedalpal.in" class="text-teal">support@pedalpal.in</a>.</small>
+          <div>
+            <div class="stat-value text-amber-dark" id="earnPayoutVal">&#8377;3,450</div>
+            <span class="badge bg-amber-subtle text-amber" style="font-size: 0.7rem; padding: 2px 7px;">
+              <i class="bi bi-clock-history me-1"></i>Settles Monday 10:00 AM
+            </span>
+          </div>
         </div>
       </div>
 
-      <div class="col-12 col-lg-6">
-        <div class="pedal-card p-4 bg-white border h-100">
-          <h5 class="fw-bold mb-3"><i class="bi bi-receipt me-2 text-teal"></i>Payout Fee Structure</h5>
-          <table class="table table-sm small mb-0">
-            <tbody>
-              <tr>
-                <td class="text-muted">Customer Total Rent</td>
-                <td class="text-end fw-bold">100%</td>
-              </tr>
-              <tr>
-                <td class="text-muted">Owner Share</td>
-                <td class="text-end fw-bold text-success">90%</td>
-              </tr>
-              <tr>
-                <td class="text-muted">PedalPal Platform Fee & 24x7 Roadside Cover</td>
-                <td class="text-end fw-bold text-secondary">10%</td>
-              </tr>
-              <tr>
-                <td class="text-muted">TDS Deduction (Sec 194-O)</td>
-                <td class="text-end fw-bold text-secondary">1%</td>
-              </tr>
-            </tbody>
-          </table>
+      <!-- 3. Completed Rides -->
+      <div class="col-6 col-md-6 col-xl-3">
+        <div class="owner-stat-card">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="stat-label">Completed Trips</span>
+            <div class="owner-stat-icon-bubble" style="background: rgba(13, 148, 136, 0.1); color: #0d9488;">
+              <i class="bi bi-check2-all"></i>
+            </div>
+          </div>
+          <div>
+            <div class="stat-value text-dark" id="earnTotalRides">14</div>
+            <span class="badge bg-teal-subtle text-teal" style="font-size: 0.7rem; padding: 2px 7px;">
+              <i class="bi bi-star-fill text-warning me-1"></i>4.9&star; Host Rating
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Payout Security & Timelines -->
+      <div class="col-12 col-md-6 col-xl-3">
+        <div class="owner-stat-card">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="stat-label">Settlement Security</span>
+            <div class="owner-stat-icon-bubble" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
+              <i class="bi bi-shield-check"></i>
+            </div>
+          </div>
+          <div>
+            <div class="stat-value text-success" style="font-size: 1.15rem; font-weight: 700; margin-top: 4px;">
+              <i class="bi bi-patch-check-fill text-success me-1"></i> RBI Direct IMPS
+            </div>
+            <span class="badge bg-success-subtle text-success" style="font-size: 0.7rem; padding: 2px 7px;">
+              100% On-Time Transfer
+            </span>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- RECENT SETTLEMENT TRANSACTIONS -->
-    <div class="pedal-card bg-white p-4">
-      <h5 class="fw-bold mb-3">Recent Settlement History</h5>
+    <!-- BANK ACCOUNT & FEE BREAKDOWN -->
+    <div class="row g-4 mb-4">
+      <!-- Linked Bank Account -->
+      <div class="col-12 col-lg-6">
+        <div class="bank-detail-card">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="d-flex align-items-center gap-2">
+              <span class="d-inline-flex align-items-center justify-content-center rounded-circle" style="width: 32px; height: 32px; background: #fffbeb; color: #d97706;">
+                <i class="bi bi-bank"></i>
+              </span>
+              <h5 class="fw-bold mb-0 text-dark">Settlement Bank Account</h5>
+            </div>
+            <span class="badge bg-success-subtle text-success border"><i class="bi bi-check-circle-fill me-1"></i>Active &amp; Verified</span>
+          </div>
+
+          <div class="bank-account-box mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="fw-bold text-dark fs-6">HDFC Bank Ltd.</span>
+              <span class="badge bg-light text-secondary border small">Savings Account</span>
+            </div>
+            <div class="small text-muted mb-1.5 d-flex align-items-center justify-content-between">
+              <span>Account Number:</span>
+              <strong class="font-monospace text-dark">&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 9102</strong>
+            </div>
+            <div class="small text-muted mb-1.5 d-flex align-items-center justify-content-between">
+              <span>IFSC Code:</span>
+              <strong class="font-monospace text-dark">HDFC0001042</strong>
+            </div>
+            <div class="small text-muted mb-1.5 d-flex align-items-center justify-content-between">
+              <span>Branch:</span>
+              <span class="text-dark">Kothrud Branch, Pune</span>
+            </div>
+            <div class="small text-muted d-flex align-items-center justify-content-between">
+              <span>Direct UPI ID:</span>
+              <span class="font-monospace text-teal fw-semibold">suresh.deshmukh@okhdfcbank</span>
+            </div>
+          </div>
+
+          <div class="small text-muted d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <span><i class="bi bi-info-circle text-teal me-1"></i>To update bank details, submit a cancelled cheque.</span>
+            <a href="mailto:support@pedalpal.in" class="text-decoration-none text-amber fw-semibold small">Contact Support &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payout Fee Structure -->
+      <div class="col-12 col-lg-6">
+        <div class="bank-detail-card">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="d-flex align-items-center gap-2">
+              <span class="d-inline-flex align-items-center justify-content-center rounded-circle" style="width: 32px; height: 32px; background: #fffbeb; color: #d97706;">
+                <i class="bi bi-receipt"></i>
+              </span>
+              <h5 class="fw-bold mb-0 text-dark">Transparent Fee Structure</h5>
+            </div>
+            <span class="badge bg-light text-secondary border small">Standard Host Policy</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table fee-breakdown-table mb-0">
+              <tbody>
+                <tr>
+                  <td class="text-muted small">Customer Total Rental Tariff</td>
+                  <td class="text-end fw-bold text-dark">100%</td>
+                </tr>
+                <tr>
+                  <td class="text-muted small">
+                    <span class="fw-semibold text-dark">Net Host Owner Share</span>
+                    <span class="badge bg-success-subtle text-success ms-1">Highest in Pune</span>
+                  </td>
+                  <td class="text-end fw-bold text-success fs-6">90%</td>
+                </tr>
+                <tr>
+                  <td class="text-muted small">PedalPal Platform &amp; 24x7 Pune Roadside Shield</td>
+                  <td class="text-end fw-semibold text-secondary">10%</td>
+                </tr>
+                <tr>
+                  <td class="text-muted small">Income Tax TDS (Section 194-O, Form 16A Provided)</td>
+                  <td class="text-end fw-semibold text-secondary">1%</td>
+                </tr>
+                <tr>
+                  <td class="text-muted small">Customer Security Deposit (Pre-Authorized)</td>
+                  <td class="text-end text-muted small">100% Escrow Returned</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECENT SETTLEMENT HISTORY TABLE -->
+    <div class="fleet-table-card mb-4">
+      <div class="p-3 px-4 bg-white border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div class="d-flex align-items-center gap-2">
+          <span class="fw-bold text-dark fs-6">Settlement Transaction Ledger</span>
+          <span class="badge bg-light text-secondary border small">Direct IMPS / NEFT</span>
+        </div>
+        <div style="min-width: 250px;">
+          <div class="input-group input-group-sm">
+            <span class="input-group-text bg-white border-end-0 text-muted" style="border-radius: 8px 0 0 8px;">
+              <i class="bi bi-search"></i>
+            </span>
+            <input type="text" id="payoutSearchInput" class="form-control fleet-filter-input border-start-0 py-1" placeholder="Filter by Payout ID or UTR..." style="border-radius: 0 8px 8px 0; font-size: 0.82rem;">
+          </div>
+        </div>
+      </div>
+
       <div class="table-responsive">
-        <table class="table align-middle table-hover mb-0">
-          <thead class="table-light">
+        <table class="table align-middle fleet-table mb-0">
+          <thead>
             <tr>
-              <th>Payout ID</th>
-              <th>Date & Time</th>
-              <th>Transfer Method</th>
-              <th>Net Payout</th>
-              <th>Status</th>
-              <th>Bank Ref (UTR)</th>
+              <th scope="col">Payout ID</th>
+              <th scope="col">Date &amp; Time</th>
+              <th scope="col">Transfer Method</th>
+              <th scope="col">Net Payout</th>
+              <th scope="col">Status</th>
+              <th scope="col">Bank Ref (UTR)</th>
+              <th scope="col">Receipt</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody id="settlementHistoryTbody">
             <tr>
-              <td class="fw-bold text-primary">PO-2026-091</td>
+              <td>
+                <span class="fw-bold text-dark font-monospace">PO-2026-091</span>
+              </td>
               <td>17 Nov 2026, 10:14 AM</td>
-              <td>NEFT / IMPS to HDFC Bank</td>
-              <td class="fw-bold text-success">₹14,200</td>
-              <td><span class="badge bg-success">Success</span></td>
-              <td class="text-muted small">UTR7129038102</td>
+              <td>
+                <div class="d-flex align-items-center gap-1.5">
+                  <i class="bi bi-bank text-secondary"></i>
+                  <span>NEFT / IMPS to HDFC Bank</span>
+                </div>
+              </td>
+              <td class="fw-bold text-success fs-6">&#8377;14,200</td>
+              <td><span class="badge bg-success-subtle text-success border"><i class="bi bi-check-circle-fill me-1"></i>Success</span></td>
+              <td class="font-monospace text-secondary small">UTR7129038102</td>
+              <td>
+                <button type="button" class="btn btn-sm btn-outline-secondary btn-download-receipt rounded-3 py-1 px-2" title="Download Receipt">
+                  <i class="bi bi-download"></i>
+                </button>
+              </td>
             </tr>
             <tr>
-              <td class="fw-bold text-primary">PO-2026-088</td>
+              <td>
+                <span class="fw-bold text-dark font-monospace">PO-2026-088</span>
+              </td>
               <td>10 Nov 2026, 10:05 AM</td>
-              <td>NEFT / IMPS to HDFC Bank</td>
-              <td class="fw-bold text-success">₹16,400</td>
-              <td><span class="badge bg-success">Success</span></td>
-              <td class="text-muted small">UTR7092182743</td>
+              <td>
+                <div class="d-flex align-items-center gap-1.5">
+                  <i class="bi bi-bank text-secondary"></i>
+                  <span>NEFT / IMPS to HDFC Bank</span>
+                </div>
+              </td>
+              <td class="fw-bold text-success fs-6">&#8377;16,400</td>
+              <td><span class="badge bg-success-subtle text-success border"><i class="bi bi-check-circle-fill me-1"></i>Success</span></td>
+              <td class="font-monospace text-secondary small">UTR7092182743</td>
+              <td>
+                <button type="button" class="btn btn-sm btn-outline-secondary btn-download-receipt rounded-3 py-1 px-2" title="Download Receipt">
+                  <i class="bi bi-download"></i>
+                </button>
+              </td>
             </tr>
             <tr>
-              <td class="fw-bold text-primary">PO-2026-084</td>
+              <td>
+                <span class="fw-bold text-dark font-monospace">PO-2026-084</span>
+              </td>
               <td>03 Nov 2026, 10:08 AM</td>
-              <td>NEFT / IMPS to HDFC Bank</td>
-              <td class="fw-bold text-success">₹11,900</td>
-              <td><span class="badge bg-success">Success</span></td>
-              <td class="text-muted small">UTR7018239011</td>
+              <td>
+                <div class="d-flex align-items-center gap-1.5">
+                  <i class="bi bi-bank text-secondary"></i>
+                  <span>NEFT / IMPS to HDFC Bank</span>
+                </div>
+              </td>
+              <td class="fw-bold text-success fs-6">&#8377;11,900</td>
+              <td><span class="badge bg-success-subtle text-success border"><i class="bi bi-check-circle-fill me-1"></i>Success</span></td>
+              <td class="font-monospace text-secondary small">UTR7018239011</td>
+              <td>
+                <button type="button" class="btn btn-sm btn-outline-secondary btn-download-receipt rounded-3 py-1 px-2" title="Download Receipt">
+                  <i class="bi bi-download"></i>
+                </button>
+              </td>
             </tr>
           </tbody>
         </table>
       </div>
     </div>
+
+    <!-- HOST TAX & COMPLIANCE CALLOUTS -->
+    <div class="row g-3">
+      <div class="col-12 col-md-4">
+        <div class="p-3 rounded-4 bg-white border" style="border-color: var(--host-warm-border) !important;">
+          <div class="d-flex align-items-center gap-2 mb-2 text-amber-dark fw-bold">
+            <i class="bi bi-calendar-check-fill"></i>
+            <span>Weekly Automated Cycles</span>
+          </div>
+          <p class="text-muted small mb-0">
+            Earnings for rides completed before Sunday midnight are credited directly to your HDFC Bank account every Monday morning.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <div class="p-3 rounded-4 bg-white border" style="border-color: var(--host-warm-border) !important;">
+          <div class="d-flex align-items-center gap-2 mb-2 text-teal fw-bold">
+            <i class="bi bi-file-earmark-check-fill"></i>
+            <span>TDS Form 16A Compliance</span>
+          </div>
+          <p class="text-muted small mb-0">
+            Under Section 194-O, 1% TDS is deposited directly to the Income Tax Department against your PAN card with quarterly certificates.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <div class="p-3 rounded-4 bg-white border" style="border-color: var(--host-warm-border) !important;">
+          <div class="d-flex align-items-center gap-2 mb-2 text-success fw-bold">
+            <i class="bi bi-lightning-charge-fill"></i>
+            <span>Instant IMPS On-Demand</span>
+          </div>
+          <p class="text-muted small mb-0">
+            Need liquidity before Monday? Use the Instant Payout button to transfer your available balance within 15 minutes at zero extra fee.
+          </p>
+        </div>
+      </div>
+    </div>
+
   </main>
 
-  <!-- FOOTER -->
-  <footer class="bg-white border-top py-3 text-center text-muted small mt-5">
+  <!-- INSTANT PAYOUT MODAL -->
+  <div class="modal fade" id="instantPayoutModal" tabindex="-1" aria-labelledby="instantPayoutModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg" style="border-radius: 18px;">
+        <div class="modal-header border-0 pb-0 pt-4 px-4">
+          <div>
+            <span class="owner-role-pill mb-1">
+              <i class="bi bi-lightning-charge-fill"></i> INSTANT IMPS TRANSFER
+            </span>
+            <h5 class="modal-title fw-bold text-dark mt-1" id="instantPayoutModalLabel">Request Instant Bank Payout</h5>
+          </div>
+          <button type="button" class="btn-close" data-bs-toggle="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body px-4 py-3">
+          <p class="text-muted small mb-3">
+            Transfer your available balance directly to your verified HDFC Bank account immediately via IMPS.
+          </p>
+
+          <div class="p-3 rounded-3 mb-3" style="background: #fffdf9; border: 1.5px dashed var(--host-amber-border);">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="text-muted small">Available Payout Balance:</span>
+              <strong class="text-dark fs-5" id="modalPayoutAmount">&#8377;3,450</strong>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-1 small text-muted">
+              <span>TDS Deduction (1%):</span>
+              <span class="text-secondary">- &#8377;35</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+              <span class="fw-bold text-dark">Estimated Credit to Bank:</span>
+              <strong class="fw-bold text-success fs-5">&#8377;3,415</strong>
+            </div>
+          </div>
+
+          <div class="bank-account-box py-2.5 px-3 mb-2">
+            <div class="small fw-bold text-dark mb-1">Beneficiary Account:</div>
+            <div class="small text-muted d-flex justify-content-between">
+              <span>HDFC Bank (&bull;&bull;&bull;&bull; 9102)</span>
+              <span class="text-teal font-monospace">HDFC0001042</span>
+            </div>
+          </div>
+          <div class="small text-muted">
+            <i class="bi bi-shield-check text-success me-1"></i> RBI Compliant. Funds arrive in ~5 to 15 minutes.
+          </div>
+        </div>
+        <div class="modal-footer border-0 pt-0 pb-4 px-4 d-flex justify-content-end gap-2">
+          <button type="button" class="btn btn-outline-secondary px-3 py-2 rounded-3" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-host-accent px-4 py-2" id="btnConfirmPayout">
+            <i class="bi bi-check-lg me-1"></i> Confirm &amp; Transfer
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPGRADED HOST PORTAL FOOTER -->
+  <footer class="site-footer">
     <div class="container-fluid px-lg-4">
-      &copy; 2026 PedalPal Owner Partner Hub Pune. All payouts are disbursed compliant with RBI digital payment directives.
+      <div class="row g-4 justify-content-between">
+        <div class="col-12 col-md-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <div class="brand-logo-circle" style="width: 34px; height: 34px;">
+              <img src="../images/icons/brand-logo.png" alt="PedalPal Logo" width="28" height="28">
+            </div>
+            <span class="fs-4 fw-bold text-white"><span class="brand-pedal text-white">Pedal</span><span class="brand-pal">Pal</span></span>
+            <span class="badge bg-amber-subtle text-amber fw-bold ms-2" style="font-size: 0.7rem;">HOST HUB</span>
+          </div>
+          <p class="text-light mb-3" style="font-size: 0.92rem; line-height: 1.6;">
+            PedalPal Pune Host Partner Network. Empowering vehicle owners to earn safely with pre-verified Pune riders and automated payouts.
+          </p>
+          <div class="footer-loc-line small" style="color: #cbd5e1;">
+            <i class="bi bi-geo-alt text-teal me-1"></i> Pune Municipal Corporation (PMC) &amp; PCMC Limits
+          </div>
+        </div>
+
+        <div class="col-6 col-md-2">
+          <h5 class="footer-heading">Host Navigation</h5>
+          <a href="owner-dashboard.html" class="footer-link">Dashboard Home</a>
+          <a href="owner-bikes.html" class="footer-link">My Fleet</a>
+          <a href="add-bike.html" class="footer-link">Add Two-Wheeler</a>
+          <a href="owner-bookings.html" class="footer-link">Rental Requests</a>
+          <a href="owner-earnings.html" class="footer-link">Payout Ledger</a>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <h5 class="footer-heading">Host Safety &amp; Shield</h5>
+          <a href="javascript:void(0)" class="footer-link">&#8377;50,000 Asset Protection</a>
+          <a href="javascript:void(0)" class="footer-link">Digital KYC &amp; Verification</a>
+          <a href="javascript:void(0)" class="footer-link">Doorstep Handover Rules</a>
+          <a href="javascript:void(0)" class="footer-link">Pune Traffic Challan Policy</a>
+          <a href="javascript:void(0)" class="footer-link">Emergency Breakdown SOS</a>
+        </div>
+
+        <div class="col-12 col-md-3">
+          <h5 class="footer-heading">Pune Fleet Support</h5>
+          <div class="p-3 rounded-3 border border-secondary" style="background: rgba(255, 255, 255, 0.04);">
+            <div class="d-flex align-items-center gap-2 mb-2 text-warning fw-bold">
+              <i class="bi bi-telephone-fill"></i>
+              <span>1800-200-PEDAL (Ext. 2)</span>
+            </div>
+            <small class="text-white-50 d-block mb-2">Dedicated Host Support: 8 AM &ndash; 10 PM, 7 Days a Week</small>
+            <div class="small text-white-50">
+              <i class="bi bi-envelope text-teal me-1"></i> hosts@pedalpal.in
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom text-center mt-4 pt-3 border-top border-secondary border-opacity-25 d-flex flex-column flex-md-row align-items-center justify-content-between text-muted small">
+        <span>&copy; 2026 PedalPal Host Network. Academic College Demonstration Project.</span>
+        <div class="d-flex gap-3 mt-2 mt-md-0">
+          <a href="../index.html" class="text-decoration-none text-white-50">Customer Site</a>
+          <span class="text-white-25">&bull;</span>
+          <span class="text-white-50">Pune Hubs: Kothrud &bull; Baner &bull; Hinjewadi &bull; Viman Nagar</span>
+        </div>
+      </div>
     </div>
   </footer>
 
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/storage.js"></script>
   <script src="../js/auth.js"></script>
   <script src="../js/i18n.js"></script>
   <script src="../js/notifications.js"></script>
   <script src="../js/owner.js"></script>
   <script src="../js/app.js"></script>
+
   <script>
-    $(document).ready(function () {
+    $(document).ready(async function () {
+      if (window.PedalPalStorage && PedalPalStorage.init) {
+        await PedalPalStorage.init();
+      }
       if (!PedalPalAuth.requireAuth(['owner', 'admin'])) return;
       PedalPalOwner.initEarnings();
     });

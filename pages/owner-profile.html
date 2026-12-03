@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Host Profile &amp; KYC Verification | PedalPal Host Partner Hub Pune</title>
+  <link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/owner.css">
+</head>
+<body class="owner-portal-body d-flex flex-column min-vh-100">
+
+  <!-- TOP NAVBAR -->
+  <header class="site-header owner-portal-header">
+    <div class="container-fluid px-lg-4 d-flex align-items-center justify-content-between py-2 flex-wrap gap-2">
+      <a href="owner-dashboard.html" class="brand-wrapper text-decoration-none">
+        <div class="brand-logo-circle">
+          <img src="../images/icons/brand-logo.png" alt="PedalPal Logo" width="36" height="36">
+        </div>
+        <div>
+          <div class="brand-name">
+            <span class="brand-pedal text-dark">Pedal</span><span class="brand-pal">Pal</span>
+          </div>
+          <div class="brand-tagline d-none d-sm-block text-muted">Host Partner Hub &bull; Pune</div>
+        </div>
+      </a>
+      <nav class="d-none d-lg-flex align-items-center gap-1 desktop-nav-links">
+        <a href="owner-dashboard.html" class="nav-menu-link">Home</a>
+        <a href="owner-bikes.html" class="nav-menu-link">My Bikes</a>
+        <a href="add-bike.html" class="nav-menu-link">Add Bike</a>
+        <a href="owner-bookings.html" class="nav-menu-link">Rental Requests</a>
+        <a href="owner-earnings.html" class="nav-menu-link">Earnings</a>
+      </nav>
+      <div class="d-flex align-items-center gap-2 gap-md-3">
+        <div class="lang-select-wrapper">
+          <select class="form-select form-select-sm lang-select-dropdown" id="langSelectDropdown" aria-label="Select Language">
+            <option value="en" selected>English</option>
+            <option value="mr">मराठी</option>
+          </select>
+        </div>
+        <div class="dropdown" id="navUserDropdownArea">
+          <button class="nav-user-btn dropdown-toggle border" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <img src="../images/avatars/user-suresh.jpg" alt="Suresh D." class="nav-user-avatar-img" id="navTopAvatar">
+            <div class="nav-user-info-stack d-none d-sm-flex">
+              <span class="nav-user-name-title" id="navUserName">Suresh D.</span>
+              <span class="nav-user-subtext"><span class="role-dot dot-owner"></span>Fleet Host</span>
+            </div>
+            <i class="bi bi-chevron-down nav-user-chevron"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow-lg rounded-4 p-2 border-0">
+            <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="owner-dashboard.html"><i class="bi bi-speedometer2 me-2 text-warning"></i>Owner Dashboard</a></li>
+            <li><a class="dropdown-item rounded-3 py-2 fw-semibold active" href="owner-profile.html"><i class="bi bi-person-badge-fill me-2 text-amber"></i>Host Profile &amp; KYC</a></li>
+            <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="owner-bikes.html"><i class="bi bi-bicycle me-2 text-teal"></i>My Listed Bikes</a></li>
+            <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="owner-earnings.html"><i class="bi bi-wallet2 me-2 text-success"></i>Payouts &amp; Bank</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><button class="dropdown-item rounded-3 py-2 text-danger fw-bold" id="navLogoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Sign Out</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREADCRUMB & HEADER BANNER -->
+  <div class="owner-welcome-banner">
+    <div class="container-fluid px-lg-4">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <nav aria-label="breadcrumb">
+              <ol class="breadcrumb small mb-0">
+                <li class="breadcrumb-item"><a href="owner-dashboard.html" class="text-decoration-none text-muted">Owner Hub</a></li>
+                <li class="breadcrumb-item active text-amber fw-semibold" aria-current="page">Host Profile &amp; KYC</li>
+              </ol>
+            </nav>
+            <span class="text-muted small">&bull;</span>
+            <span class="owner-role-pill">
+              <i class="bi bi-shield-fill-check"></i> VERIFIED PUNE FLEET HOST
+            </span>
+          </div>
+          <h2 class="fw-bold mb-1 text-dark d-flex align-items-center flex-wrap gap-2">
+            <span>Host Profile &amp; Commercial KYC</span>
+            <span class="badge bg-amber-subtle text-amber fw-bold rounded-pill px-3 py-1" style="font-size: 0.85rem;">
+              <i class="bi bi-patch-check-fill me-1"></i>KYC 100% Complete
+            </span>
+          </h2>
+          <p class="text-muted mb-0 d-flex align-items-center flex-wrap gap-2">
+            <span>Manage your host trading identity, Pune workshop hub, RTO registration, and fleet handover preferences.</span>
+            <span class="small text-muted"><span class="live-dot-amber me-1"></span>PMC / PCMC Limit Active</span>
+          </p>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+          <a href="owner-bikes.html" class="btn btn-host-accent">
+            <i class="bi bi-bicycle me-1"></i> My Fleet
+          </a>
+          <a href="owner-dashboard.html" class="btn btn-host-outline">
+            <i class="bi bi-speedometer2 me-1"></i> Host Dashboard
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN BODY -->
+  <main class="container-fluid px-lg-4 py-4 flex-grow-1">
+    <div class="row g-4">
+
+      <!-- LEFT COLUMN: HOST IDENTITY & METRICS -->
+      <div class="col-12 col-lg-4">
+        <!-- AVATAR & HOST BIO CARD -->
+        <div class="pedal-card p-4 text-center mb-4 bg-white border" style="border-radius: 18px;">
+          <div class="host-profile-avatar-wrapper">
+            <img src="../images/avatars/user-suresh.jpg" alt="Suresh Deshmukh" class="host-profile-avatar-img" id="hostAvatarImg">
+            <label for="hostAvatarInput" class="host-avatar-badge-btn" title="Upload Real Host Photo">
+              <i class="bi bi-camera-fill" style="font-size: 0.95rem;"></i>
+            </label>
+            <input type="file" id="hostAvatarInput" accept="image/png, image/jpeg, image/webp" class="d-none">
+          </div>
+
+          <div class="d-flex justify-content-center gap-2 mb-2">
+            <button type="button" class="btn btn-sm btn-outline-amber rounded-pill px-3 fw-bold" id="btnTriggerHostPhoto">
+              <i class="bi bi-upload me-1"></i> Upload Photo
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" id="btnRemoveHostPhoto" title="Reset photo">
+              <i class="bi bi-trash3"></i>
+            </button>
+          </div>
+          <div class="text-muted small mb-3" style="font-size: 0.74rem;">JPG, PNG or WebP (Max 5MB) &bull; Real host photo</div>
+
+          <h4 class="fw-bold mb-1 text-dark" id="profHostNameDisplay">Suresh Deshmukh</h4>
+          <div class="text-muted small fw-semibold mb-2" id="profHostTradeDisplay">Suresh Two-Wheeler Rentals Pune</div>
+          <span class="owner-role-pill mb-2"><i class="bi bi-shield-fill-check"></i> VERIFIED PUNE FLEET HOST</span>
+          <p class="text-muted small mb-3">
+            <i class="bi bi-geo-alt text-teal me-1"></i><span id="profHostAreaDisplay">Kothrud, Pune, Maharashtra</span>
+          </p>
+
+          <div class="d-flex justify-content-center gap-2 flex-wrap mb-4">
+            <span class="badge bg-success-subtle text-success border border-success-subtle px-2.5 py-1 rounded-pill"><i class="bi bi-patch-check-fill me-1"></i>PAN Verified</span>
+            <span class="badge bg-teal-subtle text-teal border border-teal-subtle px-2.5 py-1 rounded-pill"><i class="bi bi-card-checklist me-1"></i>RTO MH12 Approved</span>
+            <span class="badge bg-amber-subtle text-amber-dark border border-warning-subtle px-2.5 py-1 rounded-pill"><i class="bi bi-bank me-1"></i>HDFC Linked</span>
+          </div>
+
+          <!-- OPERATIONAL METRICS -->
+          <div class="text-start">
+            <div class="host-profile-metric-row">
+              <span class="text-muted">Host Partner ID:</span>
+              <span class="fw-bold text-dark font-monospace">HST-PUN-0429</span>
+            </div>
+            <div class="host-profile-metric-row">
+              <span class="text-muted">Host Member Since:</span>
+              <span class="fw-bold text-dark">October 2023</span>
+            </div>
+            <div class="host-profile-metric-row">
+              <span class="text-muted">Registered Fleet:</span>
+              <span class="fw-bold text-amber-dark">1 Two-Wheeler Listed</span>
+            </div>
+            <div class="host-profile-metric-row">
+              <span class="text-muted">Completed Rentals:</span>
+              <span class="fw-bold text-success">14 Verified Trips</span>
+            </div>
+            <div class="host-profile-metric-row">
+              <span class="text-muted">Fleet Trust Rating:</span>
+              <span class="fw-bold text-warning">&starf; 4.9 / 5.0 (94 Reviews)</span>
+            </div>
+            <div class="host-profile-metric-row">
+              <span class="text-muted">On-Time Handover:</span>
+              <span class="fw-bold text-teal">98.5% Accuracy</span>
+            </div>
+            <div class="host-profile-metric-row">
+              <span class="text-muted">Asset Protection Shield:</span>
+              <span class="fw-bold text-success"><i class="bi bi-shield-fill-check me-1"></i>&#8377;50,000 Active</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- VERIFIED COMMERCIAL DOCUMENTS CARD -->
+        <div class="pedal-card p-4 bg-white border" style="border-radius: 18px;">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <h6 class="fw-bold mb-0 text-dark d-flex align-items-center gap-2">
+              <span class="section-icon-bubble" style="width: 28px; height: 28px; font-size: 0.85rem;">
+                <i class="bi bi-file-earmark-lock2"></i>
+              </span>
+              <span>Commercial Documents</span>
+            </h6>
+            <span class="badge bg-success-subtle text-success border">UIDAI &amp; RTO</span>
+          </div>
+
+          <div class="host-kyc-status-box mb-2.5">
+            <div class="d-flex align-items-center justify-content-between mb-1">
+              <div class="fw-bold small text-dark"><i class="bi bi-credit-card-2-front text-amber me-1"></i> Permanent Account Number (PAN)</div>
+              <span class="badge bg-success-subtle text-success" style="font-size: 0.65rem;">Verified</span>
+            </div>
+            <div class="small text-muted font-monospace">ABCDE1234F &bull; Suresh Deshmukh</div>
+          </div>
+
+          <div class="host-kyc-status-box mb-2.5">
+            <div class="d-flex align-items-center justify-content-between mb-1">
+              <div class="fw-bold small text-dark"><i class="bi bi-fingerprint text-teal me-1"></i> Aadhaar Card (Masked)</div>
+              <span class="badge bg-success-subtle text-success" style="font-size: 0.65rem;">UIDAI Linked</span>
+            </div>
+            <div class="small text-muted font-monospace">&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 8492</div>
+          </div>
+
+          <div class="host-kyc-status-box">
+            <div class="d-flex align-items-center justify-content-between mb-1">
+              <div class="fw-bold small text-dark"><i class="bi bi-card-checklist text-primary me-1"></i> Pune RTO Commercial Permit</div>
+              <span class="badge bg-success-subtle text-success" style="font-size: 0.65rem;">Approved</span>
+            </div>
+            <div class="small text-muted">Authorised for self-drive commercial rental in Maharashtra.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: OWNER STRUCTURED INFORMATION BLOCKS -->
+      <div class="col-12 col-lg-8">
+        <form id="ownerProfileForm">
+          <div class="pedal-card p-4 p-md-5 bg-white border" style="border-radius: 18px;">
+
+            <!-- SECTION 1: HOST BUSINESS & CONTACT DETAILS -->
+            <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+              <h5 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
+                <span class="section-icon-bubble">
+                  <i class="bi bi-person-lines-fill"></i>
+                </span>
+                <span>1. Host Business &amp; Contact Details</span>
+              </h5>
+              <span class="badge bg-light text-secondary border small">Public on Rental Slips</span>
+            </div>
+
+            <div class="row g-3 mb-4">
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold text-dark">Full Legal Name *</label>
+                <input type="text" class="form-control fleet-filter-input" id="hostLegalName" required>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold text-dark">Business / Trade Display Name *</label>
+                <input type="text" class="form-control fleet-filter-input" id="hostBusinessName" placeholder="e.g. Suresh Fleet Rentals" required>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold text-dark">Primary Mobile (WhatsApp for Rider Coordination) *</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-white border-end-0 text-success"><i class="bi bi-whatsapp"></i></span>
+                  <input type="tel" class="form-control fleet-filter-input border-start-0" id="hostPhone" required>
+                </div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold text-dark">Secondary / Emergency Phone</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-telephone"></i></span>
+                  <input type="tel" class="form-control fleet-filter-input border-start-0" id="hostSecondaryPhone" placeholder="+91 9876543210">
+                </div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold text-dark">Registered Email Address (Read-Only)</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-envelope"></i></span>
+                  <input type="email" class="form-control fleet-filter-input border-start-0 bg-light" id="hostEmail" readonly>
+                </div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold text-dark">Pune Operating Hub / Locality *</label>
+                <select class="form-select fleet-filter-input" id="hostArea" required>
+                  <option value="Kothrud">Kothrud</option>
+                  <option value="Baner">Baner</option>
+                  <option value="Hinjewadi">Hinjewadi Phase 1-3</option>
+                  <option value="Viman Nagar">Viman Nagar</option>
+                  <option value="Deccan Gymkhana">Deccan Gymkhana</option>
+                  <option value="Wakad">Wakad</option>
+                  <option value="Aundh">Aundh</option>
+                  <option value="Hadapsar">Hadapsar / Magarpatta</option>
+                  <option value="Shivajinagar">Shivajinagar</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold text-dark">Primary Handover Hub / Workshop Address in Pune *</label>
+                <input type="text" class="form-control fleet-filter-input" id="hostWorkshopAddress" placeholder="Shop / Building, Chowk / Street, Locality, Pune" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold text-dark">Landmark &amp; Directions for Riders *</label>
+                <input type="text" class="form-control fleet-filter-input" id="hostLandmark" placeholder="e.g. Opposite City Pride Multiplex, 200m from Kothrud Bus Depot">
+              </div>
+            </div>
+
+            <!-- SECTION 2: COMMERCIAL KYC & TAX COMPLIANCE -->
+            <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3 mt-4">
+              <h5 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
+                <span class="section-icon-bubble">
+                  <i class="bi bi-shield-check"></i>
+                </span>
+                <span>2. Commercial KYC &amp; Tax Compliance (Section 194-O)</span>
+              </h5>
+              <span class="badge bg-success-subtle text-success border small">RBI &amp; IT Compliant</span>
+            </div>
+
+            <div class="row g-3 mb-4">
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold text-dark">Permanent Account Number (PAN) *</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-white border-end-0 text-amber"><i class="bi bi-credit-card-2-front"></i></span>
+                  <input type="text" class="form-control fleet-filter-input border-start-0 text-uppercase font-monospace" id="hostPanNumber" placeholder="ABCDE1234F" required>
+                </div>
+                <small class="text-muted" style="font-size: 0.74rem;">Mandatory for quarterly 1% TDS tax credits (Form 16A).</small>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold text-dark">Aadhaar Card Number (Masked)</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-fingerprint"></i></span>
+                  <input type="text" class="form-control fleet-filter-input border-start-0 bg-light font-monospace" id="hostAadhaarNumber" value="•••• •••• 8492" readonly>
+                </div>
+                <small class="text-muted" style="font-size: 0.74rem;">UIDAI verification is linked to your registered mobile number.</small>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold text-dark">GSTIN (Optional for Fleet Operators)</label>
+                <input type="text" class="form-control fleet-filter-input text-uppercase font-monospace" id="hostGstin" placeholder="27ABCDE1234F1Z5 or N/A">
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold text-dark">TDS Exemption / Form 15G Status</label>
+                <input type="text" class="form-control fleet-filter-input bg-light" value="Standard 1% TDS Applicable (Section 194-O)" readonly>
+              </div>
+            </div>
+
+            <!-- SECTION 3: FLEET OPERATING PREFERENCES -->
+            <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3 mt-4">
+              <h5 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
+                <span class="section-icon-bubble">
+                  <i class="bi bi-sliders"></i>
+                </span>
+                <span>3. Fleet Handover &amp; Operating Preferences</span>
+              </h5>
+              <span class="badge bg-light text-secondary border small">Custom Host Rules</span>
+            </div>
+
+            <div class="row g-3 mb-4">
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold text-dark">Daily Handover &amp; Return Hours</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-clock"></i></span>
+                  <input type="text" class="form-control fleet-filter-input border-start-0" id="hostOperatingHours" value="08:00 AM – 09:30 PM">
+                </div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold text-dark">Minimum Rider Advance Notice</label>
+                <select class="form-select fleet-filter-input" id="hostAdvanceNotice">
+                  <option value="1 hour" selected>1 Hour Advance Notice</option>
+                  <option value="2 hours">2 Hours Advance Notice</option>
+                  <option value="4 hours">4 Hours Advance Notice</option>
+                  <option value="same day">Same Day (Minimum 6 Hours)</option>
+                </select>
+              </div>
+
+              <!-- Instant Booking Switch Card -->
+              <div class="col-12">
+                <div class="host-switch-card">
+                  <div>
+                    <div class="fw-bold text-dark small d-flex align-items-center gap-2">
+                      <i class="bi bi-lightning-charge-fill text-amber"></i>
+                      <span>Instant Booking Acceptance</span>
+                    </div>
+                    <div class="text-muted" style="font-size: 0.78rem;">Auto-accept bookings from KYC-verified Pune riders without requiring manual confirmation.</div>
+                  </div>
+                  <label class="host-switch-track mb-0 ms-3">
+                    <input type="checkbox" id="hostInstantBooking" checked>
+                    <span class="host-switch-slider"></span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Doorstep Delivery Switch Card -->
+              <div class="col-12">
+                <div class="host-switch-card">
+                  <div>
+                    <div class="fw-bold text-dark small d-flex align-items-center gap-2">
+                      <i class="bi bi-geo-alt-fill text-teal"></i>
+                      <span>Doorstep Vehicle Delivery</span>
+                    </div>
+                    <div class="text-muted" style="font-size: 0.78rem;">Provide doorstep delivery to rider's Pune location within 5km for a flat &#8377;100 convenience fee.</div>
+                  </div>
+                  <label class="host-switch-track mb-0 ms-3">
+                    <input type="checkbox" id="hostDeliveryAvailable">
+                    <span class="host-switch-slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- SECTION 4: SETTLEMENT BANK ACCOUNT SUMMARY -->
+            <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3 mt-4">
+              <h5 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
+                <span class="section-icon-bubble">
+                  <i class="bi bi-bank"></i>
+                </span>
+                <span>4. Settlement Bank Account Link</span>
+              </h5>
+              <a href="owner-earnings.html" class="text-decoration-none text-amber fw-semibold small">Manage Bank Ledger &rarr;</a>
+            </div>
+
+            <div class="bank-account-box mb-4">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="fw-bold text-dark fs-6">HDFC Bank Ltd. (Savings Account)</span>
+                <span class="badge bg-success-subtle text-success border"><i class="bi bi-check-circle-fill me-1"></i>Active</span>
+              </div>
+              <div class="small text-muted font-monospace mb-1">A/C: &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 9102 &bull; IFSC: HDFC0001042 (Kothrud Branch, Pune)</div>
+              <div class="small text-muted">Weekly auto-settlement: Every Monday 10:00 AM via IMPS directly into this account.</div>
+            </div>
+
+            <hr class="my-4" style="border-color: var(--host-warm-border);">
+
+            <!-- ACTION BUTTONS -->
+            <div class="d-flex justify-content-end align-items-center gap-3">
+              <button type="reset" class="btn btn-outline-secondary px-4 py-2" id="btnResetHostProfile">
+                Reset Changes
+              </button>
+              <button type="submit" class="btn btn-host-accent px-4 py-2 fs-6" id="btnSaveHostProfile">
+                <i class="bi bi-check-lg me-1"></i> Save Host Profile &amp; Settings
+              </button>
+            </div>
+
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- UPGRADED HOST PORTAL FOOTER -->
+  <footer class="site-footer">
+    <div class="container-fluid px-lg-4">
+      <div class="row g-4 justify-content-between">
+        <div class="col-12 col-md-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <div class="brand-logo-circle" style="width: 34px; height: 34px;">
+              <img src="../images/icons/brand-logo.png" alt="PedalPal Logo" width="28" height="28">
+            </div>
+            <span class="fs-4 fw-bold text-white"><span class="brand-pedal text-white">Pedal</span><span class="brand-pal">Pal</span></span>
+            <span class="badge bg-amber-subtle text-amber fw-bold ms-2" style="font-size: 0.7rem;">HOST HUB</span>
+          </div>
+          <p class="text-light mb-3" style="font-size: 0.92rem; line-height: 1.6;">
+            PedalPal Pune Host Partner Network. Empowering vehicle owners to earn safely with pre-verified Pune riders and automated payouts.
+          </p>
+          <div class="footer-loc-line small" style="color: #cbd5e1;">
+            <i class="bi bi-geo-alt text-teal me-1"></i> Pune Municipal Corporation (PMC) &amp; PCMC Limits
+          </div>
+        </div>
+
+        <div class="col-6 col-md-2">
+          <h5 class="footer-heading">Host Navigation</h5>
+          <a href="owner-dashboard.html" class="footer-link">Dashboard Home</a>
+          <a href="owner-profile.html" class="footer-link">Host Profile</a>
+          <a href="owner-bikes.html" class="footer-link">My Fleet</a>
+          <a href="add-bike.html" class="footer-link">Add Two-Wheeler</a>
+          <a href="owner-bookings.html" class="footer-link">Rental Requests</a>
+          <a href="owner-earnings.html" class="footer-link">Payout Ledger</a>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <h5 class="footer-heading">Host Safety &amp; Shield</h5>
+          <a href="javascript:void(0)" class="footer-link">&#8377;50,000 Asset Protection</a>
+          <a href="javascript:void(0)" class="footer-link">Digital KYC &amp; Verification</a>
+          <a href="javascript:void(0)" class="footer-link">Doorstep Handover Rules</a>
+          <a href="javascript:void(0)" class="footer-link">Pune Traffic Challan Policy</a>
+          <a href="javascript:void(0)" class="footer-link">Emergency Breakdown SOS</a>
+        </div>
+
+        <div class="col-12 col-md-3">
+          <h5 class="footer-heading">Pune Fleet Support</h5>
+          <div class="p-3 rounded-3 border border-secondary" style="background: rgba(255, 255, 255, 0.04);">
+            <div class="d-flex align-items-center gap-2 mb-2 text-warning fw-bold">
+              <i class="bi bi-telephone-fill"></i>
+              <span>1800-200-PEDAL (Ext. 2)</span>
+            </div>
+            <small class="text-white-50 d-block mb-2">Dedicated Host Support: 8 AM &ndash; 10 PM, 7 Days a Week</small>
+            <div class="small text-white-50">
+              <i class="bi bi-envelope text-teal me-1"></i> hosts@pedalpal.in
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom text-center mt-4 pt-3 border-top border-secondary border-opacity-25 d-flex flex-column flex-md-row align-items-center justify-content-between text-muted small">
+        <span>&copy; 2026 PedalPal Host Network. Academic College Demonstration Project.</span>
+        <div class="d-flex gap-3 mt-2 mt-md-0">
+          <a href="../index.html" class="text-decoration-none text-white-50">Customer Site</a>
+          <span class="text-white-25">&bull;</span>
+          <span class="text-white-50">Pune Hubs: Kothrud &bull; Baner &bull; Hinjewadi &bull; Viman Nagar</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script src="../js/owner.js"></script>
+  <script src="../js/app.js"></script>
+
+  <script>
+    $(document).ready(async function () {
+      if (window.PedalPalStorage && PedalPalStorage.init) {
+        await PedalPalStorage.init();
+      }
+      if (!PedalPalAuth.requireAuth(['owner', 'admin'])) return;
+      PedalPalOwner.initProfile();
+    });
+  </script>
+</body>
+</html>

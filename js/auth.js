@@ -101,7 +101,7 @@ const Auth = (function () {
         status: 'active',
         isVerified: assignedRole === 'owner' ? false : true,
         badge: assignedRole === 'owner' ? 'Pending Verification' : undefined,
-        avatar: assignedRole === 'owner' ? 'images/avatars/user-suresh.svg' : 'images/avatars/user-rahul.svg',
+        avatar: assignedRole === 'owner' ? 'images/avatars/user-suresh.jpg' : 'images/avatars/user-rahul.jpg',
         password: userData.password,
         createdAt: new Date().toISOString()
       };
@@ -117,6 +117,21 @@ const Auth = (function () {
         return { success: true, user };
       }
       return { success: false, message: "Could not find demo account for " + role };
+    },
+
+    loginGoogle(role = 'customer') {
+      const users = PedalPalStorage.getUsers();
+      let user = null;
+      if (role === 'owner') {
+        user = users.find(u => u.role === 'owner');
+      } else {
+        user = users.find(u => u.role === 'customer');
+      }
+      if (user) {
+        PedalPalStorage.setCurrentUser(user);
+        return { success: true, user };
+      }
+      return { success: false, message: "Could not authenticate with Google." };
     },
 
     logout() {

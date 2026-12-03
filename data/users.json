@@ -9,7 +9,7 @@
     "area": "Kothrud",
     "licenceNumber": "MH12-2021004921",
     "status": "active",
-    "avatar": "images/avatars/user-rahul.svg",
+    "avatar": "images/avatars/default-user.svg",
     "password": "Password@123"
   },
   {
@@ -271,7 +271,7 @@
     "badge": "Verified Owner",
     "rating": 4.9,
     "totalEarnings": 42500,
-    "avatar": "images/avatars/user-suresh.svg",
+    "avatar": "images/avatars/default-user.svg",
     "password": "Password@123"
   },
   {
@@ -567,7 +567,7 @@
     "role": "admin",
     "city": "Pune",
     "area": "Shivajinagar",
-    "avatar": "images/avatars/admin.svg",
+    "avatar": "images/avatars/default-user.svg",
     "password": "Admin@123"
   }
 ]

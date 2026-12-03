@@ -57,14 +57,52 @@ function setupNavbar() {
     // 2. Hide Notification Bell for guests
     $('#navNotifBellBtn, #notificationsBellBtn').addClass('d-none');
 
-    // 3. Show Login & Sign Up buttons (no role switcher, no fake user)
+    // 3. Show Elevated Login Dropdown & Register button (Role-specific for Customer & Owner; Admin is restricted)
     if ($userArea.length) {
       $userArea.html(`
-        <a href="${prefix}login.html" class="btn btn-sm btn-outline-teal fw-bold px-3 py-1 rounded-pill">
-          <i class="bi bi-box-arrow-in-right me-1"></i> Login
-        </a>
-        <a href="${prefix}register.html" class="btn btn-sm btn-pedal-primary fw-bold px-3 py-1 rounded-pill text-white">
-          <i class="bi bi-person-plus me-1"></i> Sign Up
+        <div class="dropdown">
+          <button class="btn btn-sm btn-pedal-accent fw-bold px-3 py-1 rounded-pill dropdown-toggle d-flex align-items-center gap-1 border-0" type="button" id="navLoginDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="box-shadow: none !important;">
+            <i class="bi bi-box-arrow-in-right me-1"></i> Login
+          </button>
+          <div class="dropdown-menu dropdown-menu-end nav-login-menu-panel mt-2 p-2 border-0" aria-labelledby="navLoginDropdown">
+            <div class="nav-login-menu-header">
+              <span><i class="bi bi-shield-lock me-1"></i> Choose Portal</span>
+              <span class="badge bg-light text-muted border">Pune</span>
+            </div>
+            <a class="nav-role-dropdown-card card-customer" href="${prefix}login.html?role=customer">
+              <div class="nav-role-icon-box icon-box-customer">
+                <i class="bi bi-person-fill"></i>
+              </div>
+              <div class="flex-grow-1">
+                <div class="nav-role-title-row">
+                  <span class="nav-role-name">Customer Login</span>
+                  <span class="nav-role-pill-badge badge-rider">Rider</span>
+                </div>
+                <div class="nav-role-subtitle">Rent two-wheelers in Pune</div>
+              </div>
+              <i class="bi bi-chevron-right nav-role-chevron"></i>
+            </a>
+            <a class="nav-role-dropdown-card card-owner" href="${prefix}login.html?role=owner">
+              <div class="nav-role-icon-box icon-box-owner">
+                <i class="bi bi-shop"></i>
+              </div>
+              <div class="flex-grow-1">
+                <div class="nav-role-title-row">
+                  <span class="nav-role-name">Bike Owner / Host</span>
+                  <span class="nav-role-pill-badge badge-host">Host</span>
+                </div>
+                <div class="nav-role-subtitle">Manage fleet &amp; bookings</div>
+              </div>
+              <i class="bi bi-chevron-right nav-role-chevron"></i>
+            </a>
+            <div class="nav-login-menu-footer">
+              <span class="text-muted">New user?</span>
+              <a href="${prefix}register.html" class="fw-bold text-teal text-decoration-none">Create Account &rarr;</a>
+            </div>
+          </div>
+        </div>
+        <a href="${prefix}register.html" class="btn btn-sm btn-outline-teal fw-bold px-3 py-1 rounded-pill">
+          <i class="bi bi-person-plus me-1"></i> Register
         </a>
       `);
     }
@@ -79,21 +117,25 @@ function setupNavbar() {
     if ($navLinks.length) {
       const path = window.location.pathname;
       if (user.role === 'customer') {
+        const isCustomerHome = path.endsWith('customer-dashboard.html');
         $navLinks.html(`
-          <a href="${rootPrefix}index.html" class="nav-menu-link ${path.endsWith('index.html') ? 'active' : ''}">Home</a>
+          <a href="${prefix}customer-dashboard.html" class="nav-menu-link ${isCustomerHome ? 'active' : ''}">Home</a>
           <a href="${prefix}bikes.html" class="nav-menu-link ${path.endsWith('bikes.html') ? 'active' : ''}">Explore Bikes</a>
           <a href="${prefix}compare.html" class="nav-menu-link ${path.endsWith('compare.html') ? 'active' : ''}">Compare</a>
           <a href="${prefix}wishlist.html" class="nav-menu-link ${path.endsWith('wishlist.html') ? 'active' : ''}">Wishlist</a>
           <a href="${prefix}my-bookings.html" class="nav-menu-link ${path.endsWith('my-bookings.html') ? 'active' : ''}">My Bookings</a>
         `);
+        $('.brand-wrapper').attr('href', `${prefix}customer-dashboard.html`);
       } else if (user.role === 'owner') {
+        const isOwnerHome = path.endsWith('owner-dashboard.html');
         $navLinks.html(`
-          <a href="${prefix}owner-dashboard.html" class="nav-menu-link ${path.endsWith('owner-dashboard.html') ? 'active' : ''}">Dashboard</a>
+          <a href="${prefix}owner-dashboard.html" class="nav-menu-link ${isOwnerHome ? 'active' : ''}">Home</a>
           <a href="${prefix}owner-bikes.html" class="nav-menu-link ${path.endsWith('owner-bikes.html') ? 'active' : ''}">My Bikes</a>
           <a href="${prefix}add-bike.html" class="nav-menu-link ${path.endsWith('add-bike.html') ? 'active' : ''}">Add Bike</a>
           <a href="${prefix}owner-bookings.html" class="nav-menu-link ${path.endsWith('owner-bookings.html') ? 'active' : ''}">Rental Requests</a>
           <a href="${prefix}owner-earnings.html" class="nav-menu-link ${path.endsWith('owner-earnings.html') ? 'active' : ''}">Earnings</a>
         `);
+        $('.brand-wrapper').attr('href', `${prefix}owner-dashboard.html`);
       } else if (user.role === 'admin') {
         $navLinks.html(`
           <a href="${prefix}admin-dashboard.html" class="nav-menu-link ${path.endsWith('admin-dashboard.html') ? 'active' : ''}">Overview</a>
@@ -108,56 +150,146 @@ function setupNavbar() {
 
     // 3. Role-specific User Profile Dropdown
     if ($userArea.length) {
-      const avatarSrc = rootPrefix + (user.avatar || 'images/avatars/user-rahul.svg');
-      const firstName = user.name.split(' ')[0];
+      let avatarSrc = user.avatar || 'images/avatars/default-user.svg';
+      if (!avatarSrc.startsWith('data:image/')) {
+        avatarSrc = rootPrefix + avatarSrc;
+      }
+      if (avatarSrc.endsWith('user-rahul.svg') || avatarSrc.endsWith('user-suresh.svg') || avatarSrc.endsWith('user-priya.jpg')) {
+        avatarSrc = rootPrefix + 'images/avatars/default-user.svg';
+      }
+      const firstName = user.name ? user.name.split(' ')[0] : 'User';
+      const roleLabel = user.role === 'customer' ? 'Rider' : user.role === 'owner' ? 'Host' : 'Admin';
 
-      let menuItems = '';
+      let menuItemsHtml = '';
       if (user.role === 'customer') {
-        menuItems = `
-          <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="${prefix}customer-dashboard.html"><i class="bi bi-speedometer2 text-teal me-2"></i>Customer Dashboard</a></li>
-          <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="${prefix}my-bookings.html"><i class="bi bi-card-checklist text-primary me-2"></i>My Bookings</a></li>
-          <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="${prefix}wishlist.html"><i class="bi bi-heart text-danger me-2"></i>Wishlist</a></li>
-          <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="${prefix}profile.html"><i class="bi bi-person-gear text-secondary me-2"></i>My Profile</a></li>
+        menuItemsHtml = `
+          <div class="nav-user-menu-section-label">Rider Hub</div>
+          <a class="nav-user-menu-item" href="${prefix}customer-dashboard.html">
+            <div class="nav-user-item-icon icon-dashboard"><i class="bi bi-speedometer2"></i></div>
+            <div class="nav-user-item-text">
+              <span class="nav-user-item-title">Customer Dashboard</span>
+              <span class="nav-user-item-sub">Overview &amp; active rides</span>
+            </div>
+            <i class="bi bi-chevron-right nav-user-item-arrow"></i>
+          </a>
+          <a class="nav-user-menu-item" href="${prefix}my-bookings.html">
+            <div class="nav-user-item-icon icon-bookings"><i class="bi bi-card-checklist"></i></div>
+            <div class="nav-user-item-text">
+              <span class="nav-user-item-title">My Bookings</span>
+              <span class="nav-user-item-sub">Reservations &amp; invoices</span>
+            </div>
+            <i class="bi bi-chevron-right nav-user-item-arrow"></i>
+          </a>
+          <a class="nav-user-menu-item" href="${prefix}wishlist.html">
+            <div class="nav-user-item-icon icon-wishlist"><i class="bi bi-heart"></i></div>
+            <div class="nav-user-item-text">
+              <span class="nav-user-item-title">Saved Wishlist</span>
+              <span class="nav-user-item-sub">Shortlisted vehicles</span>
+            </div>
+            <i class="bi bi-chevron-right nav-user-item-arrow"></i>
+          </a>
+          <a class="nav-user-menu-item" href="${prefix}profile.html">
+            <div class="nav-user-item-icon icon-profile"><i class="bi bi-person-gear"></i></div>
+            <div class="nav-user-item-text">
+              <span class="nav-user-item-title">My Profile &amp; KYC</span>
+              <span class="nav-user-item-sub">DL &amp; verification details</span>
+            </div>
+            <i class="bi bi-chevron-right nav-user-item-arrow"></i>
+          </a>
         `;
       } else if (user.role === 'owner') {
-        menuItems = `
-          <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="${prefix}owner-dashboard.html"><i class="bi bi-speedometer2 text-primary me-2"></i>Owner Dashboard</a></li>
-          <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="${prefix}owner-bikes.html"><i class="bi bi-bicycle text-success me-2"></i>My Bikes</a></li>
-          <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="${prefix}add-bike.html"><i class="bi bi-plus-circle text-info me-2"></i>Add New Bike</a></li>
-          <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="${prefix}owner-bookings.html"><i class="bi bi-inbox text-warning me-2"></i>Rental Requests</a></li>
-          <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="${prefix}owner-earnings.html"><i class="bi bi-cash-stack text-success me-2"></i>Earnings & Payouts</a></li>
+        menuItemsHtml = `
+          <div class="nav-user-menu-section-label">Host Management</div>
+          <a class="nav-user-menu-item" href="${prefix}owner-dashboard.html">
+            <div class="nav-user-item-icon icon-dashboard"><i class="bi bi-speedometer2"></i></div>
+            <div class="nav-user-item-text">
+              <span class="nav-user-item-title">Owner Dashboard</span>
+              <span class="nav-user-item-sub">Performance &amp; fleet stats</span>
+            </div>
+            <i class="bi bi-chevron-right nav-user-item-arrow"></i>
+          </a>
+          <a class="nav-user-menu-item" href="${prefix}owner-bikes.html">
+            <div class="nav-user-item-icon icon-bikes"><i class="bi bi-bicycle"></i></div>
+            <div class="nav-user-item-text">
+              <span class="nav-user-item-title">My Fleet</span>
+              <span class="nav-user-item-sub">Manage listed two-wheelers</span>
+            </div>
+            <i class="bi bi-chevron-right nav-user-item-arrow"></i>
+          </a>
+          <a class="nav-user-menu-item" href="${prefix}add-bike.html">
+            <div class="nav-user-item-icon icon-add"><i class="bi bi-plus-circle"></i></div>
+            <div class="nav-user-item-text">
+              <span class="nav-user-item-title">Add New Bike</span>
+              <span class="nav-user-item-sub">List vehicle for rental</span>
+            </div>
+            <i class="bi bi-chevron-right nav-user-item-arrow"></i>
+          </a>
+          <a class="nav-user-menu-item" href="${prefix}owner-bookings.html">
+            <div class="nav-user-item-icon icon-bookings"><i class="bi bi-inbox"></i></div>
+            <div class="nav-user-item-text">
+              <span class="nav-user-item-title">Rental Requests</span>
+              <span class="nav-user-item-sub">Incoming bookings &amp; approvals</span>
+            </div>
+            <i class="bi bi-chevron-right nav-user-item-arrow"></i>
+          </a>
+          <a class="nav-user-menu-item" href="${prefix}owner-earnings.html">
+            <div class="nav-user-item-icon icon-earnings"><i class="bi bi-cash-stack"></i></div>
+            <div class="nav-user-item-text">
+              <span class="nav-user-item-title">Earnings &amp; Payouts</span>
+              <span class="nav-user-item-sub">Direct bank transfers</span>
+            </div>
+            <i class="bi bi-chevron-right nav-user-item-arrow"></i>
+          </a>
         `;
       } else if (user.role === 'admin') {
-        menuItems = `
-          <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="${prefix}admin-dashboard.html"><i class="bi bi-speedometer2 text-danger me-2"></i>Admin Dashboard</a></li>
-          <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="${prefix}admin-customers.html"><i class="bi bi-people me-2"></i>Manage Customers</a></li>
-          <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="${prefix}admin-owners.html"><i class="bi bi-person-badge me-2"></i>Manage Owners</a></li>
-          <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="${prefix}admin-bikes.html"><i class="bi bi-bicycle me-2"></i>Fleet Moderation</a></li>
-          <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="${prefix}admin-bookings.html"><i class="bi bi-receipt me-2"></i>Bookings Audit</a></li>
-          <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="${prefix}admin-reports.html"><i class="bi bi-graph-up me-2"></i>Reports & Analytics</a></li>
+        menuItemsHtml = `
+          <div class="nav-user-menu-section-label">Admin Console</div>
+          <a class="nav-user-menu-item" href="${prefix}admin-dashboard.html">
+            <div class="nav-user-item-icon icon-dashboard"><i class="bi bi-speedometer2"></i></div>
+            <div class="nav-user-item-text">
+              <span class="nav-user-item-title">Admin Dashboard</span>
+              <span class="nav-user-item-sub">Fleet &amp; city oversight</span>
+            </div>
+            <i class="bi bi-chevron-right nav-user-item-arrow"></i>
+          </a>
         `;
       }
 
+      const roleSubtext = user.role === 'owner' ? 'Fleet Host' : (user.role === 'admin' ? 'Admin Console' : 'Verified Rider');
       $userArea.html(`
         <div class="dropdown">
-          <button class="nav-user-pill dropdown-toggle d-flex align-items-center gap-2 border bg-white" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-            <img src="${avatarSrc}" alt="${user.name}" width="28" height="28" class="rounded-circle border">
-            <span class="fw-semibold text-dark">${firstName}</span>
-            <span class="nav-role-badge role-${user.role}">${user.role.toUpperCase()}</span>
+          <button class="nav-user-btn dropdown-toggle border" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <img src="${avatarSrc}" alt="${user.name}" class="nav-user-avatar-img">
+            <div class="nav-user-info-stack d-none d-sm-flex">
+              <span class="nav-user-name-title">${firstName}</span>
+              <span class="nav-user-subtext"><span class="role-dot dot-${user.role}"></span>${roleSubtext}</span>
+            </div>
+            <i class="bi bi-chevron-down nav-user-chevron"></i>
           </button>
-          <ul class="dropdown-menu dropdown-menu-end shadow-lg rounded-4 p-2" style="min-width: 240px;">
-            <li class="px-3 py-2 border-bottom mb-1">
-              <div class="fw-bold text-dark small">${user.name}</div>
-              <small class="text-muted d-block text-truncate">${user.email}</small>
-            </li>
-            ${menuItems}
-            <li><hr class="dropdown-divider"></li>
-            <li>
-              <button class="dropdown-item rounded-3 py-2 text-danger fw-bold" id="navLogoutBtn">
-                <i class="bi bi-box-arrow-right me-2"></i> Logout
+          <div class="dropdown-menu dropdown-menu-end nav-user-menu-panel border-0">
+            <div class="nav-user-menu-header">
+              <div class="d-flex align-items-center gap-3">
+                <img src="${avatarSrc}" alt="${user.name}" class="nav-user-header-avatar">
+                <div class="flex-grow-1 overflow-hidden">
+                  <div class="d-flex align-items-center gap-1">
+                    <span class="nav-user-fullname text-truncate">${user.name}</span>
+                    <i class="bi bi-patch-check-fill text-teal small" title="Verified Account"></i>
+                  </div>
+                  <span class="nav-user-email text-truncate">${user.email}</span>
+                  <span class="nav-user-meta-badge"><i class="bi bi-geo-alt-fill me-1"></i>Pune Verified ${roleLabel}</span>
+                </div>
+              </div>
+            </div>
+            <div class="nav-user-menu-body">
+              ${menuItemsHtml}
+            </div>
+            <div class="nav-user-menu-footer">
+              <button class="nav-user-signout-btn" id="navLogoutBtn">
+                <div class="nav-user-item-icon icon-logout"><i class="bi bi-box-arrow-right"></i></div>
+                <span>Sign Out</span>
               </button>
-            </li>
-          </ul>
+            </div>
+          </div>
         </div>
       `);
     }
@@ -257,5 +389,68 @@ function setupGlobalActions() {
     PedalPalStorage.removeFromCompare(bikeId);
     PedalPalComparison.renderComparisonMatrix('#compareMatrixContainer');
     PedalPalNotifications.showToast('Removed from comparison.', 'info');
+  });
+
+  // Global Notification Bell Click -> Render notification list & show modal
+  $(document).on('click', '#navNotifBellBtn, #notificationsBellBtn', function (e) {
+    e.preventDefault();
+    if (window.PedalPalNotifications && PedalPalNotifications.renderModalList) {
+      PedalPalNotifications.renderModalList();
+    }
+    const modalEl = document.getElementById('notificationsModal');
+    if (modalEl && window.bootstrap) {
+      const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+      modal.show();
+    }
+  });
+
+  // Mark all notifications read
+  $(document).on('click', '#btnMarkAllNotifsRead', function (e) {
+    e.preventDefault();
+    const user = PedalPalStorage.getCurrentUser();
+    if (window.PedalPalStorage && PedalPalStorage.markAllNotificationsRead) {
+      PedalPalStorage.markAllNotificationsRead(user ? user.id : null);
+    }
+    if (window.PedalPalNotifications) {
+      PedalPalNotifications.updateBadge();
+      PedalPalNotifications.renderModalList();
+      PedalPalNotifications.showToast('All notifications marked as read.', 'info');
+    }
+  });
+
+  // Custom Search Dropdown selection for Location in Pune
+  $(document).on('click', '#locationDropdownWrapper .search-dropdown-item', function (e) {
+    e.preventDefault();
+    const val = $(this).data('value');
+    const label = $(this).data('label');
+    $('#homeSearchLocation').val(val);
+    $('#locationTriggerText').text(label);
+    $('#locationDropdownWrapper .search-dropdown-item').removeClass('active');
+    $(this).addClass('active');
+
+    // Close Bootstrap dropdown menu
+    const triggerEl = document.querySelector('#locationDropdownWrapper [data-bs-toggle="dropdown"]');
+    if (triggerEl && window.bootstrap) {
+      const dd = bootstrap.Dropdown.getInstance(triggerEl);
+      if (dd) dd.hide();
+    }
+  });
+
+  // Custom Search Dropdown selection for Vehicle Category
+  $(document).on('click', '#categoryDropdownWrapper .search-dropdown-item', function (e) {
+    e.preventDefault();
+    const val = $(this).data('value');
+    const label = $(this).data('label');
+    $('#homeSearchCategory').val(val);
+    $('#categoryTriggerText').text(label);
+    $('#categoryDropdownWrapper .search-dropdown-item').removeClass('active');
+    $(this).addClass('active');
+
+    // Close Bootstrap dropdown menu
+    const triggerEl = document.querySelector('#categoryDropdownWrapper [data-bs-toggle="dropdown"]');
+    if (triggerEl && window.bootstrap) {
+      const dd = bootstrap.Dropdown.getInstance(triggerEl);
+      if (dd) dd.hide();
+    }
   });
 }

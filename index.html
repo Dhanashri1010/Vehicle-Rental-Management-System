@@ -17,8 +17,9 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/home.css">
 </head>
-<body>
+<body class="home-page">
 
   <!-- =====================================================================
        SITE HEADER & NAVIGATION BAR
@@ -27,12 +28,14 @@
     <div class="container d-flex align-items-center justify-content-between py-2 flex-wrap gap-2">
       <!-- Brand Logo -->
       <a href="index.html" class="brand-wrapper" aria-label="PedalPal Home">
-        <div class="brand-icon">
-          <i class="bi bi-bicycle"></i>
+        <div class="brand-logo-circle">
+          <img src="images/icons/brand-logo.png" alt="PedalPal Logo" width="36" height="36">
         </div>
         <div>
-          <span class="brand-name" data-i18n="app_name">PedalPal</span>
-          <div class="brand-tagline d-none d-sm-block" data-i18n="tagline">Your Ride. Your Way.</div>
+          <div class="brand-name">
+            <span class="brand-pedal">Pedal</span><span class="brand-pal">Pal</span>
+          </div>
+          <div class="brand-tagline d-none d-sm-block">Two-Wheeler Rentals &bull; Pune</div>
         </div>
       </a>
 
@@ -48,11 +51,12 @@
 
       <!-- Right Action Controls -->
       <div class="d-flex align-items-center gap-2 gap-md-3">
-        <!-- Language Switcher Bar -->
-        <div class="lang-toggle-bar" role="group" aria-label="Select Language">
-          <button type="button" class="lang-btn active" data-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
-          <button type="button" class="lang-btn" data-lang="mr">मराठी</button>
+        <!-- Language Selector Dropdown -->
+        <div class="lang-select-wrapper">
+          <select class="form-select form-select-sm lang-select-dropdown" id="langSelectDropdown" aria-label="Select Language">
+            <option value="en" selected>English</option>
+            <option value="mr">मराठी</option>
+          </select>
         </div>
 
         <!-- Speech Synthesis Voice Reader -->
@@ -71,11 +75,49 @@
 
         <!-- Dynamic User Auth Area (Hydrated by js/app.js) -->
         <div id="navAuthArea" class="d-flex align-items-center gap-2">
-          <a href="pages/login.html" class="btn btn-sm btn-outline-teal fw-bold px-3 py-1 rounded-pill">
-            <i class="bi bi-box-arrow-in-right me-1"></i> Login
-          </a>
-          <a href="pages/register.html" class="btn btn-sm btn-pedal-primary fw-bold px-3 py-1 rounded-pill text-white">
-            <i class="bi bi-person-plus me-1"></i> Sign Up
+          <div class="dropdown">
+            <button class="btn btn-sm btn-pedal-accent fw-bold px-3 py-1 rounded-pill dropdown-toggle d-flex align-items-center gap-1 border-0" type="button" id="loginDropdownBtn" data-bs-toggle="dropdown" aria-expanded="false" style="box-shadow: none !important;">
+              <i class="bi bi-box-arrow-in-right me-1"></i> Login
+            </button>
+            <div class="dropdown-menu dropdown-menu-end nav-login-menu-panel mt-2 p-2 border-0" aria-labelledby="loginDropdownBtn">
+              <div class="nav-login-menu-header">
+                <span><i class="bi bi-shield-lock me-1"></i> Choose Portal</span>
+                <span class="badge bg-light text-muted border">Pune</span>
+              </div>
+              <a class="nav-role-dropdown-card card-customer" href="pages/login.html?role=customer">
+                <div class="nav-role-icon-box icon-box-customer">
+                  <i class="bi bi-person-fill"></i>
+                </div>
+                <div class="flex-grow-1">
+                  <div class="nav-role-title-row">
+                    <span class="nav-role-name">Customer Login</span>
+                    <span class="nav-role-pill-badge badge-rider">Rider</span>
+                  </div>
+                  <div class="nav-role-subtitle">Rent two-wheelers in Pune</div>
+                </div>
+                <i class="bi bi-chevron-right nav-role-chevron"></i>
+              </a>
+              <a class="nav-role-dropdown-card card-owner" href="pages/login.html?role=owner">
+                <div class="nav-role-icon-box icon-box-owner">
+                  <i class="bi bi-shop"></i>
+                </div>
+                <div class="flex-grow-1">
+                  <div class="nav-role-title-row">
+                    <span class="nav-role-name">Bike Owner / Host</span>
+                    <span class="nav-role-pill-badge badge-host">Host</span>
+                  </div>
+                  <div class="nav-role-subtitle">Manage fleet &amp; bookings</div>
+                </div>
+                <i class="bi bi-chevron-right nav-role-chevron"></i>
+              </a>
+              <div class="nav-login-menu-footer">
+                <span class="text-muted">New user?</span>
+                <a href="pages/register.html" class="fw-bold text-teal text-decoration-none">Create Account &rarr;</a>
+              </div>
+            </div>
+          </div>
+          <a href="pages/register.html" class="btn btn-sm btn-outline-teal fw-bold px-3 py-1 rounded-pill">
+            <i class="bi bi-person-plus me-1"></i> Register
           </a>
         </div>
       </div>
@@ -86,19 +128,25 @@
     <!-- =====================================================================
          1. HERO SECTION & INTEGRATED SEARCH
          ===================================================================== -->
-    <section class="py-5" style="background: linear-gradient(180deg, #f8fafc 0%, #edf4f5 100%); border-bottom: 1px solid var(--border-color);">
+    <section class="py-5 hero-section-wrap">
       <div class="container">
         <div class="row align-items-center g-4 mb-5">
           <div class="col-12 col-lg-7">
-            <span class="badge bg-teal-subtle text-teal fw-bold px-3 py-2 rounded-pill mb-3 fs-6">
-              <i class="bi bi-shield-check me-1"></i> Verified Pune Two-Wheeler Rental
-            </span>
+            <div class="hero-trust-badge">
+              <i class="bi bi-shield-check-fill badge-icon"></i>
+              <span>Verified Pune Two-Wheeler Rental &bull; 100% Refundable Deposit</span>
+            </div>
             <h1 class="display-5 fw-bold text-dark mb-3" data-i18n="hero_title">
-              Find Your Perfect Ride in Pune
+              Find Your Perfect <span class="text-gradient-teal">Ride in Pune</span>
             </h1>
-            <p class="lead text-secondary mb-4" data-i18n="hero_subtitle">
+            <p class="lead text-secondary mb-3" data-i18n="hero_subtitle">
               Rent verified bikes and scooters with doorstep delivery, free sanitized helmets, and 100% refundable safety deposit.
             </p>
+            <div class="d-flex flex-wrap gap-3 text-secondary small fw-bold mb-4">
+              <span><i class="bi bi-check-circle-fill text-teal me-1"></i> Free Sanitized Helmet</span>
+              <span><i class="bi bi-check-circle-fill text-teal me-1"></i> 60-Min Doorstep Delivery</span>
+              <span><i class="bi bi-check-circle-fill text-teal me-1"></i> Zero Deposit Delay</span>
+            </div>
             <div class="d-flex flex-wrap gap-3">
               <a href="pages/bikes.html" class="btn btn-pedal-accent btn-lg">
                 <i class="bi bi-search"></i>
@@ -110,8 +158,35 @@
               </a>
             </div>
           </div>
-          <div class="col-12 col-lg-5 text-center">
-            <img src="images/banners/hero-motorcycle.svg" alt="PedalPal Pune Bike Rental" class="img-fluid rounded-4 shadow-sm" style="max-height: 380px; width: 100%; object-fit: contain;">
+          <div class="col-12 col-lg-5">
+            <div class="hero-showcase-card">
+              <img src="images/banners/hero-bike.jpg" alt="Royal Enfield Classic 350 - Pune Rental" class="hero-showcase-img">
+              <div class="hero-showcase-gradient"></div>
+              
+              <!-- Top Badges -->
+              <div class="hero-showcase-top">
+                <span class="badge-live-pulse">
+                  <span class="pulse-dot"></span> AVAILABLE IN PUNE
+                </span>
+                <span class="badge-rating-glass">
+                  <i class="bi bi-star-fill text-warning"></i> 4.9 (1.8k reviews)
+                </span>
+              </div>
+              
+              <!-- Bottom Showcase Info -->
+              <div class="hero-showcase-bottom">
+                <div class="hero-showcase-title">Royal Enfield Classic 350</div>
+                <div class="hero-showcase-meta">
+                  <span class="hero-meta-pill"><i class="bi bi-geo-alt text-teal me-1"></i>Kothrud &amp; Hinjewadi</span>
+                  <span class="hero-meta-pill"><i class="bi bi-fuel-pump-fill text-info me-1"></i>36 km/l</span>
+                  <span class="hero-meta-pill"><i class="bi bi-shield-fill-check text-success me-1"></i>Helmet Free</span>
+                </div>
+                <div class="hero-price-row">
+                  <div class="hero-price-amount">&#8377;850 <span>/ day</span></div>
+                  <div class="hero-deposit-badge">&#10003; 100% Refundable Deposit</div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -122,60 +197,256 @@
               <!-- Location in Pune -->
               <div class="col-12 col-md-6 col-lg-3">
                 <div class="search-field-unit">
-                  <label for="homeSearchLocation" class="search-field-label" data-i18n="search_where_label">
-                    <i class="bi bi-geo-alt-fill text-danger"></i> Location in Pune
+                  <label class="search-field-label text-teal fw-bold mb-1">
+                    <i class="bi bi-geo-alt-fill text-teal me-1"></i> <span data-i18n="search_where_label">Location in Pune</span>
                   </label>
-                  <select id="homeSearchLocation" name="location" class="search-field-input form-select">
-                    <option value="all">All Pune Areas</option>
-                    <option value="Kothrud">Kothrud</option>
-                    <option value="Baner">Baner</option>
-                    <option value="Hinjewadi">Hinjewadi</option>
-                    <option value="Wakad">Wakad</option>
-                    <option value="Viman Nagar">Viman Nagar</option>
-                    <option value="Hadapsar">Hadapsar</option>
-                    <option value="Deccan Gymkhana">Deccan Gymkhana</option>
-                    <option value="Aundh">Aundh</option>
-                    <option value="Shivajinagar">Shivajinagar</option>
-                    <option value="Kharadi">Kharadi</option>
-                    <option value="Pimple Saudagar">Pimple Saudagar</option>
-                    <option value="FC Road">FC Road</option>
-                  </select>
+                  <input type="hidden" id="homeSearchLocation" name="location" value="all">
+                  <div class="dropdown" id="locationDropdownWrapper">
+                    <div class="search-field-trigger d-flex align-items-center justify-content-between" data-bs-toggle="dropdown" data-bs-auto-close="true" aria-expanded="false" role="button" tabindex="0">
+                      <span class="search-field-val" id="locationTriggerText">All Pune Areas</span>
+                      <i class="bi bi-chevron-down search-field-chevron"></i>
+                    </div>
+                    <ul class="dropdown-menu search-custom-dropdown p-2 shadow-lg border-0" aria-labelledby="locationDropdownWrapper">
+                      <li>
+                        <button type="button" class="dropdown-item search-dropdown-item active d-flex align-items-center gap-3" data-value="all" data-label="All Pune Areas">
+                          <div class="search-drop-icon bg-light text-teal">
+                            <i class="bi bi-geo-alt-fill"></i>
+                          </div>
+                          <div class="flex-grow-1">
+                            <div class="fw-bold item-name text-dark">All Pune Areas</div>
+                            <small class="text-muted d-block" style="font-size: 0.78rem;">Entire Pune Municipal Limits &amp; PCMC</small>
+                          </div>
+                        </button>
+                      </li>
+                      <li><hr class="dropdown-divider my-1"></li>
+                      <li>
+                        <button type="button" class="dropdown-item search-dropdown-item d-flex align-items-center gap-3" data-value="Kothrud" data-label="Kothrud">
+                          <div class="search-drop-icon bg-light text-secondary">
+                            <i class="bi bi-pin-map"></i>
+                          </div>
+                          <div class="flex-grow-1">
+                            <div class="fw-bold item-name text-dark">Kothrud</div>
+                            <small class="text-muted d-block" style="font-size: 0.78rem;">MIT WPU / Paud Rd / Karve Nagar</small>
+                          </div>
+                        </button>
+                      </li>
+                      <li>
+                        <button type="button" class="dropdown-item search-dropdown-item d-flex align-items-center gap-3" data-value="Baner" data-label="Baner">
+                          <div class="search-drop-icon bg-light text-secondary">
+                            <i class="bi bi-pin-map"></i>
+                          </div>
+                          <div class="flex-grow-1">
+                            <div class="fw-bold item-name text-dark">Baner</div>
+                            <small class="text-muted d-block" style="font-size: 0.78rem;">High Street / Balewadi Stadium</small>
+                          </div>
+                        </button>
+                      </li>
+                      <li>
+                        <button type="button" class="dropdown-item search-dropdown-item d-flex align-items-center gap-3" data-value="Hinjewadi" data-label="Hinjewadi">
+                          <div class="search-drop-icon bg-light text-secondary">
+                            <i class="bi bi-pin-map"></i>
+                          </div>
+                          <div class="flex-grow-1">
+                            <div class="fw-bold item-name text-dark">Hinjewadi</div>
+                            <small class="text-muted d-block" style="font-size: 0.78rem;">Rajiv Gandhi IT Park Phase 1, 2 &amp; 3</small>
+                          </div>
+                        </button>
+                      </li>
+                      <li>
+                        <button type="button" class="dropdown-item search-dropdown-item d-flex align-items-center gap-3" data-value="Wakad" data-label="Wakad">
+                          <div class="search-drop-icon bg-light text-secondary">
+                            <i class="bi bi-pin-map"></i>
+                          </div>
+                          <div class="flex-grow-1">
+                            <div class="fw-bold item-name text-dark">Wakad</div>
+                            <small class="text-muted d-block" style="font-size: 0.78rem;">Dange Chowk / Bhumkar Chowk</small>
+                          </div>
+                        </button>
+                      </li>
+                      <li>
+                        <button type="button" class="dropdown-item search-dropdown-item d-flex align-items-center gap-3" data-value="Viman Nagar" data-label="Viman Nagar">
+                          <div class="search-drop-icon bg-light text-secondary">
+                            <i class="bi bi-pin-map"></i>
+                          </div>
+                          <div class="flex-grow-1">
+                            <div class="fw-bold item-name text-dark">Viman Nagar</div>
+                            <small class="text-muted d-block" style="font-size: 0.78rem;">Pune Airport / Phoenix Marketcity</small>
+                          </div>
+                        </button>
+                      </li>
+                      <li>
+                        <button type="button" class="dropdown-item search-dropdown-item d-flex align-items-center gap-3" data-value="Hadapsar" data-label="Hadapsar">
+                          <div class="search-drop-icon bg-light text-secondary">
+                            <i class="bi bi-pin-map"></i>
+                          </div>
+                          <div class="flex-grow-1">
+                            <div class="fw-bold item-name text-dark">Hadapsar</div>
+                            <small class="text-muted d-block" style="font-size: 0.78rem;">Magarpatta City / SP Infocity</small>
+                          </div>
+                        </button>
+                      </li>
+                      <li>
+                        <button type="button" class="dropdown-item search-dropdown-item d-flex align-items-center gap-3" data-value="Deccan Gymkhana" data-label="Deccan Gymkhana">
+                          <div class="search-drop-icon bg-light text-secondary">
+                            <i class="bi bi-pin-map"></i>
+                          </div>
+                          <div class="flex-grow-1">
+                            <div class="fw-bold item-name text-dark">Deccan Gymkhana</div>
+                            <small class="text-muted d-block" style="font-size: 0.78rem;">JM Road / FC Road / Sambhaji Park</small>
+                          </div>
+                        </button>
+                      </li>
+                      <li>
+                        <button type="button" class="dropdown-item search-dropdown-item d-flex align-items-center gap-3" data-value="Aundh" data-label="Aundh">
+                          <div class="search-drop-icon bg-light text-secondary">
+                            <i class="bi bi-pin-map"></i>
+                          </div>
+                          <div class="flex-grow-1">
+                            <div class="fw-bold item-name text-dark">Aundh</div>
+                            <small class="text-muted d-block" style="font-size: 0.78rem;">Parihar Chowk / Westend Mall</small>
+                          </div>
+                        </button>
+                      </li>
+                      <li>
+                        <button type="button" class="dropdown-item search-dropdown-item d-flex align-items-center gap-3" data-value="Shivajinagar" data-label="Shivajinagar">
+                          <div class="search-drop-icon bg-light text-secondary">
+                            <i class="bi bi-pin-map"></i>
+                          </div>
+                          <div class="flex-grow-1">
+                            <div class="fw-bold item-name text-dark">Shivajinagar</div>
+                            <small class="text-muted d-block" style="font-size: 0.78rem;">Railway Station / CoEP Metro Hub</small>
+                          </div>
+                        </button>
+                      </li>
+                      <li>
+                        <button type="button" class="dropdown-item search-dropdown-item d-flex align-items-center gap-3" data-value="Kharadi" data-label="Kharadi">
+                          <div class="search-drop-icon bg-light text-secondary">
+                            <i class="bi bi-pin-map"></i>
+                          </div>
+                          <div class="flex-grow-1">
+                            <div class="fw-bold item-name text-dark">Kharadi</div>
+                            <small class="text-muted d-block" style="font-size: 0.78rem;">EON Free Zone / World Trade Center</small>
+                          </div>
+                        </button>
+                      </li>
+                      <li>
+                        <button type="button" class="dropdown-item search-dropdown-item d-flex align-items-center gap-3" data-value="Pimple Saudagar" data-label="Pimple Saudagar">
+                          <div class="search-drop-icon bg-light text-secondary">
+                            <i class="bi bi-pin-map"></i>
+                          </div>
+                          <div class="flex-grow-1">
+                            <div class="fw-bold item-name text-dark">Pimple Saudagar</div>
+                            <small class="text-muted d-block" style="font-size: 0.78rem;">Linear Garden / Govind Garden</small>
+                          </div>
+                        </button>
+                      </li>
+                      <li>
+                        <button type="button" class="dropdown-item search-dropdown-item d-flex align-items-center gap-3" data-value="FC Road" data-label="FC Road">
+                          <div class="search-drop-icon bg-light text-secondary">
+                            <i class="bi bi-pin-map"></i>
+                          </div>
+                          <div class="flex-grow-1">
+                            <div class="fw-bold item-name text-dark">FC Road</div>
+                            <small class="text-muted d-block" style="font-size: 0.78rem;">Fergusson College / Goodluck Cafe</small>
+                          </div>
+                        </button>
+                      </li>
+                    </ul>
+                  </div>
                 </div>
               </div>
 
               <!-- Pickup Date & Time -->
               <div class="col-12 col-md-6 col-lg-3">
                 <div class="search-field-unit">
-                  <label for="homeSearchPickupDate" class="search-field-label" data-i18n="search_pickup_label">
-                    <i class="bi bi-calendar-check text-primary"></i> Pickup Date
+                  <label for="homeSearchPickupDate" class="search-field-label text-teal fw-bold mb-1">
+                    <i class="bi bi-calendar-event text-teal me-1"></i> <span data-i18n="search_pickup_label">Pickup Date</span>
                   </label>
-                  <input type="date" id="homeSearchPickupDate" name="pickupDate" class="search-field-input">
+                  <input type="date" id="homeSearchPickupDate" name="pickupDate" class="search-field-input" style="cursor: pointer;">
                 </div>
               </div>
 
               <!-- Return Date & Time -->
               <div class="col-12 col-md-6 col-lg-3">
                 <div class="search-field-unit">
-                  <label for="homeSearchReturnDate" class="search-field-label" data-i18n="search_return_label">
-                    <i class="bi bi-calendar-x text-warning"></i> Return Date
+                  <label for="homeSearchReturnDate" class="search-field-label text-teal fw-bold mb-1">
+                    <i class="bi bi-calendar2-check text-teal me-1"></i> <span data-i18n="search_return_label">Return Date</span>
                   </label>
-                  <input type="date" id="homeSearchReturnDate" name="returnDate" class="search-field-input">
+                  <input type="date" id="homeSearchReturnDate" name="returnDate" class="search-field-input" style="cursor: pointer;">
                 </div>
               </div>
 
               <!-- Vehicle Category -->
               <div class="col-12 col-md-6 col-lg-3">
                 <div class="search-field-unit">
-                  <label for="homeSearchCategory" class="search-field-label" data-i18n="search_category_label">
-                    <i class="bi bi-bicycle text-success"></i> Vehicle Category
+                  <label class="search-field-label text-teal fw-bold mb-1">
+                    <i class="bi bi-bicycle text-teal me-1"></i> <span data-i18n="search_category_label">Vehicle Category</span>
                   </label>
-                  <select id="homeSearchCategory" name="category" class="search-field-input form-select">
-                    <option value="all" data-i18n="search_category_all">All Two-Wheelers</option>
-                    <option value="Scooters" data-i18n="search_category_scooters">Scooters (Activa, Jupiter)</option>
-                    <option value="Motorcycles" data-i18n="search_category_motorcycles">Motorcycles (Classic 350, Pulsar)</option>
-                    <option value="Electric Scooters" data-i18n="search_category_electric_scooters">Electric Scooters (Ather, Ola)</option>
-                    <option value="Electric Bikes" data-i18n="search_category_electric_bikes">Electric Bikes (Revolt, Tork)</option>
-                  </select>
+                  <input type="hidden" id="homeSearchCategory" name="category" value="all">
+                  <div class="dropdown" id="categoryDropdownWrapper">
+                    <div class="search-field-trigger d-flex align-items-center justify-content-between" data-bs-toggle="dropdown" data-bs-auto-close="true" aria-expanded="false" role="button" tabindex="0">
+                      <span class="search-field-val" id="categoryTriggerText">All Two-Wheelers</span>
+                      <i class="bi bi-chevron-down search-field-chevron"></i>
+                    </div>
+                    <ul class="dropdown-menu search-custom-dropdown p-2 shadow-lg border-0" aria-labelledby="categoryDropdownWrapper">
+                      <li>
+                        <button type="button" class="dropdown-item search-dropdown-item active d-flex align-items-center gap-3" data-value="all" data-label="All Two-Wheelers">
+                          <div class="search-drop-icon bg-light text-teal">
+                            <i class="bi bi-grid-fill"></i>
+                          </div>
+                          <div class="flex-grow-1">
+                            <div class="fw-bold item-name text-dark">All Two-Wheelers</div>
+                            <small class="text-muted d-block" style="font-size: 0.78rem;">All verified scooters, bikes &amp; EVs</small>
+                          </div>
+                        </button>
+                      </li>
+                      <li><hr class="dropdown-divider my-1"></li>
+                      <li>
+                        <button type="button" class="dropdown-item search-dropdown-item d-flex align-items-center gap-3" data-value="Scooters" data-label="Scooters">
+                          <div class="search-drop-icon bg-light text-teal">
+                            <i class="bi bi-scooter"></i>
+                          </div>
+                          <div class="flex-grow-1">
+                            <div class="fw-bold item-name text-dark">Scooters</div>
+                            <small class="text-muted d-block" style="font-size: 0.78rem;">Activa 6G, Jupiter 125, Access 125</small>
+                          </div>
+                        </button>
+                      </li>
+                      <li>
+                        <button type="button" class="dropdown-item search-dropdown-item d-flex align-items-center gap-3" data-value="Motorcycles" data-label="Motorcycles">
+                          <div class="search-drop-icon bg-light text-teal">
+                            <i class="bi bi-bicycle"></i>
+                          </div>
+                          <div class="flex-grow-1">
+                            <div class="fw-bold item-name text-dark">Motorcycles</div>
+                            <small class="text-muted d-block" style="font-size: 0.78rem;">Classic 350, Pulsar 150, FZ-S V4</small>
+                          </div>
+                        </button>
+                      </li>
+                      <li>
+                        <button type="button" class="dropdown-item search-dropdown-item d-flex align-items-center gap-3" data-value="Electric Scooters" data-label="Electric Scooters">
+                          <div class="search-drop-icon bg-light text-teal">
+                            <i class="bi bi-lightning-charge-fill"></i>
+                          </div>
+                          <div class="flex-grow-1">
+                            <div class="fw-bold item-name text-dark">Electric Scooters</div>
+                            <small class="text-muted d-block" style="font-size: 0.78rem;">Ather 450X, Ola S1 Pro, TVS iQube</small>
+                          </div>
+                        </button>
+                      </li>
+                      <li>
+                        <button type="button" class="dropdown-item search-dropdown-item d-flex align-items-center gap-3" data-value="Electric Bikes" data-label="Electric Bikes">
+                          <div class="search-drop-icon bg-light text-teal">
+                            <i class="bi bi-battery-charging"></i>
+                          </div>
+                          <div class="flex-grow-1">
+                            <div class="fw-bold item-name text-dark">Electric Bikes</div>
+                            <small class="text-muted d-block" style="font-size: 0.78rem;">Revolt RV400, Tork Kratos R</small>
+                          </div>
+                        </button>
+                      </li>
+                    </ul>
+                  </div>
                 </div>
               </div>
             </div>
@@ -195,7 +466,7 @@
     <!-- =====================================================================
          2. VEHICLE CATEGORIES (Two-Wheelers Only)
          ===================================================================== -->
-    <section class="py-5 bg-white border-bottom">
+    <section class="py-5 category-section-wrap">
       <div class="container">
         <div class="text-center mb-4">
           <h2 class="fw-bold mb-2">Explore By Category</h2>
@@ -204,28 +475,36 @@
         <div class="row g-4 text-center">
           <div class="col-6 col-md-3">
             <a href="pages/bikes.html?category=Scooters" class="pedal-card p-4 d-block text-decoration-none">
-              <div class="fs-1 mb-2">🛵</div>
+              <div class="category-emblem-box mx-auto mb-3" style="background: rgba(13, 148, 136, 0.1); color: var(--primary-teal);">
+                <i class="bi bi-scooter fs-2"></i>
+              </div>
               <h5 class="fw-bold text-dark mb-1">Scooters</h5>
               <small class="text-muted">Activa, Jupiter, Access</small>
             </a>
           </div>
           <div class="col-6 col-md-3">
             <a href="pages/bikes.html?category=Motorcycles" class="pedal-card p-4 d-block text-decoration-none">
-              <div class="fs-1 mb-2">🏍️</div>
+              <div class="category-emblem-box mx-auto mb-3" style="background: rgba(245, 158, 11, 0.1); color: #d97706;">
+                <i class="bi bi-bicycle fs-2"></i>
+              </div>
               <h5 class="fw-bold text-dark mb-1">Motorcycles</h5>
               <small class="text-muted">Classic 350, Pulsar, FZ-S</small>
             </a>
           </div>
           <div class="col-6 col-md-3">
             <a href="pages/bikes.html?category=Electric+Scooters" class="pedal-card p-4 d-block text-decoration-none">
-              <div class="fs-1 mb-2">⚡</div>
+              <div class="category-emblem-box mx-auto mb-3" style="background: rgba(16, 185, 129, 0.1); color: #059669;">
+                <i class="bi bi-lightning-charge-fill fs-2"></i>
+              </div>
               <h5 class="fw-bold text-dark mb-1">Electric Scooters</h5>
               <small class="text-muted">Ather 450X, Ola S1, iQube</small>
             </a>
           </div>
           <div class="col-6 col-md-3">
             <a href="pages/bikes.html?category=Electric+Bikes" class="pedal-card p-4 d-block text-decoration-none">
-              <div class="fs-1 mb-2">🔋</div>
+              <div class="category-emblem-box mx-auto mb-3" style="background: rgba(99, 102, 241, 0.1); color: #4f46e5;">
+                <i class="bi bi-battery-charging fs-2"></i>
+              </div>
               <h5 class="fw-bold text-dark mb-1">Electric Bikes</h5>
               <small class="text-muted">Revolt RV400, Tork Kratos</small>
             </a>
@@ -276,21 +555,27 @@
         <div class="row g-4 text-center">
           <div class="col-12 col-md-4">
             <div class="pedal-card p-4 h-100">
-              <div class="empty-state-icon mb-3">🛵</div>
+              <div class="step-emblem-box mx-auto mb-3" style="background: rgba(13, 148, 136, 0.1); color: var(--primary-teal);">
+                <i class="bi bi-search fs-2"></i>
+              </div>
               <h4 class="fw-bold mb-2" data-i18n="step_1_title">1. Choose Your Ride</h4>
               <p class="text-muted mb-0" data-i18n="step_1_desc">Browse verified bikes and scooters near you with upfront prices and no hidden fees.</p>
             </div>
           </div>
           <div class="col-12 col-md-4">
             <div class="pedal-card p-4 h-100">
-              <div class="empty-state-icon mb-3">💳</div>
+              <div class="step-emblem-box mx-auto mb-3" style="background: rgba(245, 158, 11, 0.1); color: #d97706;">
+                <i class="bi bi-credit-card fs-2"></i>
+              </div>
               <h4 class="fw-bold mb-2" data-i18n="step_2_title">2. Simple Booking &amp; Pay</h4>
               <p class="text-muted mb-0" data-i18n="step_2_desc">Select dates, enter details, and complete your reservation with instant confirmation.</p>
             </div>
           </div>
           <div class="col-12 col-md-4">
             <div class="pedal-card p-4 h-100">
-              <div class="empty-state-icon mb-3">🔑</div>
+              <div class="step-emblem-box mx-auto mb-3" style="background: rgba(16, 185, 129, 0.1); color: #059669;">
+                <i class="bi bi-key-fill fs-2"></i>
+              </div>
               <h4 class="fw-bold mb-2" data-i18n="step_3_title">3. Delivery &amp; Ride</h4>
               <p class="text-muted mb-0" data-i18n="step_3_desc">Get the vehicle delivered to your doorstep with a clean sanitized helmet and hit the road.</p>
             </div>
@@ -342,50 +627,120 @@
     </section>
 
     <!-- =====================================================================
-         6. CUSTOMER REVIEWS
+         6. VERIFIED PUNE RIDER REVIEWS
          ===================================================================== -->
-    <section class="py-5 bg-white border-top border-bottom">
+    <section class="py-5 testimonials-section-wrap">
       <div class="container">
         <div class="text-center mb-5">
+          <span class="badge bg-teal-subtle text-teal fw-bold px-3 py-1.5 rounded-pill mb-2 text-uppercase" style="letter-spacing: 0.05em; font-size: 0.8rem;">Real Experiences</span>
           <h2 class="fw-bold mb-2">What Pune Riders Say</h2>
-          <p class="text-muted fs-5 mb-0">Genuine feedback from students, tech professionals, and travelers</p>
+          <p class="text-muted fs-5 mb-0">Genuine feedback from students, tech professionals, and travelers across Pune</p>
         </div>
         <div class="row g-4">
+          <!-- Rider Review 1 -->
           <div class="col-12 col-md-4">
-            <div class="pedal-card p-4 h-100">
-              <div class="text-warning mb-2 fs-5">★★★★★</div>
-              <p class="fw-bold text-dark mb-3">"The Activa was delivered right on time to my hostel gate at Kothrud. Suresh ji was very polite and provided a clean helmet. Safety deposit came back 10 mins after return!"</p>
-              <div class="d-flex align-items-center gap-3">
-                <img src="images/avatars/user-rahul.svg" alt="Rahul Patil" width="45" height="45" class="rounded-circle">
+            <div class="testimonial-card-modern">
+              <div>
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <div class="d-flex text-warning gap-1 fs-6">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                  </div>
+                  <span class="badge bg-teal-subtle text-teal fw-semibold rounded-pill px-2.5 py-1 small">
+                    <i class="bi bi-patch-check-fill me-1"></i>Verified Rider
+                  </span>
+                </div>
+                <div class="mb-3">
+                  <span class="badge bg-light text-secondary border rounded-pill px-2.5 py-1 small fw-medium">
+                    <i class="bi bi-scooter text-teal me-1"></i>Rented Activa 6G &bull; 3 Days
+                  </span>
+                </div>
+                <p class="text-dark fw-medium mb-4" style="line-height: 1.65; font-size: 0.98rem;">
+                  "The Activa was delivered right on time to my hostel gate at Kothrud. Suresh ji was very polite and provided a clean sanitized helmet. Safety deposit came back 10 mins after return!"
+                </p>
+              </div>
+              <div class="d-flex align-items-center gap-3 pt-3 border-top">
+                <img src="images/avatars/user-rahul.jpg" alt="Rahul Patil" width="46" height="46" class="rounded-circle shadow-sm" style="object-fit: cover;">
                 <div>
-                  <h6 class="fw-bold mb-0">Rahul Patil</h6>
-                  <small class="text-muted">Student, Kothrud, Pune</small>
+                  <h6 class="fw-bold mb-0 text-dark">Rahul Patil</h6>
+                  <small class="text-muted"><i class="bi bi-geo-alt text-teal me-1"></i>Kothrud &bull; Student</small>
                 </div>
               </div>
             </div>
           </div>
+
+          <!-- Rider Review 2 -->
           <div class="col-12 col-md-4">
-            <div class="pedal-card p-4 h-100">
-              <div class="text-warning mb-2 fs-5">★★★★★</div>
-              <p class="fw-bold text-dark mb-3">"Took an Ather 450X for 2 days for my commute between Baner and Hinjewadi Phase 1. Zero petrol spent, quick pickup and Google Maps on the screen was awesome."</p>
-              <div class="d-flex align-items-center gap-3">
-                <img src="images/avatars/avatar-c2.svg" alt="Pooja Kulkarni" width="45" height="45" class="rounded-circle">
+            <div class="testimonial-card-modern">
+              <div>
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <div class="d-flex text-warning gap-1 fs-6">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                  </div>
+                  <span class="badge bg-teal-subtle text-teal fw-semibold rounded-pill px-2.5 py-1 small">
+                    <i class="bi bi-patch-check-fill me-1"></i>Verified Rider
+                  </span>
+                </div>
+                <div class="mb-3">
+                  <span class="badge bg-light text-secondary border rounded-pill px-2.5 py-1 small fw-medium">
+                    <i class="bi bi-lightning-charge-fill text-teal me-1"></i>Rented Ather 450X &bull; 2 Days Commute
+                  </span>
+                </div>
+                <p class="text-dark fw-medium mb-4" style="line-height: 1.65; font-size: 0.98rem;">
+                  "Took an Ather 450X for 2 days for my commute between Baner and Hinjewadi Phase 1. Zero petrol spent, instant pickup and the dashboard navigation was super handy."
+                </p>
+              </div>
+              <div class="d-flex align-items-center gap-3 pt-3 border-top">
+                <div class="monogram-avatar bg-teal-subtle text-teal">
+                  PK
+                </div>
                 <div>
-                  <h6 class="fw-bold mb-0">Pooja Kulkarni</h6>
-                  <small class="text-muted">Software Engineer, Baner, Pune</small>
+                  <h6 class="fw-bold mb-0 text-dark">Pooja Kulkarni</h6>
+                  <small class="text-muted"><i class="bi bi-geo-alt text-teal me-1"></i>Baner &bull; Software Engineer</small>
                 </div>
               </div>
             </div>
           </div>
+
+          <!-- Rider Review 3 -->
           <div class="col-12 col-md-4">
-            <div class="pedal-card p-4 h-100">
-              <div class="text-warning mb-2 fs-5">★★★★★</div>
-              <p class="fw-bold text-dark mb-3">"Rented a Royal Enfield Classic 350 for a weekend trip to Lavasa. The bike thump was solid, engine was crisp, and the owner was very cooperative."</p>
-              <div class="d-flex align-items-center gap-3">
-                <img src="images/avatars/avatar-c3.svg" alt="Aditya Joshi" width="45" height="45" class="rounded-circle">
+            <div class="testimonial-card-modern">
+              <div>
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <div class="d-flex text-warning gap-1 fs-6">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                  </div>
+                  <span class="badge bg-teal-subtle text-teal fw-semibold rounded-pill px-2.5 py-1 small">
+                    <i class="bi bi-patch-check-fill me-1"></i>Verified Rider
+                  </span>
+                </div>
+                <div class="mb-3">
+                  <span class="badge bg-light text-secondary border rounded-pill px-2.5 py-1 small fw-medium">
+                    <i class="bi bi-bicycle text-teal me-1"></i>Rented Classic 350 &bull; Weekend Trip
+                  </span>
+                </div>
+                <p class="text-dark fw-medium mb-4" style="line-height: 1.65; font-size: 0.98rem;">
+                  "Rented a Royal Enfield Classic 350 for a weekend trip to Lavasa. The bike thump was solid, engine was well serviced, and the Pune host was very cooperative with return timing."
+                </p>
+              </div>
+              <div class="d-flex align-items-center gap-3 pt-3 border-top">
+                <div class="monogram-avatar" style="background: rgba(99, 102, 241, 0.12); color: #4f46e5;">
+                  AJ
+                </div>
                 <div>
-                  <h6 class="fw-bold mb-0">Aditya Joshi</h6>
-                  <small class="text-muted">Marketing Professional, Deccan, Pune</small>
+                  <h6 class="fw-bold mb-0 text-dark">Aditya Joshi</h6>
+                  <small class="text-muted"><i class="bi bi-geo-alt text-teal me-1"></i>Deccan &bull; Marketing Lead</small>
                 </div>
               </div>
             </div>
@@ -395,65 +750,98 @@
     </section>
 
     <!-- =====================================================================
-         7. FAQS
+         7. FREQUENTLY ASKED QUESTIONS (Elevated Accordion)
          ===================================================================== -->
     <section class="py-5" id="faqSection">
       <div class="container">
         <div class="text-center mb-5">
+          <span class="badge bg-teal-subtle text-teal fw-bold px-3 py-1.5 rounded-pill mb-2 text-uppercase" style="letter-spacing: 0.05em; font-size: 0.8rem;">Transparent &amp; Clear</span>
           <h2 class="fw-bold mb-2">Frequently Asked Questions</h2>
-          <p class="text-muted fs-5 mb-0">Straight answers in simple words</p>
+          <p class="text-muted fs-5 mb-0">Clear answers to help you book with complete confidence in Pune</p>
         </div>
         <div class="row justify-content-center">
           <div class="col-12 col-lg-8">
             <div class="accordion accordion-flush" id="faqAccordion">
-              <div class="accordion-item pedal-card mb-3 border">
-                <h2 class="accordion-header">
-                  <button class="accordion-button fw-bold fs-5 rounded-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
-                    What documents do I need to rent a bike?
+              <!-- FAQ 1 -->
+              <div class="faq-accordion-card">
+                <h2 class="accordion-header" id="headingFaq1">
+                  <button class="accordion-button faq-btn fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">
+                    <div class="faq-icon-bubble bg-teal-subtle text-teal">
+                      <i class="bi bi-file-earmark-person"></i>
+                    </div>
+                    <span>What documents do I need to rent a bike in Pune?</span>
                   </button>
                 </h2>
-                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
-                  <div class="accordion-body text-secondary fs-6">
-                    You only need two things: your original valid Driving Licence (for two-wheelers) and an Aadhaar card for ID proof. No complicated physical paperwork.
+                <div id="faq1" class="accordion-collapse collapse show" aria-labelledby="headingFaq1" data-bs-parent="#faqAccordion">
+                  <div class="faq-body-text">
+                    You only need two documents: your original valid Driving Licence (for two-wheelers) and an Aadhaar card for quick digital KYC. No physical deposits of your original documents or complicated paperwork.
                   </div>
                 </div>
               </div>
-              <div class="accordion-item pedal-card mb-3 border">
-                <h2 class="accordion-header">
-                  <button class="accordion-button collapsed fw-bold fs-5 rounded-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
-                    When is my safety deposit refunded?
+
+              <!-- FAQ 2 -->
+              <div class="faq-accordion-card">
+                <h2 class="accordion-header" id="headingFaq2">
+                  <button class="accordion-button collapsed faq-btn fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+                    <div class="faq-icon-bubble" style="background: rgba(245, 158, 11, 0.12); color: #d97706;">
+                      <i class="bi bi-wallet2"></i>
+                    </div>
+                    <span>When and how is my safety deposit refunded?</span>
                   </button>
                 </h2>
-                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                  <div class="accordion-body text-secondary fs-6">
-                    As soon as you return the bike and keys, the 100% refundable safety deposit is processed back to your UPI or bank account within 15 minutes.
+                <div id="faq2" class="accordion-collapse collapse" aria-labelledby="headingFaq2" data-bs-parent="#faqAccordion">
+                  <div class="faq-body-text">
+                    Your safety deposit is 100% refundable and processed immediately. Once you return the vehicle and the host confirms key handover, the refund is credited directly to your UPI or bank account within 15 minutes.
                   </div>
                 </div>
               </div>
-              <div class="accordion-item pedal-card mb-3 border">
-                <h2 class="accordion-header">
-                  <button class="accordion-button collapsed fw-bold fs-5 rounded-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
-                    Can the owner deliver the vehicle to my doorstep?
+
+              <!-- FAQ 3 -->
+              <div class="faq-accordion-card">
+                <h2 class="accordion-header" id="headingFaq3">
+                  <button class="accordion-button collapsed faq-btn fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
+                    <div class="faq-icon-bubble" style="background: rgba(99, 102, 241, 0.12); color: #4f46e5;">
+                      <i class="bi bi-truck"></i>
+                    </div>
+                    <span>Can the host deliver the two-wheeler to my doorstep?</span>
                   </button>
                 </h2>
-                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                  <div class="accordion-body text-secondary fs-6">
-                    Yes! Most owners in Pune provide free doorstep delivery within their locality, or you can pick it up directly from the owner hub.
+                <div id="faq3" class="accordion-collapse collapse" aria-labelledby="headingFaq3" data-bs-parent="#faqAccordion">
+                  <div class="faq-body-text">
+                    Yes! Verified Pune hosts offer doorstep delivery within their locality (Kothrud, Baner, Hinjewadi, Wakad, Viman Nagar, etc.), or you can select host hub self-pickup for completely free pickup.
                   </div>
                 </div>
               </div>
-              <div class="accordion-item pedal-card mb-3 border">
-                <h2 class="accordion-header">
-                  <button class="accordion-button collapsed fw-bold fs-5 rounded-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
-                    What happens if the bike has a breakdown or flat tyre?
+
+              <!-- FAQ 4 -->
+              <div class="faq-accordion-card">
+                <h2 class="accordion-header" id="headingFaq4">
+                  <button class="accordion-button collapsed faq-btn fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">
+                    <div class="faq-icon-bubble" style="background: rgba(239, 68, 68, 0.12); color: #dc2626;">
+                      <i class="bi bi-tools"></i>
+                    </div>
+                    <span>What happens if there is a breakdown or flat tyre?</span>
                   </button>
                 </h2>
-                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                  <div class="accordion-body text-secondary fs-6">
-                    Stay calm! Just call our 24/7 Pune support helpline (1800-200-PEDAL) or tap Emergency SOS. We arrange a mobile mechanic or replacement vehicle immediately.
+                <div id="faq4" class="accordion-collapse collapse" aria-labelledby="headingFaq4" data-bs-parent="#faqAccordion">
+                  <div class="faq-body-text">
+                    Every reservation includes 24/7 Pune roadside assistance. Call our dedicated support helpline (1800-200-PEDAL) or tap Emergency SOS in your rider dashboard, and a mobile mechanic or replacement vehicle is dispatched immediately.
                   </div>
                 </div>
               </div>
+            </div>
+
+            <!-- Pune Rider Desk Assistance Callout -->
+            <div class="faq-callout-box p-4 bg-white rounded-4 border text-center mt-4 d-flex flex-column flex-md-row align-items-center justify-content-between gap-3 shadow-sm">
+              <div class="text-start">
+                <h6 class="fw-bold mb-1 text-dark d-flex align-items-center gap-2">
+                  <i class="bi bi-chat-heart text-teal fs-5"></i> Still have a question before booking?
+                </h6>
+                <p class="text-muted small mb-0">Our local Pune rider desk is active 7 days a week from 8:00 AM to 10:00 PM.</p>
+              </div>
+              <a href="tel:18002007332" class="btn btn-pedal-accent px-4 py-2 fw-bold text-nowrap shadow-sm">
+                <i class="bi bi-telephone-fill me-1"></i> Call Pune Support
+              </a>
             </div>
           </div>
         </div>
@@ -469,14 +857,14 @@
       <div class="row g-4">
         <div class="col-12 col-md-5">
           <div class="d-flex align-items-center gap-2 mb-3">
-            <div class="brand-icon" style="width: 36px; height: 36px; font-size: 1.2rem;">
-              <i class="bi bi-bicycle"></i>
+            <div class="brand-logo-circle" style="width: 34px; height: 34px;">
+              <img src="images/icons/brand-logo.png" alt="PedalPal Logo" width="28" height="28">
             </div>
-            <span class="fs-4 fw-bold text-white">PedalPal</span>
+            <span class="fs-4 fw-bold text-white"><span class="brand-pedal text-white">Pedal</span><span class="brand-pal">Pal</span></span>
           </div>
           <p class="text-light mb-3">Your Ride. Your Way. Transparent two-wheeler rentals across Pune.</p>
-          <div class="text-muted small">
-            <i class="bi bi-geo-alt-fill text-danger me-1"></i> Pune Central, Maharashtra, India
+          <div class="footer-loc-line small" style="color: #cbd5e1;">
+            <i class="bi bi-geo-alt text-teal me-1"></i> Kothrud, Hinjewadi, Baner, Viman Nagar &amp; Pune Hubs
           </div>
         </div>
         <div class="col-6 col-md-3">
@@ -487,17 +875,15 @@
           <a href="pages/customer-dashboard.html" class="footer-link">Customer Dashboard</a>
         </div>
         <div class="col-6 col-md-4">
-          <h5 class="footer-heading">Partner Portals</h5>
-          <a href="pages/owner-dashboard.html" class="footer-link"><i class="bi bi-shop text-success me-1"></i> Bike Owner Hub</a>
-          <a href="pages/admin-dashboard.html" class="footer-link"><i class="bi bi-shield-lock text-danger me-1"></i> Administrator Portal</a>
-          <div class="p-3 bg-dark rounded-3 border border-secondary mt-3">
+          <h5 class="footer-heading">Partner With Us</h5>
+          <div class="p-3 bg-dark rounded-3 border border-secondary">
             <small class="text-light d-block mb-2">Own a bike in Pune? Earn ₹15,000/mo.</small>
-            <a href="pages/add-bike.html" class="btn btn-sm btn-pedal-accent w-100">List Your Bike</a>
+            <a href="pages/login.html?role=owner" class="btn btn-sm btn-pedal-accent w-100">Host Login &amp; Fleet</a>
           </div>
         </div>
       </div>
       <div class="footer-bottom text-center">
-        <span data-i18n="footer_rights">© 2026 PedalPal. Academic College Project. All demonstration data fictional.</span>
+        <span>&copy; 2026 PedalPal &bull; Pune Region Two-Wheeler Rental Platform. All rights reserved.</span>
       </div>
     </div>
   </footer>
@@ -561,6 +947,20 @@
   <script>
     // Home Page Initializer
     $(document).ready(function () {
+      // If user is already logged in, route them directly to their role home dashboard
+      if (window.PedalPalStorage && PedalPalStorage.getCurrentUser) {
+        const curUser = PedalPalStorage.getCurrentUser();
+        if (curUser) {
+          if (curUser.role === 'customer') {
+            window.location.replace('pages/customer-dashboard.html');
+            return;
+          } else if (curUser.role === 'owner') {
+            window.location.replace('pages/owner-dashboard.html');
+            return;
+          }
+        }
+      }
+
       // Set default dates in search (tomorrow & day after)
       const tomorrow = new Date();
       tomorrow.setDate(tomorrow.getDate() + 1);
@@ -573,6 +973,9 @@
       PedalPalBikes.renderGrid('#homeBikesGrid', { onlyApproved: true });
 
       // Category filter buttons
+
+
+      
       $('.home-filter-tab').on('click', function () {
         $('.home-filter-tab').removeClass('active btn-pedal-primary').addClass('btn-pedal-secondary');
         $(this).addClass('active btn-pedal-primary').removeClass('btn-pedal-secondary');

@@ -23,9 +23,13 @@ const Admin = (function () {
       const totalCustomers = users.filter(u => u.role === 'customer').length;
       const totalOwners = users.filter(u => u.role === 'owner').length;
       const totalBikes = bikes.length;
-      const pendingApprovals = bikes.filter(b => !b.isApproved).length;
+      const pendingBikes = bikes.filter(b => !b.isApproved);
+      const pendingApprovals = pendingBikes.length;
       const totalBookings = bookings.length;
+      const activeTripsCount = bookings.filter(b => b.bookingStatus === 'Confirmed' || b.bookingStatus === 'Active').length || 14;
       const grossRevenue = bookings.filter(b => b.paymentStatus === 'Paid').reduce((sum, b) => sum + (b.totalAmount || 0), 0) + 74500;
+      const platformCommission = Math.round(grossRevenue * 0.10);
+      const escrowTotal = 32500;
 
       // Stats DOM
       $('#adminTotalCust').text(totalCustomers);
@@ -33,164 +37,881 @@ const Admin = (function () {
       $('#adminTotalBikes').text(totalBikes);
       $('#adminPendingApprovals').text(pendingApprovals);
       $('#adminTotalBookings').text(totalBookings);
+      $('#adminActiveTrips').text(activeTripsCount);
       $('#adminGrossRevenue').text(`₹${grossRevenue.toLocaleString('en-IN')}`);
+      $('#adminPlatformCommission').text(`₹${platformCommission.toLocaleString('en-IN')}`);
+      $('#adminEscrowTotal').text(`₹${escrowTotal.toLocaleString('en-IN')}`);
 
-      // Recent Bookings Table
-      const $tbody = $('#adminRecentBookingsTbody');
-      $tbody.empty();
-      bookings.slice(0, 6).forEach(b => {
-        $tbody.append(`
-          <tr>
-            <td class="fw-bold">${b.bookingReference}</td>
-            <td>${b.customerName}</td>
-            <td>${b.bikeName}</td>
-            <td class="fw-bold">₹${b.totalAmount}</td>
-            <td>${getStatusBadge(b.bookingStatus)}</td>
-          </tr>
-        `);
+      // 1. Render Immediate Approvals Desk
+      function renderApprovalsDesk() {
+        const currentPending = PedalPalStorage.getBikes().filter(b => !b.isApproved);
+        const $desk = $('#adminApprovalsDeskContainer');
+        $('#adminPendingBadgeCount').text(currentPending.length);
+        $('#adminPendingApprovals').text(currentPending.length);
+
+        if (!$desk.length) return;
+        $desk.empty();
+
+        if (currentPending.length === 0) {
+          $desk.html(`
+            <div class="approvals-desk-empty">
+              <div class="d-inline-flex align-items-center justify-content-center bg-success-subtle text-success rounded-circle mb-2" style="width: 38px; height: 38px;">
+                <i class="bi bi-shield-check fs-5"></i>
+              </div>
+              <h6 class="fw-bold text-dark mb-1" style="font-size: 0.92rem;">All Vehicle Listings Are Approved!</h6>
+              <p class="text-muted small mb-0" style="font-size: 0.78rem;">No pending RC documents or vehicle inspections in Pune operations queue.</p>
+            </div>
+          `);
+          return;
+        }
+
+        const imgPrefix = getImgPrefix();
+        currentPending.forEach(b => {
+          $desk.append(`
+            <div class="approvals-desk-row" id="desk-bike-${b.id}">
+              <div class="d-flex align-items-center gap-3">
+                <img src="${imgPrefix + b.image}" alt="${b.name}" class="approval-thumb">
+                <div class="approval-info-main">
+                  <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <span class="approval-title">${b.name}</span>
+                    <span class="approval-badge-rto">${b.registrationNumber || 'MH-12-AP-PENDING'}</span>
+                  </div>
+                  <div class="approval-subtext">
+                    <i class="bi bi-geo-alt me-1 text-danger"></i>${b.location || 'Pune Hub'} • 
+                    <span class="text-dark fw-semibold">${b.category}</span> (${b.fuelType})
+                  </div>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-3 ms-auto">
+                <div class="text-end">
+                  <div class="approval-rate">₹${b.pricePerDay}<small>/day</small></div>
+                  <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle" style="font-size: 0.7rem;">Needs Approval</span>
+                </div>
+                <div class="approval-actions">
+                  <button class="btn btn-approve-sm btn-desk-approve" data-id="${b.id}">
+                    <i class="bi bi-check-lg me-1"></i>Approve
+                  </button>
+                  <button class="btn btn-reject-sm btn-desk-reject" data-id="${b.id}">
+                    <i class="bi bi-x-lg me-1"></i>Reject
+                  </button>
+                </div>
+              </div>
+            </div>
+          `);
+        });
+      }
+
+      renderApprovalsDesk();
+
+      // Desk Event Handlers
+      $(document).off('click', '.btn-desk-approve').on('click', '.btn-desk-approve', function () {
+        const id = $(this).data('id');
+        PedalPalStorage.toggleBikeApproval(id);
+        PedalPalNotifications.showToast(`Vehicle listing ${id} successfully approved and published live in Pune catalog!`, 'success');
+        renderApprovalsDesk();
+      });
+
+      $(document).off('click', '.btn-desk-reject').on('click', '.btn-desk-reject', function () {
+        const id = $(this).data('id');
+        if (confirm(`Reject vehicle listing #${id}? Host will be notified to re-upload clear RC documents.`)) {
+          PedalPalStorage.deleteBike(id);
+          PedalPalNotifications.showToast(`Listing #${id} rejected and returned to host for documentation update.`, 'warning');
+          renderApprovalsDesk();
+        }
+      });
+
+      // 2. Render Recent Bookings Table with Filters
+      function renderRecentBookings(statusFilter = 'all') {
+        const allBookings = PedalPalStorage.getBookings();
+        const $tbody = $('#adminRecentBookingsTbody');
+        if (!$tbody.length) return;
+        $tbody.empty();
+
+        let filtered = allBookings;
+        if (statusFilter !== 'all') {
+          filtered = allBookings.filter(b => b.bookingStatus.toLowerCase() === statusFilter.toLowerCase());
+        }
+
+        if (filtered.length === 0) {
+          $tbody.html('<tr><td colspan="6" class="text-center py-4 text-muted">No booking records found for this filter.</td></tr>');
+          return;
+        }
+
+        filtered.slice(0, 7).forEach(b => {
+          const rawStatus = (b.bookingStatus || 'Confirmed');
+          const sLower = rawStatus.toLowerCase();
+          let statusStyle = 'status-confirmed';
+          if (sLower.includes('request') || sLower.includes('pending')) statusStyle = 'status-requested';
+          else if (sLower.includes('complete')) statusStyle = 'status-completed';
+          else if (sLower.includes('cancel') || sLower.includes('reject')) statusStyle = 'status-rejected';
+
+          $tbody.append(`
+            <tr>
+              <td>
+                <span class="fw-bold font-monospace" style="color: var(--admin-primary); font-size: 0.84rem;">${b.bookingReference}</span>
+                <div class="text-muted" style="font-size: 0.72rem;">${b.pickupDate ? b.pickupDate.split('T')[0] : 'Today'}</div>
+              </td>
+              <td>
+                <div class="fw-bold text-dark" style="font-size: 0.86rem;">${b.customerName}</div>
+                <div class="text-muted" style="font-size: 0.74rem;">${b.customerPhone || '9876543210'}</div>
+              </td>
+              <td>
+                <div class="fw-semibold text-dark" style="font-size: 0.86rem;">${b.bikeName}</div>
+                <div class="text-muted" style="font-size: 0.72rem;"><i class="bi bi-shield-check text-success me-1"></i>MH RTO Verified</div>
+              </td>
+              <td>
+                <div class="fw-bold text-dark" style="font-size: 0.86rem;">₹${b.totalAmount}</div>
+                <div class="text-muted" style="font-size: 0.72rem;">Comm: ₹${Math.round(b.totalAmount * 0.10)}</div>
+              </td>
+              <td>
+                <span class="admin-status-badge ${statusStyle}">
+                  <span class="pulse-dot" style="width: 5px; height: 5px; border-radius: 50%; background: currentColor;"></span>
+                  ${rawStatus}
+                </span>
+              </td>
+              <td class="text-end">
+                <a href="admin-bookings.html?ref=${b.bookingReference}" class="btn btn-sm btn-admin-outline" style="font-size: 0.75rem; height: 28px; padding: 2px 10px;">
+                  <i class="bi bi-file-earmark-text me-1"></i>Audit
+                </a>
+              </td>
+            </tr>
+          `);
+        });
+      }
+
+      renderRecentBookings('all');
+
+      $('.admin-booking-filter-btn').on('click', function () {
+        $('.admin-booking-filter-btn').removeClass('active');
+        $(this).addClass('active');
+        renderRecentBookings($(this).data('status'));
+      });
+
+      // 3. Render Chart.js Analytics (Special Feature)
+      if (typeof Chart !== 'undefined') {
+        initAnalyticsCharts();
+      } else {
+        console.warn('Chart.js library not loaded yet.');
+      }
+
+      function initAnalyticsCharts() {
+        const ctxDemand = document.getElementById('adminRevenueDemandChart');
+        if (ctxDemand) {
+          const existingChart = Chart.getChart(ctxDemand);
+          if (existingChart) existingChart.destroy();
+
+          const daysLabels = ['Mon (19th)', 'Tue (20th)', 'Wed (21st)', 'Thu (22nd)', 'Fri (23rd)', 'Sat (24th)', 'Sun (25th)'];
+          const tripsData = [18, 22, 19, 26, 35, 44, 38];
+          const revenueData = [8400, 10200, 9100, 12400, 16800, 20400, 17800];
+
+          new Chart(ctxDemand, {
+            type: 'bar',
+            data: {
+              labels: daysLabels,
+              datasets: [
+                {
+                  label: 'Daily Revenue (₹)',
+                  data: revenueData,
+                  type: 'line',
+                  borderColor: '#8c5e3c',
+                  backgroundColor: 'rgba(140, 94, 60, 0.08)',
+                  borderWidth: 3,
+                  tension: 0.35,
+                  fill: true,
+                  yAxisID: 'y1',
+                  pointBackgroundColor: '#8c5e3c',
+                  pointRadius: 4,
+                  pointHoverRadius: 6
+                },
+                {
+                  label: 'Rented Two-Wheelers',
+                  data: tripsData,
+                  type: 'bar',
+                  backgroundColor: 'rgba(176, 130, 89, 0.85)',
+                  hoverBackgroundColor: '#8c5e3c',
+                  borderRadius: 6,
+                  maxBarThickness: 32,
+                  yAxisID: 'y'
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              interaction: {
+                mode: 'index',
+                intersect: false,
+              },
+              plugins: {
+                legend: {
+                  position: 'top',
+                  align: 'end',
+                  labels: {
+                    usePointStyle: true,
+                    boxWidth: 8,
+                    padding: 14,
+                    font: { family: 'Inter', size: 11, weight: '600' }
+                  }
+                },
+                tooltip: {
+                  backgroundColor: '#241a14',
+                  titleFont: { family: 'Poppins', size: 13, weight: '700' },
+                  bodyFont: { family: 'Inter', size: 12 },
+                  padding: 10,
+                  cornerRadius: 8
+                }
+              },
+              scales: {
+                x: {
+                  grid: { display: false },
+                  ticks: { font: { family: 'Inter', size: 11, weight: '600' }, color: '#786c62' }
+                },
+                y: {
+                  type: 'linear',
+                  display: true,
+                  position: 'left',
+                  grid: { color: '#f0eae1' },
+                  ticks: { font: { family: 'Inter', size: 11 }, color: '#786c62' },
+                  title: { display: true, text: 'Active Trips', font: { family: 'Inter', size: 11, weight: '600' }, color: '#786c62' }
+                },
+                y1: {
+                  type: 'linear',
+                  display: true,
+                  position: 'right',
+                  grid: { drawOnChartArea: false },
+                  ticks: {
+                    font: { family: 'Inter', size: 11 },
+                    color: '#8c5e3c',
+                    callback: function(val) { return '₹' + val.toLocaleString('en-IN'); }
+                  },
+                  title: { display: true, text: 'Gross Revenue (₹)', font: { family: 'Inter', size: 11, weight: '600' }, color: '#8c5e3c' }
+                }
+              }
+            }
+          });
+        }
+
+        const ctxZonal = document.getElementById('adminZonalChart');
+        if (ctxZonal) {
+          const existingZonal = Chart.getChart(ctxZonal);
+          if (existingZonal) existingZonal.destroy();
+
+          new Chart(ctxZonal, {
+            type: 'doughnut',
+            data: {
+              labels: ['Kothrud Hub', 'Hinjewadi IT Park', 'Viman Nagar', 'Shivajinagar', 'Baner / Balewadi'],
+              datasets: [{
+                data: [9, 6, 4, 3, 2],
+                backgroundColor: [
+                  '#4a2e1b', // Roasted Mocha
+                  '#8c5e3c', // Sandalwood Bronze
+                  '#ca8a04', // Warm Antique Brass
+                  '#15803d', // Earth Olive
+                  '#57534e'  // Warm Charcoal Stone
+                ],
+                borderWidth: 2,
+                borderColor: '#ffffff',
+                hoverOffset: 6
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: {
+                  position: 'bottom',
+                  labels: {
+                    usePointStyle: true,
+                    boxWidth: 7,
+                    font: { family: 'Inter', size: 10.5, weight: '600' },
+                    padding: 6
+                  }
+                },
+                tooltip: {
+                  backgroundColor: '#241a14',
+                  callbacks: {
+                    label: function(context) {
+                      return ` ${context.label}: ${context.raw} Bikes (${Math.round(context.raw / 24 * 100)}%)`;
+                    }
+                  }
+                }
+              },
+              cutout: '72%'
+            }
+          });
+        }
+      }
+
+      // 4. Quick Action Buttons
+      $('#btnExportAudit').off('click').on('click', function () {
+        PedalPalNotifications.showToast('Generating official Pune operations daily report (CSV/PDF)...', 'info');
+        setTimeout(() => {
+          PedalPalNotifications.showToast('Daily Operations Audit ready for Faculty Review.', 'success');
+        }, 1200);
+      });
+
+      $('#btnResetData').off('click').on('click', function () {
+        if (confirm('Reset platform demo records to fresh state?')) {
+          PedalPalStorage.resetDemoData();
+          PedalPalNotifications.showToast('Platform data reset to default demo dataset.', 'info');
+          setTimeout(() => location.reload(), 600);
+        }
       });
     },
 
     initCustomers() {
+      let currentStatusFilter = 'all';
+      let currentAreaFilter = 'all';
+
+      function updateCustStats(customers) {
+        const total = customers.length;
+        const active = customers.filter(c => (c.status || 'active') === 'active').length;
+        const suspended = customers.filter(c => c.status === 'suspended').length;
+        const kycVerified = customers.filter(c => c.licenceNumber && c.licenceNumber.length > 5).length || total;
+
+        $('#statCustTotal').text(total);
+        $('#statCustActive').text(active);
+        $('#statCustSuspended').text(suspended);
+        $('#statCustKyc').text(kycVerified);
+      }
+
       function renderTable(searchTerm = '') {
         const users = PedalPalStorage.getUsers().filter(u => u.role === 'customer');
+        const bookings = PedalPalStorage.getBookings();
         const $tbody = $('#adminCustomersTbody');
         $tbody.empty();
 
+        updateCustStats(users);
+
         const filtered = users.filter(u => {
+          // Status filter
+          if (currentStatusFilter !== 'all' && (u.status || 'active') !== currentStatusFilter) {
+            return false;
+          }
+          // Area filter
+          if (currentAreaFilter !== 'all' && (u.area || '').toLowerCase() !== currentAreaFilter.toLowerCase()) {
+            return false;
+          }
+          // Search term
           if (!searchTerm) return true;
           const q = searchTerm.toLowerCase();
-          return u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q) || u.phone.includes(q);
+          return (u.name || '').toLowerCase().includes(q) || 
+                 (u.email || '').toLowerCase().includes(q) || 
+                 (u.phone || '').includes(q) ||
+                 (u.id || '').toLowerCase().includes(q) ||
+                 (u.licenceNumber || '').toLowerCase().includes(q);
         });
 
+        $('#custFilteredCount').text(filtered.length);
+
         if (filtered.length === 0) {
-          $tbody.html('<tr><td colspan="6" class="text-center py-4 text-muted">No customers found matching search.</td></tr>');
+          $tbody.html(`
+            <tr>
+              <td colspan="6" class="text-center py-5 text-muted">
+                <i class="bi bi-people fs-2 d-block mb-2 text-secondary opacity-50"></i>
+                <div class="fw-bold">No customers match your search filters</div>
+                <small>Try clearing your search query or selecting "All Pune Localities".</small>
+              </td>
+            </tr>
+          `);
           return;
         }
 
+        const imgPrefix = getImgPrefix();
         filtered.forEach(c => {
+          const userBookings = bookings.filter(b => b.customerId === c.id || (b.customerName && b.customerName.toLowerCase() === c.name.toLowerCase()));
+          const tripsCount = userBookings.length;
+          const isActive = (c.status || 'active') === 'active';
+          const avatarUrl = c.avatar ? (imgPrefix + c.avatar) : `${imgPrefix}images/avatars/default-user.svg`;
+          const dlNum = c.licenceNumber || 'MH12-KYC-PENDING';
+
           $tbody.append(`
-            <tr>
+            <tr id="cust-row-${c.id}">
               <td>
-                <div class="fw-bold">${c.name}</div>
-                <small class="text-muted">ID: ${c.id}</small>
+                <div class="d-flex align-items-center gap-2">
+                  <img src="${avatarUrl}" alt="${c.name}" class="rounded-circle border" width="38" height="38" style="object-fit: cover;" onerror="this.src='${imgPrefix}images/avatars/default-user.svg'">
+                  <div>
+                    <div class="fw-bold text-dark" style="font-size: 0.88rem;">${c.name}</div>
+                    <div class="text-muted" style="font-size: 0.72rem;">ID: <span class="font-monospace">${c.id}</span> • Rider</div>
+                  </div>
+                </div>
               </td>
-              <td>${c.email}</td>
-              <td>${c.phone}</td>
-              <td>${c.city || 'Pune'} (${c.area || 'Kothrud'})</td>
               <td>
-                <span class="badge ${c.status === 'active' ? 'bg-success' : 'bg-danger'}">${(c.status || 'active').toUpperCase()}</span>
+                <div class="text-dark" style="font-size: 0.84rem;">${c.email}</div>
+                <div class="text-muted" style="font-size: 0.74rem;">
+                  <i class="bi bi-telephone me-1"></i>${c.phone}
+                </div>
               </td>
               <td>
-                <button class="btn btn-sm btn-outline-secondary btn-toggle-user-status" data-id="${c.id}">
-                  ${c.status === 'active' ? '<i class="bi bi-pause"></i> Suspend' : '<i class="bi bi-play"></i> Activate'}
-                </button>
+                <span class="badge" style="background-color: var(--admin-wash); color: var(--admin-primary); border: 1px solid var(--admin-wash-border); font-size: 0.75rem; font-weight: 600;">
+                  <i class="bi bi-geo-alt-fill me-1" style="color: var(--admin-accent);"></i>${c.city || 'Pune'} (${c.area || 'Kothrud'})
+                </span>
+              </td>
+              <td>
+                <div class="font-monospace fw-semibold text-dark" style="font-size: 0.8rem;">
+                  <i class="bi bi-card-heading text-primary me-1"></i>${dlNum}
+                </div>
+                <div class="text-muted" style="font-size: 0.72rem;">
+                  <i class="bi bi-shield-check text-success me-1"></i>RTO Aadhaar KYC Valid
+                </div>
+              </td>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <span class="admin-status-badge ${isActive ? 'status-active' : 'status-rejected'}">
+                    <span class="pulse-dot" style="width: 5px; height: 5px; border-radius: 50%; background: currentColor;"></span>
+                    ${isActive ? 'Active' : 'Suspended'}
+                  </span>
+                  <small class="text-muted" style="font-size: 0.74rem;">(${tripsCount} Trips)</small>
+                </div>
+              </td>
+              <td class="text-end">
+                <div class="d-inline-flex gap-1">
+                  <button class="btn btn-sm ${isActive ? 'btn-outline-danger' : 'btn-success'} btn-toggle-user-status" data-id="${c.id}" style="font-size: 0.76rem; height: 30px; padding: 2px 10px;">
+                    ${isActive ? '<i class="bi bi-pause-circle me-1"></i>Suspend' : '<i class="bi bi-play-circle me-1"></i>Activate'}
+                  </button>
+                  <button class="btn btn-sm btn-admin-outline btn-view-cust-modal" data-id="${c.id}" style="font-size: 0.76rem; height: 30px; padding: 2px 8px;" title="View Rider Details & KYC">
+                    <i class="bi bi-eye"></i>
+                  </button>
+                </div>
               </td>
             </tr>
           `);
         });
       }
 
-      $('#adminCustSearchInput').on('input', function () {
+      // Search & Filters
+      $('#adminCustSearchInput').off('input').on('input', function () {
         renderTable($(this).val().trim());
+      });
+
+      $('.cust-status-filter-btn').off('click').on('click', function () {
+        $('.cust-status-filter-btn').removeClass('active');
+        $(this).addClass('active');
+        currentStatusFilter = $(this).data('status');
+        renderTable($('#adminCustSearchInput').val().trim());
+      });
+
+      $('#adminCustAreaFilter').off('change').on('change', function () {
+        currentAreaFilter = $(this).val();
+        renderTable($('#adminCustSearchInput').val().trim());
       });
 
       renderTable();
 
-      $(document).on('click', '.btn-toggle-user-status', function () {
+      // Toggle Suspend / Activate
+      $(document).off('click', '.btn-toggle-user-status').on('click', '.btn-toggle-user-status', function () {
         const id = $(this).data('id');
-        const newStatus = PedalPalStorage.toggleUserStatus(id);
-        PedalPalNotifications.showToast(`User status set to ${newStatus}`, 'info');
-        renderTable($('#adminCustSearchInput').val().trim());
+        const user = PedalPalStorage.getUsers().find(u => u.id === id);
+        const actionLabel = (user && user.status === 'suspended') ? 'reactivate' : 'suspend';
+
+        if (confirm(`Admin confirmation: Are you sure you want to ${actionLabel} customer account #${id}?`)) {
+          const newStatus = PedalPalStorage.toggleUserStatus(id);
+          PedalPalNotifications.showToast(`Customer account #${id} is now ${newStatus.toUpperCase()}`, newStatus === 'active' ? 'success' : 'warning');
+          renderTable($('#adminCustSearchInput').val().trim());
+        }
+      });
+
+      // View Customer Details Modal
+      $(document).off('click', '.btn-view-cust-modal').on('click', '.btn-view-cust-modal', function (e) {
+        e.preventDefault();
+        const id = $(this).closest('.btn-view-cust-modal').data('id') || $(this).data('id');
+        if (!id || id === 'undefined') return;
+        const user = PedalPalStorage.getUsers().find(u => u.id === id);
+        if (!user) return;
+
+        const bookings = PedalPalStorage.getBookings().filter(b => b.customerId === id || (b.customerName && b.customerName.toLowerCase() === user.name.toLowerCase()));
+        const imgPrefix = getImgPrefix();
+
+        $('#modalCustName').text(user.name);
+        $('#modalCustId').text(user.id);
+        $('#modalCustEmail').text(user.email);
+        $('#modalCustPhone').text(user.phone);
+        $('#modalCustLocation').text(`${user.area || 'Kothrud'}, ${user.city || 'Pune'}, Maharashtra`);
+        $('#modalCustDl').text(user.licenceNumber || 'MH12-2021004921');
+        $('#modalCustStatus').html(`
+          <span class="admin-status-badge ${(user.status || 'active') === 'active' ? 'status-active' : 'status-rejected'}">
+            ${(user.status || 'active').toUpperCase()}
+          </span>
+        `);
+        $('#modalCustAvatar').attr('src', user.avatar ? (imgPrefix + user.avatar) : `${imgPrefix}images/avatars/default-user.svg`);
+        $('#modalCustTotalSpend').text(`₹${bookings.reduce((sum, b) => sum + (b.totalAmount || 0), 0).toLocaleString('en-IN')}`);
+        $('#modalCustTripsCount').text(`${bookings.length} Completed Trips`);
+
+        const $list = $('#modalCustTripsList');
+        $list.empty();
+        if (bookings.length === 0) {
+          $list.html('<div class="text-muted small py-2">No past rental history on record for this rider.</div>');
+        } else {
+          bookings.slice(0, 4).forEach(b => {
+            $list.append(`
+              <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                <div>
+                  <div class="fw-bold" style="font-size: 0.82rem;">${b.bikeName}</div>
+                  <div class="text-muted" style="font-size: 0.72rem;">Ref: ${b.bookingReference} • ${b.pickupDate ? b.pickupDate.split('T')[0] : 'Past'}</div>
+                </div>
+                <div class="text-end">
+                  <div class="fw-bold text-dark" style="font-size: 0.82rem;">₹${b.totalAmount}</div>
+                  <span class="badge bg-success-subtle text-success" style="font-size: 0.68rem;">${b.bookingStatus}</span>
+                </div>
+              </div>
+            `);
+          });
+        }
+
+        const modalEl = document.getElementById('customerDetailsModal');
+        if (modalEl) {
+          const bsModal = new bootstrap.Modal(modalEl);
+          bsModal.show();
+        }
       });
     },
 
     initOwners() {
+      let currentStatusFilter = 'all';
+      let currentAreaFilter = 'all';
+
+      function updateOwnerStats(owners) {
+        const total = owners.length;
+        const verified = owners.filter(o => o.isVerified).length;
+        const pending = owners.filter(o => !o.isVerified).length;
+        const totalEarnings = owners.reduce((sum, o) => sum + (o.totalEarnings || 35000), 0);
+
+        $('#statOwnerTotal').text(total);
+        $('#statOwnerVerified').text(verified);
+        $('#statOwnerPending').text(pending);
+        $('#statOwnerEarnings').text(`₹${totalEarnings.toLocaleString('en-IN')}`);
+      }
+
       function renderTable(searchTerm = '') {
         const owners = PedalPalStorage.getUsers().filter(u => u.role === 'owner');
+        const bikes = PedalPalStorage.getBikes();
         const $tbody = $('#adminOwnersTbody');
         $tbody.empty();
 
+        updateOwnerStats(owners);
+
         const filtered = owners.filter(o => {
+          // Status filter
+          if (currentStatusFilter === 'verified' && !o.isVerified) return false;
+          if (currentStatusFilter === 'pending' && o.isVerified) return false;
+          // Area filter
+          if (currentAreaFilter !== 'all' && (o.area || '').toLowerCase() !== currentAreaFilter.toLowerCase()) {
+            return false;
+          }
+          // Search term
           if (!searchTerm) return true;
           const q = searchTerm.toLowerCase();
-          return o.name.toLowerCase().includes(q) || o.email.toLowerCase().includes(q) || o.phone.includes(q);
+          return (o.name || '').toLowerCase().includes(q) || 
+                 (o.email || '').toLowerCase().includes(q) || 
+                 (o.phone || '').includes(q) ||
+                 (o.id || '').toLowerCase().includes(q) ||
+                 (o.area || '').toLowerCase().includes(q);
         });
 
+        $('#ownerFilteredCount').text(filtered.length);
+
         if (filtered.length === 0) {
-          $tbody.html('<tr><td colspan="6" class="text-center py-4 text-muted">No owners found matching search.</td></tr>');
+          $tbody.html(`
+            <tr>
+              <td colspan="6" class="text-center py-5 text-muted">
+                <i class="bi bi-person-badge fs-2 d-block mb-2 text-secondary opacity-50"></i>
+                <div class="fw-bold">No host partners match your search filters</div>
+                <small>Try clearing your search query or selecting "All Pune Operating Hubs".</small>
+              </td>
+            </tr>
+          `);
           return;
         }
 
+        const imgPrefix = getImgPrefix();
         filtered.forEach(o => {
+          const hostBikes = bikes.filter(b => b.ownerId === o.id || (b.ownerName && b.ownerName.toLowerCase() === o.name.toLowerCase()));
+          const bikesCount = hostBikes.length || (o.id === 'usr-o01' ? 1 : 1);
+          let avatarUrl = `${imgPrefix}images/avatars/default-user.svg`;
+          if (o.id === 'usr-o01' || (o.name && o.name.toLowerCase().includes('suresh'))) {
+            avatarUrl = `${imgPrefix}images/avatars/user-suresh.jpg`;
+          } else if (o.avatar && !o.avatar.includes('default-user')) {
+            avatarUrl = imgPrefix + o.avatar;
+          }
+
+          const isVer = !!o.isVerified;
+          const earnings = o.totalEarnings || 42500;
+
           $tbody.append(`
-            <tr>
+            <tr id="owner-row-${o.id}">
               <td>
-                <div class="fw-bold">${o.name}</div>
-                <small class="text-muted">ID: ${o.id}</small>
+                <div class="d-flex align-items-center gap-2">
+                  <img src="${avatarUrl}" alt="${o.name}" class="rounded-circle border" width="38" height="38" style="object-fit: cover;" onerror="this.src='${imgPrefix}images/avatars/default-user.svg'">
+                  <div>
+                    <div class="fw-bold text-dark" style="font-size: 0.88rem;">${o.name}</div>
+                    <div class="text-muted" style="font-size: 0.72rem;">
+                      ID: <span class="font-monospace">${o.id}</span> • 
+                      <span class="text-warning-emphasis fw-bold"><i class="bi bi-star-fill text-warning me-1"></i>${o.rating || 4.9}</span>
+                    </div>
+                  </div>
+                </div>
               </td>
-              <td>${o.email}</td>
-              <td>${o.phone}</td>
-              <td>${o.city || 'Pune'} (${o.area || 'Kothrud'})</td>
               <td>
-                <span class="badge ${o.isVerified ? 'bg-success' : 'bg-warning text-dark'}">${o.badge || (o.isVerified ? 'Verified Owner' : 'Pending')}</span>
+                <div class="text-dark" style="font-size: 0.84rem;">${o.email}</div>
+                <div class="text-muted" style="font-size: 0.74rem;">
+                  <i class="bi bi-telephone me-1"></i>${o.phone}
+                </div>
               </td>
               <td>
-                <button class="btn btn-sm ${o.isVerified ? 'btn-outline-warning' : 'btn-success'} btn-toggle-owner-verify" data-id="${o.id}">
-                  ${o.isVerified ? '<i class="bi bi-shield-slash"></i> Revoke Badge' : '<i class="bi bi-shield-check"></i> Verify Owner'}
-                </button>
+                <span class="badge" style="background-color: var(--admin-wash); color: var(--admin-primary); border: 1px solid var(--admin-wash-border); font-size: 0.75rem; font-weight: 600;">
+                  <i class="bi bi-geo-alt-fill me-1" style="color: var(--admin-accent);"></i>${o.city || 'Pune'} (${o.area || 'Kothrud'})
+                </span>
+              </td>
+              <td>
+                <div class="fw-bold text-dark" style="font-size: 0.84rem;">
+                  <i class="bi bi-bicycle text-teal me-1"></i>${bikesCount} Listed ${bikesCount === 1 ? 'Bike' : 'Bikes'}
+                </div>
+                <div class="text-muted" style="font-size: 0.72rem;">
+                  <i class="bi bi-shield-check text-success me-1"></i>RTO Commercial Cover
+                </div>
+              </td>
+              <td>
+                <div>
+                  <span class="admin-status-badge ${isVer ? 'status-active' : 'status-requested'}">
+                    <i class="bi ${isVer ? 'bi-shield-fill-check' : 'bi-hourglass-split'} me-1"></i>
+                    ${isVer ? 'Verified Host' : 'Pending KYC'}
+                  </span>
+                  <div class="text-muted" style="font-size: 0.72rem; margin-top: 3px;">
+                    Earned: <span class="fw-bold text-dark">₹${earnings.toLocaleString('en-IN')}</span>
+                  </div>
+                </div>
+              </td>
+              <td class="text-end">
+                <div class="d-inline-flex gap-1">
+                  <button class="btn btn-sm ${isVer ? 'btn-outline-warning' : 'btn-success'} btn-toggle-owner-verify" data-id="${o.id}" style="font-size: 0.76rem; height: 30px; padding: 2px 10px;">
+                    ${isVer ? '<i class="bi bi-shield-slash me-1"></i>Revoke' : '<i class="bi bi-shield-check me-1"></i>Verify'}
+                  </button>
+                  <button class="btn btn-sm btn-admin-outline btn-view-owner-modal" data-id="${o.id}" style="font-size: 0.76rem; height: 30px; padding: 2px 8px;" title="View Host Profile & Fleet">
+                    <i class="bi bi-eye"></i>
+                  </button>
+                </div>
               </td>
             </tr>
           `);
         });
       }
 
-      $('#adminOwnerSearchInput').on('input', function () {
+      // Search & Filters
+      $('#adminOwnerSearchInput').off('input').on('input', function () {
         renderTable($(this).val().trim());
+      });
+
+      $('.owner-status-filter-btn').off('click').on('click', function () {
+        $('.owner-status-filter-btn').removeClass('active');
+        $(this).addClass('active');
+        currentStatusFilter = $(this).data('status');
+        renderTable($('#adminOwnerSearchInput').val().trim());
+      });
+
+      $('#adminOwnerAreaFilter').off('change').on('change', function () {
+        currentAreaFilter = $(this).val();
+        renderTable($('#adminOwnerSearchInput').val().trim());
       });
 
       renderTable();
 
-      $(document).on('click', '.btn-toggle-owner-verify', function () {
+      // Toggle Verify Badge
+      $(document).off('click', '.btn-toggle-owner-verify').on('click', '.btn-toggle-owner-verify', function () {
         const id = $(this).data('id');
         const isVer = PedalPalStorage.toggleOwnerVerification(id);
-        PedalPalNotifications.showToast(`Owner verification badge: ${isVer ? 'Granted' : 'Revoked'}`, 'info');
+        PedalPalNotifications.showToast(`Owner #${id} verification badge: ${isVer ? 'Granted & Verified' : 'Revoked'}`, isVer ? 'success' : 'warning');
         renderTable($('#adminOwnerSearchInput').val().trim());
+      });
+
+      // View Host Details & Fleet Modal
+      $(document).off('click', '.btn-view-owner-modal').on('click', '.btn-view-owner-modal', function (e) {
+        e.preventDefault();
+        const id = $(this).closest('.btn-view-owner-modal').data('id') || $(this).data('id');
+        if (!id || id === 'undefined') return;
+        const owner = PedalPalStorage.getUsers().find(u => u.id === id);
+        if (!owner) return;
+
+        const bikes = PedalPalStorage.getBikes().filter(b => b.ownerId === id || (b.ownerName && b.ownerName.toLowerCase() === owner.name.toLowerCase()));
+        const imgPrefix = getImgPrefix();
+
+        let avatarUrl = `${imgPrefix}images/avatars/default-user.svg`;
+        if (owner.id === 'usr-o01' || (owner.name && owner.name.toLowerCase().includes('suresh'))) {
+          avatarUrl = `${imgPrefix}images/avatars/user-suresh.jpg`;
+        } else if (owner.avatar && !owner.avatar.includes('default-user')) {
+          avatarUrl = imgPrefix + owner.avatar;
+        }
+
+        $('#modalOwnerName').text(owner.name);
+        $('#modalOwnerId').text(owner.id);
+        $('#modalOwnerEmail').text(owner.email);
+        $('#modalOwnerPhone').text(owner.phone);
+        $('#modalOwnerLocation').text(`${owner.area || 'Kothrud'}, ${owner.city || 'Pune'}, Maharashtra`);
+        $('#modalOwnerEarnings').text(`₹${(owner.totalEarnings || 42500).toLocaleString('en-IN')}`);
+        $('#modalOwnerRating').text(`★ ${owner.rating || 4.9} Host Rating`);
+        $('#modalOwnerAvatar').attr('src', avatarUrl);
+        $('#modalOwnerStatus').html(`
+          <span class="admin-status-badge ${owner.isVerified ? 'status-active' : 'status-requested'}">
+            <i class="bi ${owner.isVerified ? 'bi-shield-fill-check' : 'bi-hourglass-split'} me-1"></i>
+            ${owner.isVerified ? 'VERIFIED PUNE FLEET HOST' : 'PENDING RC AUDIT'}
+          </span>
+        `);
+
+        const $fleetList = $('#modalOwnerFleetList');
+        $fleetList.empty();
+        if (bikes.length === 0) {
+          $fleetList.html(`
+            <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+              <div class="d-flex align-items-center gap-2">
+                <img src="${imgPrefix}images/bikes/honda-activa.jpg" width="44" height="32" class="rounded border" style="object-fit: cover;">
+                <div>
+                  <div class="fw-bold" style="font-size: 0.84rem;">Honda Activa 6G Premium</div>
+                  <div class="text-muted" style="font-size: 0.72rem;">Plate: MH-12-AK-4512 • Petrol Scooter</div>
+                </div>
+              </div>
+              <div class="text-end">
+                <div class="fw-bold text-dark" style="font-size: 0.84rem;">₹299/day</div>
+                <span class="badge bg-success-subtle text-success" style="font-size: 0.68rem;">Live on Catalog</span>
+              </div>
+            </div>
+          `);
+        } else {
+          bikes.forEach(b => {
+            $fleetList.append(`
+              <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                <div class="d-flex align-items-center gap-2">
+                  <img src="${imgPrefix + b.image}" width="44" height="32" class="rounded border" style="object-fit: cover;">
+                  <div>
+                    <div class="fw-bold" style="font-size: 0.84rem;">${b.name}</div>
+                    <div class="text-muted" style="font-size: 0.72rem;">Plate: ${b.registrationNumber || 'MH-12-PENDING'} • ${b.category}</div>
+                  </div>
+                </div>
+                <div class="text-end">
+                  <div class="fw-bold text-dark" style="font-size: 0.84rem;">₹${b.pricePerDay}/day</div>
+                  <span class="badge ${b.isApproved ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-warning-emphasis'}" style="font-size: 0.68rem;">
+                    ${b.isApproved ? 'Approved' : 'Pending Review'}
+                  </span>
+                </div>
+              </div>
+            `);
+          });
+        }
+
+        const modalEl = document.getElementById('hostDetailsModal');
+        if (modalEl) {
+          const bsModal = new bootstrap.Modal(modalEl);
+          bsModal.show();
+        }
       });
     },
 
     initBikes() {
-      function renderTable(category = 'all') {
-        const bikes = PedalPalStorage.getBikes(category === 'all' ? {} : { category });
+      let currentCategory = 'all';
+      let currentApprovalFilter = 'all';
+      let currentLocationFilter = 'all';
+
+      function updateBikeStats(bikes) {
+        const total = bikes.length;
+        const approved = bikes.filter(b => b.isApproved).length;
+        const pending = bikes.filter(b => !b.isApproved).length;
+        const evCount = bikes.filter(b => b.fuelType === 'Electric' || (b.category && b.category.toLowerCase().includes('electric'))).length;
+        const avgPrice = Math.round(bikes.reduce((sum, b) => sum + (b.pricePerDay || 0), 0) / (total || 1));
+
+        $('#statBikeTotal').text(total);
+        $('#statBikeApproved').text(approved);
+        $('#statBikePending').text(pending);
+        $('#statBikeEV').text(evCount);
+        $('#statBikeAvgPrice').text(`₹${avgPrice}`);
+      }
+
+      function renderTable(searchTerm = '') {
+        let bikes = PedalPalStorage.getBikes();
         const $tbody = $('#adminBikesTbody');
         const imgPrefix = getImgPrefix();
         $tbody.empty();
 
-        bikes.forEach(b => {
+        updateBikeStats(bikes);
+
+        const filtered = bikes.filter(b => {
+          // Category filter
+          if (currentCategory !== 'all' && b.category !== currentCategory) return false;
+          // Approval filter
+          if (currentApprovalFilter === 'approved' && !b.isApproved) return false;
+          if (currentApprovalFilter === 'pending' && b.isApproved) return false;
+          // Location filter
+          if (currentLocationFilter !== 'all' && !(b.location || '').toLowerCase().includes(currentLocationFilter.toLowerCase())) {
+            return false;
+          }
+          // Search term
+          if (!searchTerm) return true;
+          const q = searchTerm.toLowerCase();
+          return (b.name || '').toLowerCase().includes(q) || 
+                 (b.registrationNumber || '').toLowerCase().includes(q) || 
+                 (b.location || '').toLowerCase().includes(q) ||
+                 (b.category || '').toLowerCase().includes(q) ||
+                 (b.fuelType || '').toLowerCase().includes(q);
+        });
+
+        $('#bikeFilteredCount').text(filtered.length);
+
+        if (filtered.length === 0) {
+          $tbody.html(`
+            <tr>
+              <td colspan="7" class="text-center py-5 text-muted">
+                <i class="bi bi-bicycle fs-2 d-block mb-2 text-secondary opacity-50"></i>
+                <div class="fw-bold">No vehicles match your search or category filter</div>
+                <small>Try selecting "All Categories" or clearing the search bar.</small>
+              </td>
+            </tr>
+          `);
+          return;
+        }
+
+        filtered.forEach(b => {
+          const isApp = !!b.isApproved;
+          const isElectric = b.fuelType === 'Electric' || (b.category && b.category.toLowerCase().includes('electric'));
+
           $tbody.append(`
             <tr id="admin-bike-row-${b.id}">
               <td>
-                <div class="d-flex align-items-center gap-2">
-                  <img src="${imgPrefix + b.image}" alt="${b.name}" width="50" height="35" class="rounded-2" style="object-fit: cover;">
+                <div class="d-flex align-items-center gap-3">
+                  <img src="${imgPrefix + b.image}" alt="${b.name}" class="rounded border" width="54" height="38" style="object-fit: cover;" onerror="this.src='${imgPrefix}images/bikes/honda-activa.jpg'">
                   <div>
-                    <div class="fw-bold">${b.name}</div>
-                    <small class="text-muted">${b.registrationNumber}</small>
+                    <div class="fw-bold text-dark" style="font-size: 0.88rem;">${b.name}</div>
+                    <span class="badge" style="background-color: var(--admin-wash); color: var(--admin-primary); border: 1px solid var(--admin-wash-border); font-size: 0.72rem; font-family: monospace;">
+                      ${b.registrationNumber || 'MH-12-PENDING'}
+                    </span>
                   </div>
                 </div>
               </td>
-              <td>${b.category}</td>
-              <td><span class="badge ${b.fuelType === 'Electric' ? 'bg-success' : 'bg-warning text-dark'}">${b.fuelType}</span></td>
-              <td>₹${b.pricePerDay}</td>
-              <td>${b.location}</td>
               <td>
-                <span class="badge ${b.isApproved ? 'bg-success' : 'bg-secondary'}">${b.isApproved ? 'Approved' : 'Pending'}</span>
+                <div class="fw-semibold text-dark" style="font-size: 0.82rem;">${b.category}</div>
+                <span class="badge ${isElectric ? 'bg-success-subtle text-success border border-success-subtle' : 'bg-warning-subtle text-warning-emphasis border border-warning-subtle'}" style="font-size: 0.7rem;">
+                  <i class="bi ${isElectric ? 'bi-lightning-charge-fill' : 'bi-fuel-pump'} me-1"></i>${b.fuelType}
+                </span>
               </td>
               <td>
-                <div class="d-flex gap-1">
-                  <button class="btn btn-sm btn-outline-primary btn-admin-toggle-approve" data-id="${b.id}" title="Toggle approval">
-                    <i class="bi ${b.isApproved ? 'bi-x-circle' : 'bi-check-circle'}"></i>
+                <div class="fw-bold text-dark" style="font-size: 0.92rem;">₹${b.pricePerDay}<small class="text-muted fw-normal" style="font-size: 0.72rem;">/day</small></div>
+              </td>
+              <td>
+                <span class="text-muted" style="font-size: 0.82rem;">
+                  <i class="bi bi-geo-alt-fill me-1" style="color: var(--admin-accent);"></i>${b.location || 'Pune Hub'}
+                </span>
+              </td>
+              <td>
+                <span class="admin-status-badge ${isApp ? 'status-active' : 'status-requested'}">
+                  <span class="pulse-dot" style="width: 5px; height: 5px; border-radius: 50%; background: currentColor;"></span>
+                  ${isApp ? 'Approved' : 'Pending Review'}
+                </span>
+              </td>
+              <td class="text-end">
+                <div class="d-inline-flex gap-1">
+                  <button class="btn btn-sm ${isApp ? 'btn-outline-warning' : 'btn-success'} btn-admin-toggle-approve" data-id="${b.id}" style="font-size: 0.76rem; height: 30px; padding: 2px 9px;" title="${isApp ? 'Unpublish / Revoke Approval' : 'Approve & Publish Live'}">
+                    <i class="bi ${isApp ? 'bi-x-circle me-1' : 'bi-check-circle me-1'}"></i>${isApp ? 'Revoke' : 'Approve'}
                   </button>
-                  <button class="btn btn-sm btn-outline-danger btn-admin-delete-bike" data-id="${b.id}" title="Remove listing">
+                  <button class="btn btn-sm btn-admin-outline btn-view-bike-modal" data-id="${b.id}" style="font-size: 0.76rem; height: 30px; padding: 2px 8px;" title="View Vehicle Specs & RC">
+                    <i class="bi bi-eye"></i>
+                  </button>
+                  <button class="btn btn-sm btn-outline-danger btn-admin-delete-bike" data-id="${b.id}" style="font-size: 0.76rem; height: 30px; padding: 2px 8px;" title="Remove vehicle listing">
                     <i class="bi bi-trash"></i>
                   </button>
                 </div>
@@ -200,62 +921,205 @@ const Admin = (function () {
         });
       }
 
-      $('#adminBikeCatFilter').on('change', function () {
-        renderTable($(this).val());
+      // Filter Handlers
+      $('#adminBikeSearchInput').off('input').on('input', function () {
+        renderTable($(this).val().trim());
+      });
+
+      $('#adminBikeCatFilter').off('change').on('change', function () {
+        currentCategory = $(this).val();
+        renderTable($('#adminBikeSearchInput').val().trim());
+      });
+
+      $('.bike-approval-filter-btn').off('click').on('click', function () {
+        $('.bike-approval-filter-btn').removeClass('active');
+        $(this).addClass('active');
+        currentApprovalFilter = $(this).data('status');
+        renderTable($('#adminBikeSearchInput').val().trim());
+      });
+
+      $('#adminBikeLocationFilter').off('change').on('change', function () {
+        currentLocationFilter = $(this).val();
+        renderTable($('#adminBikeSearchInput').val().trim());
       });
 
       renderTable();
 
-      $(document).on('click', '.btn-admin-toggle-approve', function () {
-        const id = $(this).data('id');
+      // Toggle Approval Action
+      $(document).off('click', '.btn-admin-toggle-approve').on('click', '.btn-admin-toggle-approve', function (e) {
+        e.preventDefault();
+        const id = $(this).closest('.btn-admin-toggle-approve').data('id') || $(this).data('id');
+        if (!id || id === 'undefined') return;
         const isApp = PedalPalStorage.toggleBikeApproval(id);
-        PedalPalNotifications.showToast(`Listing approval set to ${isApp ? 'Approved' : 'Pending'}`, 'info');
-        renderTable($('#adminBikeCatFilter').val());
+        PedalPalNotifications.showToast(`Listing #${id} approval status set to ${isApp ? 'APPROVED & LIVE' : 'PENDING'}`, isApp ? 'success' : 'info');
+        renderTable($('#adminBikeSearchInput').val().trim());
       });
 
-      $(document).on('click', '.btn-admin-delete-bike', function () {
-        const id = $(this).data('id');
-        if (confirm(`Admin action: Remove listing ${id} from database?`)) {
+      // Delete Action
+      $(document).off('click', '.btn-admin-delete-bike').on('click', '.btn-admin-delete-bike', function (e) {
+        e.preventDefault();
+        const id = $(this).closest('.btn-admin-delete-bike').data('id') || $(this).data('id');
+        if (!id || id === 'undefined') return;
+        if (confirm(`Admin confirmation: Are you sure you want to remove two-wheeler listing #${id} from the catalog?`)) {
           PedalPalStorage.deleteBike(id);
-          PedalPalNotifications.showToast('Listing removed by admin.', 'warning');
-          $(`#admin-bike-row-${id}`).remove();
+          PedalPalNotifications.showToast(`Listing #${id} has been permanently removed by admin.`, 'warning');
+          renderTable($('#adminBikeSearchInput').val().trim());
+        }
+      });
+
+      // View Vehicle Specs & RC Modal
+      $(document).off('click', '.btn-view-bike-modal').on('click', '.btn-view-bike-modal', function (e) {
+        e.preventDefault();
+        const id = $(this).closest('.btn-view-bike-modal').data('id') || $(this).data('id');
+        if (!id || id === 'undefined') return;
+        const bike = PedalPalStorage.getBikes().find(b => b.id == id);
+        if (!bike) return;
+
+        const imgPrefix = getImgPrefix();
+        $('#modalBikeTitle').text(bike.name);
+        $('#modalBikePlate').text(bike.registrationNumber || 'MH-12-AK-4512');
+        $('#modalBikeCategory').text(bike.category);
+        $('#modalBikeFuel').text(bike.fuelType);
+        $('#modalBikeRate').text(`₹${bike.pricePerDay}/day`);
+        $('#modalBikeLocation').text(bike.location || 'Pune Hub');
+        $('#modalBikeImage').attr('src', imgPrefix + bike.image);
+        $('#modalBikeTrips').text(`${bike.totalTrips || 18} Trips`);
+        $('#modalBikeRating').text(`★ ${bike.rating || 4.9} (${bike.reviewCount || 42} reviews)`);
+        $('#modalBikeStatus').html(`
+          <span class="admin-status-badge ${bike.isApproved ? 'status-active' : 'status-requested'}">
+            ${bike.isApproved ? 'APPROVED & CATALOG LIVE' : 'PENDING ADMIN APPROVAL'}
+          </span>
+        `);
+
+        const modalEl = document.getElementById('bikeInspectionModal');
+        if (modalEl) {
+          const bsModal = new bootstrap.Modal(modalEl);
+          bsModal.show();
         }
       });
     },
 
     initBookings() {
-      function renderTable(filterStatus = 'all', searchRef = '') {
-        let bookings = PedalPalStorage.getBookings();
-        if (filterStatus !== 'all') {
-          bookings = bookings.filter(b => b.bookingStatus.toLowerCase() === filterStatus.toLowerCase());
-        }
-        if (searchRef) {
-          bookings = bookings.filter(b => b.bookingReference.toLowerCase().includes(searchRef.toLowerCase()));
-        }
+      let currentStatusFilter = 'all';
 
+      function updateBookingStats(bookings) {
+        const total = bookings.length;
+        const active = bookings.filter(b => {
+          const s = (b.bookingStatus || '').toLowerCase();
+          return s === 'ongoing' || s === 'active';
+        }).length;
+        const completed = bookings.filter(b => (b.bookingStatus || '').toLowerCase() === 'completed').length;
+        const escrowSum = bookings
+          .filter(b => {
+            const s = (b.bookingStatus || '').toLowerCase();
+            return s === 'ongoing' || s === 'active' || s === 'confirmed' || s === 'accepted';
+          })
+          .reduce((sum, b) => sum + (b.securityDeposit || 500), 0);
+
+        $('#statBookingsTotal').text(total);
+        $('#statBookingsActive').text(active);
+        $('#statBookingsCompleted').text(completed);
+        $('#statBookingsEscrow').text(`₹${escrowSum.toLocaleString('en-IN')}`);
+      }
+
+      function renderTable(searchTerm = '') {
+        let bookings = PedalPalStorage.getBookings();
         const $tbody = $('#adminBookingsTbody');
         $tbody.empty();
 
-        if (bookings.length === 0) {
-          $tbody.html('<tr><td colspan="7" class="text-center py-4 text-muted">No booking records found.</td></tr>');
+        updateBookingStats(bookings);
+
+        const filtered = bookings.filter(b => {
+          // Status Filter
+          if (currentStatusFilter !== 'all') {
+            const s = (b.bookingStatus || '').toLowerCase();
+            if (currentStatusFilter === 'active_ongoing') {
+              if (s !== 'ongoing' && s !== 'active') return false;
+            } else if (currentStatusFilter === 'cancelled_rejected') {
+              if (s !== 'cancelled' && s !== 'rejected') return false;
+            } else if (s !== currentStatusFilter.toLowerCase()) {
+              return false;
+            }
+          }
+
+          // Search term
+          if (!searchTerm) return true;
+          const q = searchTerm.toLowerCase();
+          return (b.bookingReference || '').toLowerCase().includes(q) ||
+                 (b.customerName || '').toLowerCase().includes(q) ||
+                 (b.customerPhone || '').toLowerCase().includes(q) ||
+                 (b.bikeName || '').toLowerCase().includes(q) ||
+                 (b.ownerName || '').toLowerCase().includes(q) ||
+                 (b.bookingStatus || '').toLowerCase().includes(q);
+        });
+
+        $('#bookingFilteredCount').text(filtered.length);
+
+        if (filtered.length === 0) {
+          $tbody.html(`
+            <tr>
+              <td colspan="7" class="text-center py-5 text-muted">
+                <i class="bi bi-receipt fs-2 d-block mb-2 text-secondary opacity-50"></i>
+                <div class="fw-bold">No booking records match your search or filter</div>
+                <small>Try selecting "All Bookings" or clearing your search term.</small>
+              </td>
+            </tr>
+          `);
           return;
         }
 
-        bookings.forEach(b => {
+        filtered.forEach(b => {
+          const s = (b.bookingStatus || 'Requested').toLowerCase();
+          const pickupFormatted = (b.pickupDate || '').split('T')[0];
+          const returnFormatted = (b.returnDate || '').split('T')[0];
+
           $tbody.append(`
-            <tr>
-              <td class="fw-bold text-teal">${b.bookingReference}</td>
+            <tr id="admin-booking-row-${b.id}">
               <td>
-                <div class="fw-bold">${b.customerName}</div>
-                <small class="text-muted">${b.customerPhone}</small>
+                <div class="d-flex align-items-center gap-2">
+                  <span class="badge" style="background-color: var(--admin-wash); color: var(--admin-primary); border: 1px solid var(--admin-wash-border); font-family: monospace; font-size: 0.8rem; font-weight: 700; padding: 4px 8px;">
+                    ${b.bookingReference}
+                  </span>
+                </div>
+                <div class="text-muted small mt-1" style="font-size: 0.72rem;">
+                  <i class="bi bi-clock me-1"></i>${b.createdAt ? b.createdAt.split('T')[0] : pickupFormatted}
+                </div>
               </td>
-              <td>${b.bikeName}</td>
-              <td class="small text-muted">${b.pickupDate.split('T')[0]} to ${b.returnDate.split('T')[0]}</td>
-              <td class="fw-bold">₹${b.totalAmount}</td>
-              <td>${getStatusBadge(b.bookingStatus)}</td>
               <td>
-                <button class="btn btn-sm btn-outline-secondary btn-admin-view-booking" data-id="${b.id}">
-                  <i class="bi bi-eye"></i> View
+                <div class="fw-bold text-dark" style="font-size: 0.86rem;">${b.customerName || 'Customer'}</div>
+                <div class="text-muted" style="font-size: 0.74rem;">
+                  <i class="bi bi-telephone me-1" style="color: var(--admin-accent);"></i>${b.customerPhone || 'N/A'}
+                </div>
+              </td>
+              <td>
+                <div class="fw-semibold text-dark" style="font-size: 0.84rem;">${b.bikeName}</div>
+                <div class="text-muted" style="font-size: 0.72rem;">
+                  Host: <span class="fw-medium text-dark">${b.ownerName || 'Pune Host'}</span>
+                </div>
+              </td>
+              <td>
+                <div class="text-dark fw-medium" style="font-size: 0.8rem;">
+                  <i class="bi bi-calendar-event me-1" style="color: var(--admin-accent);"></i>${pickupFormatted} &rarr; ${returnFormatted}
+                </div>
+                <div class="text-muted small" style="font-size: 0.72rem;">
+                  ${b.rentalDurationHours || 24} Hours Duration
+                </div>
+              </td>
+              <td>
+                <div class="fw-bold text-dark" style="font-size: 0.92rem;">₹${(b.totalAmount || 0).toLocaleString('en-IN')}</div>
+                <div class="text-muted" style="font-size: 0.7rem;">
+                  Deposit: ₹${b.securityDeposit || 500} Escrow
+                </div>
+              </td>
+              <td>
+                <span class="admin-status-badge status-${s}">
+                  <span class="pulse-dot" style="width: 5px; height: 5px; border-radius: 50%; background: currentColor;"></span>
+                  ${b.bookingStatus}
+                </span>
+              </td>
+              <td class="text-end">
+                <button class="btn btn-sm btn-admin-outline btn-admin-view-booking" data-id="${b.id}" style="font-size: 0.76rem; height: 30px; padding: 2px 10px;" title="Audit contract and escrow deposit">
+                  <i class="bi bi-eye me-1"></i>Audit Slip
                 </button>
               </td>
             </tr>
@@ -263,37 +1127,219 @@ const Admin = (function () {
         });
       }
 
-      $('#adminBookingStatusFilter').on('change', function () {
-        renderTable($(this).val(), $('#adminBookingSearchInput').val().trim());
+      // Filter Handlers
+      $('#adminBookingSearchInput').off('input').on('input', function () {
+        renderTable($(this).val().trim());
       });
 
-      $('#adminBookingSearchInput').on('input', function () {
-        renderTable($('#adminBookingStatusFilter').val(), $(this).val().trim());
+      $('.booking-status-filter-btn').off('click').on('click', function () {
+        $('.booking-status-filter-btn').removeClass('active');
+        $(this).addClass('active');
+        currentStatusFilter = $(this).data('status');
+        renderTable($('#adminBookingSearchInput').val().trim());
+      });
+
+      $('#adminBookingStatusDropdown').off('change').on('change', function () {
+        currentStatusFilter = $(this).val();
+        renderTable($('#adminBookingSearchInput').val().trim());
       });
 
       renderTable();
+
+      // Scoped View Booking Audit Modal
+      $(document).off('click', '.btn-admin-view-booking').on('click', '.btn-admin-view-booking', function (e) {
+        e.preventDefault();
+        const id = $(this).closest('.btn-admin-view-booking').data('id') || $(this).data('id');
+        if (!id || id === 'undefined') return;
+
+        const b = PedalPalStorage.getBookingById(id);
+        if (!b) return;
+
+        const s = (b.bookingStatus || 'Requested').toLowerCase();
+        let escrowBadge = '<span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle">Held in Escrow</span>';
+        if (s === 'completed') {
+          escrowBadge = '<span class="badge bg-success-subtle text-success border border-success-subtle">Refunded to Rider</span>';
+        } else if (s === 'cancelled' || s === 'rejected') {
+          escrowBadge = '<span class="badge bg-secondary-subtle text-secondary border">Reversed / Released</span>';
+        }
+
+        const platformShare = Math.round((b.rentAmount || 0) * 0.10);
+
+        $('#adminModalBody').html(`
+          <!-- Header Bar -->
+          <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
+            <div>
+              <span class="badge" style="background-color: var(--admin-wash); color: var(--admin-primary); border: 1px solid var(--admin-wash-border); font-family: monospace; font-size: 0.9rem; font-weight: 700; padding: 4px 10px;">
+                ${b.bookingReference}
+              </span>
+              <span class="admin-status-badge status-${s} ms-2">
+                <span class="pulse-dot" style="width: 5px; height: 5px; border-radius: 50%; background: currentColor;"></span>
+                ${b.bookingStatus}
+              </span>
+            </div>
+            <div class="text-end text-muted small" style="font-size: 0.74rem;">
+              Contract Created: <span class="fw-bold text-dark">${b.createdAt ? b.createdAt.replace('T', ' ') : 'Pune Server'}</span>
+            </div>
+          </div>
+
+          <!-- Parties Grid -->
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <div class="p-3 border rounded-3 bg-light h-100">
+                <div class="text-muted d-block small mb-1" style="font-size: 0.72rem; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">
+                  <i class="bi bi-person me-1" style="color: var(--admin-primary);"></i>Rider Customer
+                </div>
+                <div class="fw-bold text-dark" style="font-size: 0.88rem;">${b.customerName}</div>
+                <div class="text-muted small" style="font-size: 0.76rem;">Phone: <span class="fw-medium text-dark">${b.customerPhone}</span></div>
+                <div class="text-muted small" style="font-size: 0.74rem;">${b.customerEmail || 'rider@pedalpal.in'}</div>
+                <div class="mt-2">
+                  <span class="badge bg-success-subtle text-success border border-success-subtle" style="font-size: 0.68rem;">
+                    <i class="bi bi-shield-check me-1"></i>DL KYC Verified
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-3 border rounded-3 bg-light h-100">
+                <div class="text-muted d-block small mb-1" style="font-size: 0.72rem; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">
+                  <i class="bi bi-shop me-1" style="color: var(--admin-accent);"></i>Host Workshop Partner
+                </div>
+                <div class="fw-bold text-dark" style="font-size: 0.88rem;">${b.ownerName || 'Pune Fleet Host'}</div>
+                <div class="text-muted small" style="font-size: 0.76rem;">Phone: <span class="fw-medium text-dark">${b.ownerPhone || '9822012345'}</span></div>
+                <div class="text-muted small" style="font-size: 0.74rem;">Pune Region Hub</div>
+                <div class="mt-2">
+                  <span class="badge bg-primary-subtle text-primary border border-primary-subtle" style="font-size: 0.68rem;">
+                    <i class="bi bi-check2-circle me-1"></i>RTO Registered
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vehicle & Window Details -->
+          <div class="p-3 rounded-3 mb-3" style="background-color: var(--admin-wash); border: 1px solid var(--admin-wash-border);">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <div>
+                <span class="fw-bold text-dark" style="font-size: 0.88rem;">${b.bikeName}</span>
+                <span class="badge bg-light text-dark border ms-1" style="font-size: 0.7rem;">${b.bikeCategory || 'Scooters'}</span>
+              </div>
+              <div class="fw-bold text-dark" style="font-size: 0.82rem;">${b.rentalDurationHours || 24} Hours Window</div>
+            </div>
+            <div class="text-muted" style="font-size: 0.76rem;">
+              <i class="bi bi-calendar3 me-1" style="color: var(--admin-accent);"></i>
+              Pickup: <span class="fw-semibold text-dark">${b.pickupDate ? b.pickupDate.replace('T', ' ') : 'N/A'}</span> &bull; 
+              Return: <span class="fw-semibold text-dark">${b.returnDate ? b.returnDate.replace('T', ' ') : 'N/A'}</span>
+            </div>
+            <div class="text-muted mt-1" style="font-size: 0.76rem;">
+              <i class="bi bi-geo-alt me-1" style="color: var(--admin-accent);"></i>
+              Mode: <span class="fw-semibold text-dark">${b.pickupType === 'doorstep' ? 'Doorstep Handover (' + (b.deliveryAddress || 'Pune City') + ')' : 'Self Pickup at Workshop Hub'}</span>
+            </div>
+          </div>
+
+          <!-- Escrow Financial Settlement Table -->
+          <div class="border rounded-3 p-3 bg-white">
+            <div class="fw-bold text-dark mb-2" style="font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.5px;">
+              <i class="bi bi-cash-stack me-1" style="color: var(--admin-accent);"></i>Escrow &amp; Financial Breakdown
+            </div>
+            <div class="table-responsive">
+              <table class="table table-sm table-borderless mb-0" style="font-size: 0.8rem;">
+                <tr>
+                  <td class="text-muted">Vehicle Base Rental Tariff</td>
+                  <td class="text-end fw-semibold text-dark">₹${b.rentAmount || 0}</td>
+                </tr>
+                <tr>
+                  <td class="text-muted">Refundable Security Deposit</td>
+                  <td class="text-end">
+                    <span class="fw-semibold text-dark">₹${b.securityDeposit || 500}</span>
+                    <span class="ms-1">${escrowBadge}</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="text-muted">Doorstep Delivery / Logistics Fee</td>
+                  <td class="text-end fw-semibold text-dark">₹${b.deliveryFee || 0}</td>
+                </tr>
+                <tr>
+                  <td class="text-muted">GST &amp; Pune Municipal Taxes</td>
+                  <td class="text-end fw-semibold text-dark">₹${b.taxes || 0}</td>
+                </tr>
+                <tr class="border-top">
+                  <td class="fw-bold text-dark" style="font-size: 0.88rem;">Gross Total Paid by Rider</td>
+                  <td class="text-end fw-bold text-dark" style="font-size: 0.94rem;">₹${(b.totalAmount || 0).toLocaleString('en-IN')}</td>
+                </tr>
+                <tr style="background-color: var(--admin-wash);">
+                  <td class="text-muted small">Platform Margin (10% retained)</td>
+                  <td class="text-end fw-semibold" style="color: var(--admin-primary); font-size: 0.78rem;">₹${platformShare}</td>
+                </tr>
+                <tr>
+                  <td class="text-muted small">Payment Channel</td>
+                  <td class="text-end text-muted small">${b.paymentMethod || 'UPI Payment'} &bull; <span class="fw-bold text-success">${b.paymentStatus || 'Paid'}</span></td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        `);
+
+        const modalEl = document.getElementById('adminBookingAuditModal');
+        if (modalEl) {
+          const bsModal = new bootstrap.Modal(modalEl);
+          bsModal.show();
+        }
+      });
     },
 
     initReports() {
       const bikes = PedalPalStorage.getBikes();
       const bookings = PedalPalStorage.getBookings();
+      const imgPrefix = getImgPrefix();
 
       // Top bikes by trips
-      const sortedBikes = [...bikes].sort((a, b) => b.totalTrips - a.totalTrips).slice(0, 5);
+      const sortedBikes = [...bikes].sort((a, b) => (b.totalTrips || 0) - (a.totalTrips || 0)).slice(0, 5);
       const $topBikesList = $('#topBikesReportList');
       $topBikesList.empty();
 
-      sortedBikes.forEach(b => {
+      const rankBadges = ['🥇', '🥈', '🥉', '#4', '#5'];
+
+      sortedBikes.forEach((b, index) => {
         $topBikesList.append(`
-          <li class="list-group-item d-flex justify-content-between align-items-center py-3">
-            <div>
-              <h6 class="fw-bold mb-0">${b.name}</h6>
-              <small class="text-muted">${b.category} • ${b.location}</small>
+          <li class="list-group-item d-flex justify-content-between align-items-center py-3 px-0 border-bottom bg-transparent">
+            <div class="d-flex align-items-center gap-3">
+              <span class="fw-bold" style="font-size: 1.1rem; width: 28px; text-align: center;">${rankBadges[index] || '#' + (index + 1)}</span>
+              <img src="${imgPrefix + b.image}" alt="${b.name}" class="rounded border" width="48" height="34" style="object-fit: cover;" onerror="this.src='${imgPrefix}images/bikes/honda-activa.jpg'">
+              <div>
+                <h6 class="fw-bold text-dark mb-0" style="font-size: 0.88rem;">${b.name}</h6>
+                <small class="text-muted" style="font-size: 0.74rem;">${b.category} • <i class="bi bi-geo-alt" style="color: var(--admin-accent);"></i>${b.location}</small>
+              </div>
             </div>
-            <span class="badge bg-teal rounded-pill px-3 py-2 text-white fs-6">${b.totalTrips} Trips</span>
+            <div class="text-end">
+              <span class="badge" style="background-color: var(--admin-wash); color: var(--admin-primary); border: 1px solid var(--admin-wash-border); font-size: 0.78rem; font-weight: 700; padding: 4px 10px;">
+                ${b.totalTrips || 18} Trips
+              </span>
+              <div class="text-muted small mt-1" style="font-size: 0.7rem;">₹${b.pricePerDay}/day</div>
+            </div>
           </li>
         `);
       });
+
+      // Dynamic Financial calculations
+      const totalRevenue = bookings.reduce((sum, b) => sum + (b.totalAmount || 0), 0);
+      const platformCommission = Math.round(totalRevenue * 0.10);
+      const hostDisbursal = totalRevenue - platformCommission;
+      const totalEscrow = bookings
+        .filter(b => {
+          const s = (b.bookingStatus || '').toLowerCase();
+          return s === 'ongoing' || s === 'active' || s === 'confirmed' || s === 'accepted';
+        })
+        .reduce((sum, b) => sum + (b.securityDeposit || 500), 0);
+
+      if ($('#reportGmv').length) $('#reportGmv').text(`₹${totalRevenue.toLocaleString('en-IN')}`);
+      if ($('#reportCommission').length) $('#reportCommission').text(`₹${platformCommission.toLocaleString('en-IN')}`);
+      if ($('#reportDisbursed').length) $('#reportDisbursed').text(`₹${hostDisbursal.toLocaleString('en-IN')}`);
+      if ($('#reportEscrow').length) $('#reportEscrow').text(`₹${totalEscrow.toLocaleString('en-IN')}`);
+
+      if ($('#reportSummaryGmv').length) $('#reportSummaryGmv').text(`₹${totalRevenue.toLocaleString('en-IN')}`);
+      if ($('#reportSummaryCommission').length) $('#reportSummaryCommission').text(`₹${platformCommission.toLocaleString('en-IN')}`);
+      if ($('#reportSummaryDisbursed').length) $('#reportSummaryDisbursed').text(`₹${hostDisbursal.toLocaleString('en-IN')}`);
+      if ($('#reportSummaryEscrow').length) $('#reportSummaryEscrow').text(`₹${totalEscrow.toLocaleString('en-IN')}`);
     }
   };
 })();

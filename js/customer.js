@@ -47,29 +47,31 @@ const Customer = (function () {
 
       if (activeTrip) {
         $activeContainer.html(`
-          <div class="card-pal p-4 bg-white border border-teal-subtle">
-            <div class="row align-items-center">
+          <div class="active-trip-hero-box">
+            <div class="row align-items-center g-3">
               <div class="col-12 col-md-4 text-center">
-                <img src="${imgPrefix + activeTrip.bikeImage}" alt="${activeTrip.bikeName}" class="img-fluid rounded-4 mb-2" style="max-height: 160px; object-fit: contain;">
+                <div class="p-3 bg-light rounded-4 d-flex align-items-center justify-content-center" style="height: 150px;">
+                  <img src="${imgPrefix + activeTrip.bikeImage}" alt="${activeTrip.bikeName}" class="img-fluid" style="max-height: 100%; object-fit: contain;">
+                </div>
               </div>
               <div class="col-12 col-md-8">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <span class="badge bg-teal-subtle text-teal fw-bold">${activeTrip.bookingStatus.toUpperCase()} RIDE</span>
+                <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-1">
+                  <span class="badge bg-teal-subtle text-teal fw-bold px-3 py-1 rounded-pill">${activeTrip.bookingStatus.toUpperCase()} RIDE</span>
                   ${getStatusBadge(activeTrip.bookingStatus)}
                 </div>
-                <h4 class="fw-bold mb-1">${activeTrip.bikeName}</h4>
-                <p class="text-muted small mb-2"><i class="bi bi-calendar2-check text-primary me-1"></i>${activeTrip.pickupDate.replace('T', ' ')} to ${activeTrip.returnDate.replace('T', ' ')}</p>
+                <h4 class="fw-bold mb-1 text-dark">${activeTrip.bikeName}</h4>
+                <p class="text-muted small mb-2"><i class="bi bi-calendar2-check text-teal me-1"></i>${activeTrip.pickupDate.replace('T', ' ')} &rarr; ${activeTrip.returnDate.replace('T', ' ')}</p>
                 <div class="d-flex flex-wrap gap-2 mb-3">
                   <span class="badge bg-light text-dark border">Ref: ${activeTrip.bookingReference}</span>
-                  <span class="badge bg-light text-dark border">Owner: ${activeTrip.ownerName}</span>
-                  <span class="badge bg-success-subtle text-success border">Paid: ₹${activeTrip.totalAmount}</span>
+                  <span class="badge bg-light text-dark border"><i class="bi bi-person me-1"></i>Owner: ${activeTrip.ownerName}</span>
+                  <span class="badge bg-success-subtle text-success border"><i class="bi bi-shield-check me-1"></i>Paid: ₹${activeTrip.totalAmount}</span>
                 </div>
                 <div class="d-flex gap-2">
-                  <a href="${prefix}my-bookings.html" class="btn btn-sm btn-pedal-primary">
-                    <i class="bi bi-card-checklist"></i> View Trip Details
+                  <a href="${prefix}my-bookings.html" class="btn btn-sm btn-pedal-accent px-3 py-1">
+                    <i class="bi bi-card-checklist me-1"></i> View Booking
                   </a>
-                  <a href="tel:${activeTrip.ownerPhone}" class="btn btn-sm btn-pedal-outline">
-                    <i class="bi bi-telephone"></i> Call Owner
+                  <a href="tel:${activeTrip.ownerPhone}" class="btn btn-sm btn-pedal-outline px-3 py-1">
+                    <i class="bi bi-telephone me-1"></i> Call Host
                   </a>
                 </div>
               </div>
@@ -93,16 +95,21 @@ const Customer = (function () {
       const $tbody = $('#custRecentBookingsTbody');
       $tbody.empty();
       if (bookings.length === 0) {
-        $tbody.html('<tr><td colspan="5" class="text-center py-4 text-muted">No booking history found.</td></tr>');
+        $tbody.html('<tr><td colspan="6" class="text-center py-4 text-muted">No booking history found.</td></tr>');
       } else {
         bookings.slice(0, 5).forEach(b => {
           $tbody.append(`
             <tr>
-              <td class="fw-bold">${b.bookingReference}</td>
-              <td>${b.bikeName}</td>
+              <td class="fw-bold text-dark">${b.bookingReference}</td>
+              <td class="fw-semibold">${b.bikeName}</td>
               <td class="small text-muted">${b.pickupDate.split('T')[0]}</td>
-              <td class="fw-bold">₹${b.totalAmount}</td>
+              <td class="fw-bold text-teal">₹${b.totalAmount}</td>
               <td>${getStatusBadge(b.bookingStatus)}</td>
+              <td class="text-end">
+                <a href="${prefix}my-bookings.html" class="btn btn-sm btn-outline-teal px-3 py-1 rounded-pill fw-semibold">
+                  View
+                </a>
+              </td>
             </tr>
           `);
         });
@@ -135,38 +142,41 @@ const Customer = (function () {
         bookings.forEach(b => {
           const canCancel = ['Requested', 'Accepted', 'Confirmed'].includes(b.bookingStatus);
           const cancelBtn = canCancel ? `
-            <button class="btn btn-sm btn-outline-danger btn-cancel-booking" data-id="${b.id}">
-              <i class="bi bi-x-circle"></i> Cancel Booking
+            <button class="btn btn-sm btn-outline-danger btn-cancel-booking px-3 py-2 rounded-pill fw-semibold" data-id="${b.id}">
+              <i class="bi bi-x-circle me-1"></i> Cancel Booking
             </button>
           ` : '';
 
           const html = `
-            <div class="pedal-card p-4 mb-3" id="booking-card-${b.id}">
-              <div class="row align-items-center">
-                <div class="col-12 col-md-3 text-center mb-3 mb-md-0">
-                  <img src="${imgPrefix + b.bikeImage}" alt="${b.bikeName}" class="img-fluid rounded-3" style="max-height: 120px; object-fit: contain;">
-                </div>
-                <div class="col-12 col-md-6 mb-3 mb-md-0">
-                  <div class="d-flex align-items-center gap-2 mb-1">
-                    <span class="badge bg-dark text-white fw-bold">${b.bookingReference}</span>
-                    ${getStatusBadge(b.bookingStatus)}
+            <div class="customer-booking-card p-3 p-md-4 mb-3" id="booking-card-${b.id}">
+              <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="booking-thumb-box shadow-sm">
+                    <img src="${imgPrefix + b.bikeImage}" alt="${b.bikeName}">
                   </div>
-                  <h4 class="fw-bold mb-1">${b.bikeName}</h4>
-                  <p class="text-muted small mb-2">
-                    <i class="bi bi-clock-history me-1"></i>${b.pickupDate.replace('T', ' ')} &rarr; ${b.returnDate.replace('T', ' ')}
-                  </p>
-                  <p class="text-secondary small mb-0">
-                    <i class="bi bi-geo-alt me-1"></i>${b.pickupType === 'doorstep' ? 'Doorstep: ' + (b.deliveryAddress || 'Pune') : 'Self Pickup at Hub'}
-                  </p>
-                </div>
-                <div class="col-12 col-md-3 text-md-end">
-                  <div class="mb-2">
-                    <span class="fs-4 fw-bold text-teal">₹${b.totalAmount}</span>
-                    <small class="text-muted d-block">(Deposit: ₹${b.securityDeposit})</small>
+                  <div>
+                    <div class="d-flex align-items-center gap-2 mb-1 flex-wrap">
+                      <span class="badge bg-dark text-white fw-bold px-2 py-1 rounded-pill">${b.bookingReference}</span>
+                      ${getStatusBadge(b.bookingStatus)}
+                    </div>
+                    <h5 class="fw-bold mb-1 text-dark">${b.bikeName}</h5>
+                    <p class="text-muted small mb-1">
+                      <i class="bi bi-calendar-range text-teal me-1"></i>${b.pickupDate.replace('T', ' ')} &rarr; ${b.returnDate.replace('T', ' ')}
+                    </p>
+                    <p class="text-secondary small mb-0">
+                      <i class="bi bi-geo-alt text-teal me-1"></i>${b.pickupType === 'doorstep' ? 'Doorstep: ' + (b.deliveryAddress || 'Pune City') : 'Self Pickup at Host Hub'}
+                    </p>
                   </div>
-                  <div class="d-flex flex-column gap-2">
-                    <button class="btn btn-sm btn-pedal-outline btn-view-booking-detail" data-id="${b.id}">
-                      <i class="bi bi-receipt"></i> View Bill
+                </div>
+
+                <div class="d-flex flex-row flex-md-column align-items-end justify-content-between gap-2 pt-2 pt-md-0 border-top border-md-0">
+                  <div class="text-start text-md-end">
+                    <span class="fs-4 fw-bold text-teal d-block">₹${b.totalAmount}</span>
+                    <small class="text-muted fw-medium">(Deposit: ₹${b.securityDeposit})</small>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <button class="btn btn-sm btn-outline-teal btn-view-booking-detail px-3 py-2 rounded-pill fw-semibold" data-id="${b.id}">
+                      <i class="bi bi-receipt me-1"></i> View Bill
                     </button>
                     ${cancelBtn}
                   </div>
@@ -224,7 +234,7 @@ const Customer = (function () {
     },
 
     initProfile() {
-      const user = PedalPalStorage.getCurrentUser();
+      let user = PedalPalStorage.getCurrentUser();
       if (!user) return;
 
       $('#profFullName').val(user.name);
@@ -233,14 +243,81 @@ const Customer = (function () {
       $('#profPhone').val(user.phone);
       $('#profCity').val(user.city || 'Pune');
       $('#profArea').val(user.area || 'Kothrud');
+      $('#profAreaCityText').text(`${user.area || 'Kothrud'}, ${user.city || 'Pune'}, Maharashtra`);
       $('#profLicence').val(user.licenceNumber || '');
-      $('#profAvatar').attr('src', getImgPrefix() + (user.avatar || 'images/avatars/user-rahul.svg'));
       $('#profRoleBadge').text(user.role.toUpperCase());
 
-      $('#profileForm').on('submit', function (e) {
+      // Resolve Avatar (no AI cartoon - fallback to clean neutral vector silhouette)
+      function getResolvedAvatar(av) {
+        if (!av) return getImgPrefix() + 'images/avatars/default-user.svg';
+        if (av.startsWith('data:image/')) return av;
+        if (av.endsWith('.svg')) return getImgPrefix() + 'images/avatars/default-user.svg';
+        return getImgPrefix() + av;
+      }
+
+      $('#profAvatar').attr('src', getResolvedAvatar(user.avatar));
+
+      // Trigger file upload from button
+      $('#btnTriggerPhotoUpload').off('click').on('click', function () {
+        $('#avatarFileInput').trigger('click');
+      });
+
+      // Handle Avatar File Upload via FileReader
+      $('#avatarFileInput').off('change').on('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        if (!file.type.startsWith('image/')) {
+          PedalPalNotifications.showToast('Please select a valid image file (JPG, PNG, or WebP).', 'danger');
+          return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+          PedalPalNotifications.showToast('Image size exceeds 5MB limit. Please choose a smaller file.', 'warning');
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function (evt) {
+          const dataUrl = evt.target.result;
+          $('#profAvatar').attr('src', dataUrl);
+
+          const curUser = PedalPalStorage.getCurrentUser();
+          if (curUser) {
+            curUser.avatar = dataUrl;
+            PedalPalStorage.saveUser(curUser);
+            PedalPalStorage.setCurrentUser(curUser);
+            $('.nav-user-avatar-img, .nav-user-header-avatar').attr('src', dataUrl);
+            PedalPalNotifications.showToast('Profile photo uploaded and saved successfully!', 'success');
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Handle Reset / Remove Photo
+      $('#btnRemovePhoto').off('click').on('click', function () {
+        const defaultAvatar = 'images/avatars/default-user.svg';
+        const fullDefaultSrc = getImgPrefix() + defaultAvatar;
+        $('#profAvatar').attr('src', fullDefaultSrc);
+
+        const curUser = PedalPalStorage.getCurrentUser();
+        if (curUser) {
+          curUser.avatar = defaultAvatar;
+          PedalPalStorage.saveUser(curUser);
+          PedalPalStorage.setCurrentUser(curUser);
+          $('.nav-user-avatar-img, .nav-user-header-avatar').attr('src', fullDefaultSrc);
+          PedalPalNotifications.showToast('Profile photo reset to default.', 'info');
+        }
+      });
+
+      // Handle Profile Form Submit
+      $('#profileForm').off('submit').on('submit', function (e) {
         e.preventDefault();
+        const curUser = PedalPalStorage.getCurrentUser();
+        if (!curUser) return;
+
         const updated = {
-          ...user,
+          ...curUser,
           name: $('#profFullName').val().trim(),
           phone: $('#profPhone').val().trim(),
           city: $('#profCity').val().trim(),
@@ -249,6 +326,14 @@ const Customer = (function () {
         };
 
         PedalPalStorage.saveUser(updated);
+        PedalPalStorage.setCurrentUser(updated);
+
+        $('#profNameDisplay').text(updated.name);
+        $('#profAreaCityText').text(`${updated.area}, ${updated.city}, Maharashtra`);
+        $('.nav-user-fullname').text(updated.name);
+        $('#navUserNameText, .nav-user-name-title').text(updated.name);
+        $('.nav-user-pill .fw-bold').text(updated.name.split(' ')[0]);
+
         PedalPalNotifications.showToast('Profile information updated successfully!', 'success');
       });
     }

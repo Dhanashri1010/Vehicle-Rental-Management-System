@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bookings Audit & Escalations | PedalPal Admin</title>
+  <title>Global Bookings Audit &amp; Escrow Settlement | PedalPal Pune Admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
@@ -14,108 +14,309 @@
   <link rel="stylesheet" href="../css/responsive.css">
   <link rel="stylesheet" href="../css/admin.css">
 </head>
-<body class="bg-light">
+<body class="admin-body">
 
-  <!-- TOP ADMIN NAVBAR -->
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top py-2 border-bottom border-secondary">
-    <div class="container-fluid px-lg-4">
-      <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
-        <span class="brand-badge bg-danger text-white"><i class="bi bi-gear-fill"></i></span>
-        <span class="brand-text text-white">PEDAL<span class="text-teal">PAL</span> <span class="badge bg-secondary fs-6 fw-normal ms-1">Operations Admin</span></span>
-      </a>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav me-auto ms-4 mb-2 mb-lg-0 gap-1">
-          <li class="nav-item"><a class="nav-link text-white-50" href="admin-dashboard.html"><i class="bi bi-speedometer2 me-1"></i> Executive Overview</a></li>
-          <li class="nav-item"><a class="nav-link text-white-50" href="admin-customers.html"><i class="bi bi-people me-1"></i> Customers</a></li>
-          <li class="nav-item"><a class="nav-link text-white-50" href="admin-owners.html"><i class="bi bi-person-badge me-1"></i> Owners & RC</a></li>
-          <li class="nav-item"><a class="nav-link text-white-50" href="admin-bikes.html"><i class="bi bi-bicycle me-1"></i> Fleet Moderation</a></li>
-          <li class="nav-item"><a class="nav-link active fw-bold text-white" href="admin-bookings.html"><i class="bi bi-receipt me-1"></i> Bookings Audit</a></li>
-          <li class="nav-item"><a class="nav-link text-white-50" href="admin-reports.html"><i class="bi bi-graph-up me-1"></i> Analytics & Revenue</a></li>
-        </ul>
+  <!-- TOP ADMIN NAVBAR (WARM EXECUTIVE PALETTE) -->
+  <nav class="navbar navbar-expand-xl admin-navbar sticky-top">
+    <div class="container-fluid px-lg-4 d-flex align-items-center justify-content-between">
+      <!-- Brand Lockup -->
+      <a class="admin-brand-link" href="admin-dashboard.html">
+        <div class="admin-brand-icon-box">
+          <i class="bi bi-shield-check"></i>
+        </div>
         <div class="d-flex align-items-center gap-2">
-          <a href="admin-dashboard.html" class="btn btn-sm btn-outline-light">&larr; Back to Overview</a>
+          <span class="admin-brand-title">PEDAL<span>PAL</span></span>
+          <span class="admin-brand-pill">ADMIN OPS</span>
+        </div>
+      </a>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#adminNavbarNav" aria-controls="adminNavbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list fs-3 text-dark"></i>
+      </button>
+
+      <!-- Center Navigation Links -->
+      <div class="collapse navbar-collapse" id="adminNavbarNav">
+        <ul class="admin-nav-list ms-xl-3 me-auto">
+          <li>
+            <a class="admin-nav-link" href="admin-dashboard.html">
+              <i class="bi bi-speedometer2"></i> Overview
+            </a>
+          </li>
+          <li>
+            <a class="admin-nav-link" href="admin-customers.html">
+              <i class="bi bi-people"></i> Customers
+            </a>
+          </li>
+          <li>
+            <a class="admin-nav-link" href="admin-owners.html">
+              <i class="bi bi-person-badge"></i> Hosts
+            </a>
+          </li>
+          <li>
+            <a class="admin-nav-link" href="admin-bikes.html">
+              <i class="bi bi-bicycle"></i> Bikes
+            </a>
+          </li>
+          <li>
+            <a class="admin-nav-link active" href="admin-bookings.html">
+              <i class="bi bi-receipt"></i> Bookings
+            </a>
+          </li>
+          <li>
+            <a class="admin-nav-link" href="admin-reports.html">
+              <i class="bi bi-graph-up"></i> Analytics
+            </a>
+          </li>
+        </ul>
+
+        <!-- Right Side Controls -->
+        <div class="admin-nav-right pt-2 pt-xl-0">
+          <div class="admin-dispatch-pulse d-none d-lg-inline-flex">
+            <span class="pulse-dot"></span>
+            <span>Pune Dispatch: <strong>Active</strong></span>
+          </div>
+
+          <div class="dropdown">
+            <button class="nav-user-btn dropdown-toggle border" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <img src="../images/avatars/default-user.svg" alt="Priya Deshmukh" class="nav-user-avatar-img" id="navTopAvatar" onerror="this.src='../images/avatars/default-user.svg'">
+              <div class="nav-user-info-stack d-none d-sm-flex">
+                <span class="nav-user-name-title" id="navUserName">Priya D.</span>
+                <span class="nav-user-subtext"><span class="role-dot dot-admin"></span>Platform Admin</span>
+              </div>
+              <i class="bi bi-chevron-down nav-user-chevron"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-lg rounded-4 p-2 border-0">
+              <li>
+                <div class="px-3 py-2 border-bottom mb-1">
+                  <div class="fw-bold text-dark">Priya Deshmukh</div>
+                  <div class="text-muted small" style="font-size: 0.76rem;">admin@pedalpal.in • Operations Admin</div>
+                </div>
+              </li>
+              <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="admin-dashboard.html"><i class="bi bi-speedometer2 me-2" style="color: var(--admin-accent);"></i>Operations Center</a></li>
+              <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="admin-reports.html"><i class="bi bi-file-earmark-bar-graph me-2 text-primary"></i>Faculty Review Reports</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><button class="dropdown-item rounded-3 py-2 text-danger fw-bold" id="navLogoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Sign Out</button></li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
   </nav>
 
-  <!-- HEADER -->
-  <header class="bg-white border-bottom py-4">
+  <!-- WARM EXECUTIVE HEADER BANNER -->
+  <header class="admin-welcome-banner">
     <div class="container-fluid px-lg-4">
-      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
         <div>
-          <h2 class="fw-bold mb-1">Global Bookings Audit Log</h2>
-          <p class="text-muted mb-0">Track all customer trips, delivery statuses, payment confirmations, and escrow security deposits.</p>
+          <span class="admin-role-badge mb-1">
+            <i class="bi bi-shield-check"></i> PUNE OPERATIONS CONTROL CENTER • RENTAL CONTRACTS &amp; ESCROW AUDIT
+          </span>
+          <h1 class="admin-header-title">
+            Global Bookings Audit <span class="text-bronze">&amp; Escrow Settlement</span>
+          </h1>
+          <p class="admin-header-subtitle">
+            Audit customer rental contracts, verify security deposits in escrow, resolve rental disputes, and inspect delivery logs across Pune.
+          </p>
         </div>
-        <div class="d-flex gap-2 flex-wrap">
-          <select class="form-select" id="adminBookingStatusFilter" style="width: 180px;">
-            <option value="all">All Statuses</option>
-            <option value="Requested">Requested</option>
-            <option value="Accepted">Accepted</option>
-            <option value="Confirmed">Confirmed</option>
-            <option value="Ongoing">Ongoing</option>
-            <option value="Completed">Completed</option>
-            <option value="Cancelled">Cancelled</option>
-            <option value="Rejected">Rejected</option>
-          </select>
-          <div class="input-group" style="width: 250px;">
-            <span class="input-group-text"><i class="bi bi-search"></i></span>
-            <input type="text" class="form-control" id="adminBookingSearchInput" placeholder="Ref code...">
-          </div>
+        <div class="d-flex align-items-center flex-wrap gap-2">
+          <a href="admin-dashboard.html" class="btn btn-admin-outline">
+            <i class="bi bi-arrow-left me-1"></i> Back to Overview
+          </a>
+          <button class="btn btn-admin-primary" onclick="PedalPalNotifications.showToast('Exporting Bookings Audit Log (CSV)...', 'info')">
+            <i class="bi bi-download me-1"></i> Export Bookings CSV
+          </button>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- TABLE -->
-  <main class="container-fluid px-lg-4 py-4">
-    <div class="pedal-card bg-white p-4">
+  <!-- MAIN OPERATIONS CONTENT -->
+  <main class="container-fluid px-lg-4 py-4 flex-grow-1">
+
+    <!-- 1. SUMMARY STAT METRIC TILES -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3">
+        <div class="admin-kpi-card">
+          <div class="kpi-header">
+            <div>
+              <div class="kpi-title">Total Bookings</div>
+              <div class="kpi-value" id="statBookingsTotal">24</div>
+            </div>
+            <div class="kpi-icon-wrap">
+              <i class="bi bi-receipt"></i>
+            </div>
+          </div>
+          <div class="kpi-footer trend-up">
+            <i class="bi bi-geo-alt"></i> Pune Trips Logged
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <div class="admin-kpi-card">
+          <div class="kpi-header">
+            <div>
+              <div class="kpi-title">Active / Ongoing Rides</div>
+              <div class="kpi-value text-success" id="statBookingsActive">4</div>
+            </div>
+            <div class="kpi-icon-wrap">
+              <i class="bi bi-geo-alt-fill text-success"></i>
+            </div>
+          </div>
+          <div class="kpi-footer trend-up">
+            <i class="bi bi-broadcast"></i> Live on Pune Roads
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <div class="admin-kpi-card">
+          <div class="kpi-header">
+            <div>
+              <div class="kpi-title">Completed Trips</div>
+              <div class="kpi-value" id="statBookingsCompleted">16</div>
+            </div>
+            <div class="kpi-icon-wrap">
+              <i class="bi bi-check-circle-fill text-primary"></i>
+            </div>
+          </div>
+          <div class="kpi-footer">
+            <i class="bi bi-shield-check text-muted"></i> Successfully Settled
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <div class="admin-kpi-card">
+          <div class="kpi-header">
+            <div>
+              <div class="kpi-title">Security Deposit Escrow</div>
+              <div class="kpi-value text-primary" id="statBookingsEscrow">₹32,500</div>
+            </div>
+            <div class="kpi-icon-wrap">
+              <i class="bi bi-shield-lock-fill"></i>
+            </div>
+          </div>
+          <div class="kpi-footer">
+            <i class="bi bi-lock-fill text-muted"></i> Held / Protected in Escrow
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. BOOKINGS DIRECTORY CARD & FILTERS -->
+    <div class="admin-card">
+      <div class="admin-card-header">
+        <div>
+          <h3 class="admin-card-title">
+            <i class="bi bi-journal-text"></i> Pune Rental Bookings &amp; Contracts Log
+          </h3>
+          <p class="admin-card-subtitle">
+            Showing <strong id="bookingFilteredCount">24</strong> customer rental records tracked across Pune hubs.
+          </p>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="d-flex align-items-center flex-wrap gap-2">
+          <div class="admin-pill-group">
+            <button class="admin-pill-btn booking-status-filter-btn active" data-status="all" type="button">All Bookings</button>
+            <button class="admin-pill-btn booking-status-filter-btn" data-status="active_ongoing" type="button">Active Rides</button>
+            <button class="admin-pill-btn booking-status-filter-btn" data-status="confirmed" type="button">Confirmed</button>
+            <button class="admin-pill-btn booking-status-filter-btn" data-status="requested" type="button">Requested</button>
+            <button class="admin-pill-btn booking-status-filter-btn" data-status="completed" type="button">Completed</button>
+            <button class="admin-pill-btn booking-status-filter-btn" data-status="cancelled_rejected" type="button">Cancelled</button>
+          </div>
+
+          <select class="form-select form-select-sm" id="adminBookingStatusDropdown" style="width: auto; min-width: 150px; border-color: var(--admin-border); font-size: 0.8rem; font-weight: 600; color: var(--admin-text-main);">
+            <option value="all" selected>All Statuses</option>
+            <option value="Ongoing">Ongoing</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Accepted">Accepted</option>
+            <option value="Requested">Requested</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Search Input -->
+      <div class="mb-3">
+        <div class="input-group">
+          <span class="input-group-text bg-white border-end-0" style="border-color: var(--admin-border); color: var(--admin-text-muted);">
+            <i class="bi bi-search"></i>
+          </span>
+          <input type="text" class="form-control border-start-0" id="adminBookingSearchInput" placeholder="Search by booking reference (e.g. BK-90124), rider name, phone, two-wheeler model, or host..." style="border-color: var(--admin-border); font-size: 0.86rem;">
+        </div>
+      </div>
+
+      <!-- Bookings Table -->
       <div class="table-responsive">
-        <table class="table align-middle table-hover mb-0">
-          <thead class="table-light">
+        <table class="admin-table">
+          <thead>
             <tr>
-              <th>Booking Ref</th>
-              <th>Customer</th>
-              <th>Two-Wheeler</th>
+              <th>Booking Ref &amp; Date</th>
+              <th>Rider Customer</th>
+              <th>Two-Wheeler &amp; Host</th>
               <th>Rental Window</th>
-              <th>Total (₹)</th>
-              <th>Status</th>
-              <th>Audit</th>
+              <th>Gross Total &amp; Escrow</th>
+              <th>Contract Status</th>
+              <th class="text-end">Operations Action</th>
             </tr>
           </thead>
           <tbody id="adminBookingsTbody">
-            <!-- Injected by js/admin.js -->
+            <!-- Rendered dynamically by js/admin.js -->
           </tbody>
         </table>
       </div>
     </div>
+
   </main>
 
-  <!-- BOOKING AUDIT MODAL -->
-  <div class="modal fade" id="adminBookingAuditModal" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content rounded-4 border-0">
-        <div class="modal-header bg-dark text-white rounded-top-4">
-          <h5 class="modal-title fw-bold"><i class="bi bi-receipt me-2"></i>Booking Audit Record</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+  <!-- BOOKING AUDIT & ESCROW MODAL -->
+  <div class="modal fade" id="adminBookingAuditModal" tabindex="-1" aria-labelledby="adminBookingAuditModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow-lg" style="border-radius: 16px; overflow: hidden;">
+        <div class="modal-header py-3 px-4" style="background-color: var(--admin-wash); border-bottom: 1px solid var(--admin-border);">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-receipt fs-5" style="color: var(--admin-accent);"></i>
+            <h5 class="modal-title fw-bold text-dark" id="adminBookingAuditModalLabel" style="font-size: 1.05rem;">
+              Rental Contract &amp; Escrow Audit Slip
+            </h5>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body p-4" id="adminModalBody">
-          <!-- Populated on view click -->
+          <!-- Populated dynamically by js/admin.js -->
         </div>
-        <div class="modal-footer bg-light rounded-bottom-4">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close Audit Window</button>
+        <div class="modal-footer py-2 px-4 bg-light border-top d-flex justify-content-between">
+          <button type="button" class="btn btn-sm btn-admin-outline" onclick="window.print()">
+            <i class="bi bi-printer me-1"></i>Print Audit Slip
+          </button>
+          <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close Window</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- FOOTER -->
-  <footer class="bg-white border-top py-3 text-center text-muted small mt-auto">
+  <!-- WARM FOOTER (CLEAN & WITHOUT ACADEMIC REVIEW TEXT) -->
+  <footer class="admin-footer">
     <div class="container-fluid px-lg-4">
-      &copy; 2026 PedalPal Operations Control Platform. Academic College Project Review 1.
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 text-muted small">
+        <div>
+          &copy; 2026 PedalPal Operations Control Platform • Pune Region Two-Wheelers Network. All rights reserved.
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <span>Pune Central Dispatch Active</span>
+          <span>•</span>
+          <span>SuperAdmin Console v2.4</span>
+        </div>
+      </div>
     </div>
   </footer>
 
+  <!-- SCRIPTS -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/storage.js"></script>
@@ -125,38 +326,23 @@
   <script src="../js/admin.js"></script>
   <script src="../js/app.js"></script>
   <script>
-    $(document).ready(function () {
-      if (!PedalPalAuth.requireAuth(['admin'])) return;
+    $(document).ready(async function () {
+      if (typeof PedalPalStorage !== 'undefined' && PedalPalStorage.init) {
+        await PedalPalStorage.init();
+      }
+      // Auto-set demo SuperAdmin session if not already in admin session for seamless preview
+      const currentUser = PedalPalAuth.getCurrentUser();
+      if (!currentUser || currentUser.role !== 'admin') {
+        const adminUser = PedalPalStorage.getUsers().find(u => u.role === 'admin') || {
+          id: 'usr-admin-01',
+          name: 'Priya Deshmukh',
+          email: 'admin@pedalpal.in',
+          role: 'admin',
+          avatar: 'images/avatars/default-user.svg'
+        };
+        PedalPalStorage.setCurrentUser(adminUser);
+      }
       PedalPalAdmin.initBookings();
-
-      $(document).on('click', '.btn-admin-view-booking', function () {
-        const id = $(this).data('id');
-        const b = PedalPalStorage.getBookingById(id);
-        if (!b) return;
-
-        $('#adminModalBody').html(`
-          <div class="mb-3">
-            <span class="badge bg-teal fw-bold fs-6">${b.bookingReference}</span>
-            <span class="badge bg-secondary ms-2">${b.bookingStatus}</span>
-          </div>
-          <table class="table table-sm small">
-            <tr><th class="text-muted">Customer:</th><td class="fw-bold">${b.customerName} (${b.customerPhone})</td></tr>
-            <tr><th class="text-muted">Owner Host:</th><td>${b.ownerName} (${b.ownerPhone})</td></tr>
-            <tr><th class="text-muted">Two-Wheeler:</th><td>${b.bikeName}</td></tr>
-            <tr><th class="text-muted">Dates:</th><td>${b.pickupDate.replace('T', ' ')} to ${b.returnDate.replace('T', ' ')}</td></tr>
-            <tr><th class="text-muted">Rent Amount:</th><td>₹${b.rentAmount}</td></tr>
-            <tr><th class="text-muted">Security Deposit:</th><td>₹${b.securityDeposit} (Escrowed)</td></tr>
-            <tr><th class="text-muted">Delivery Charges:</th><td>₹${b.deliveryFee}</td></tr>
-            <tr><th class="text-muted">Taxes & Insurance:</th><td>₹${b.taxes}</td></tr>
-            <tr class="table-light"><th class="fw-bold">Total Paid:</th><td class="fw-bold text-teal">₹${b.totalAmount}</td></tr>
-            <tr><th class="text-muted">Payment:</th><td>${b.paymentMethod} (Status: ${b.paymentStatus})</td></tr>
-            <tr><th class="text-muted">Delivery Mode:</th><td>${b.pickupType === 'doorstep' ? 'Doorstep: ' + (b.deliveryAddress || 'Pune') : 'Self Pickup'}</td></tr>
-          </table>
-        `);
-
-        const modal = new bootstrap.Modal(document.getElementById('adminBookingAuditModal'));
-        modal.show();
-      });
     });
   </script>
 </body>

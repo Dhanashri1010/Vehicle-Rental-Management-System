@@ -3,85 +3,117 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Create Free Account | PedalPal Pune</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <title>Create Free Account - PedalPal Pune</title>
+  <link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/home.css">
 </head>
-<body class="bg-light d-flex flex-column min-vh-100">
+<body class="home-page auth-page d-flex flex-column min-vh-100">
 
   <!-- TOP BRAND STRIP -->
-  <header class="bg-white border-bottom py-3">
-    <div class="container-fluid px-lg-5 d-flex justify-content-between align-items-center">
-      <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
-        <span class="brand-badge"><i class="bi bi-bicycle"></i></span>
-        <span class="brand-text">PEDAL<span class="text-teal">PAL</span></span>
+  <header class="site-header">
+    <div class="container d-flex align-items-center justify-content-between py-2 flex-wrap gap-2">
+      <a href="../index.html" class="brand-wrapper">
+        <div class="brand-logo-circle">
+          <img src="../images/icons/brand-logo.png" alt="PedalPal Logo" width="36" height="36">
+        </div>
+        <div>
+          <div class="brand-name">
+            <span class="brand-pedal">Pedal</span><span class="brand-pal">Pal</span>
+          </div>
+          <div class="brand-tagline d-none d-sm-block">Two-Wheeler Rentals &bull; Pune</div>
+        </div>
       </a>
-      <div class="d-flex align-items-center gap-2">
-        <a href="login.html" class="btn btn-sm btn-outline-teal fw-bold">
-          <i class="bi bi-box-arrow-in-right me-1"></i> Already have an account? Sign In
+      <div class="d-flex align-items-center gap-3">
+        <div class="lang-select-wrapper">
+          <select class="form-select form-select-sm lang-select-dropdown" id="langSelectDropdown" aria-label="Select Language">
+            <option value="en" selected>English</option>
+            <option value="mr">मराठी</option>
+          </select>
+        </div>
+        <a href="login.html" class="btn btn-sm btn-pedal-outline">
+          <i class="bi bi-box-arrow-in-right me-1"></i> Sign In
         </a>
       </div>
     </div>
   </header>
 
   <!-- REGISTER CONTAINER -->
-  <main class="flex-grow-1 d-flex align-items-center py-5">
+  <main class="flex-grow-1 d-flex align-items-center py-3 py-md-4 auth-main-wrap">
     <div class="container">
       <div class="row justify-content-center">
-        <div class="col-12 col-md-10 col-lg-8">
-          <div class="pedal-card p-4 p-md-5 bg-white">
+        <div class="col-12 col-lg-11 col-xl-10" style="max-width: 940px;">
+          <div class="pedal-card auth-card p-4 p-md-4 shadow-sm">
+            
             <div class="text-center mb-4">
-              <span class="badge bg-teal-subtle text-teal fw-bold mb-2 px-3 py-1">JOIN PEDALPAL PUNE</span>
-              <h3 class="fw-bold mb-1">Create Your Account</h3>
-              <p class="text-muted small">Rent clean scooters & motorcycles or list your own two-wheeler to start earning.</p>
+              <span class="badge badge-auth-portal mb-2 px-3 py-1 rounded-pill">JOIN PEDALPAL PUNE</span>
+              <h3 class="fw-bold mb-1 text-dark">Create Your Account</h3>
+              <p class="text-muted small mb-0">Rent scooters &amp; motorcycles or list your two-wheeler to start earning in Pune.</p>
             </div>
 
             <!-- SUCCESS CONFIRMATION BOX -->
-            <div id="registerSuccessBox" class="alert alert-success d-none text-center p-4 rounded-4" role="alert">
+            <div id="registerSuccessBox" class="alert alert-success d-none text-center p-4 rounded-4 mb-4" role="alert">
               <i class="bi bi-check-circle-fill text-success fs-1 d-block mb-2"></i>
               <h4 class="fw-bold mb-1">Account Created Successfully!</h4>
               <p class="text-muted small mb-3">Your account is ready. Redirecting you to sign in with your credentials...</p>
-              <a href="login.html" class="btn btn-pedal-primary btn-sm px-4">Proceed to Login Now</a>
+              <a href="login.html" class="btn btn-auth-submit btn-sm px-4">Proceed to Login Now</a>
             </div>
 
             <!-- GENERAL ALERT BOX -->
-            <div id="registerAlertBox" class="alert alert-danger d-none" role="alert"></div>
+            <div id="registerAlertBox" class="alert alert-danger d-none rounded-4 mb-4" role="alert"></div>
+
+            <!-- CONTINUE WITH GOOGLE -->
+            <div class="mb-3 text-center">
+              <button type="button" class="btn-social-auth shadow-sm py-2 mx-auto" id="btnGoogleRegister" style="max-width: 380px;">
+                <svg width="18" height="18" viewBox="0 0 18 18" class="me-1">
+                  <path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.616z"/>
+                  <path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z"/>
+                  <path fill="#FBBC05" d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707s.102-1.167.282-1.707V4.961H.957C.347 6.175 0 7.55 0 9s.347 2.825.957 4.039l3.007-2.332z"/>
+                  <path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.961L3.964 7.293C4.672 5.166 6.656 3.58 9 3.58z"/>
+                </svg>
+                <span class="small fw-semibold">Continue with Google</span>
+              </button>
+            </div>
+
+            <div class="d-flex align-items-center my-3 mx-auto" style="max-width: 480px;">
+              <hr class="flex-grow-1 my-0" style="border-color: #ede3d7;">
+              <span class="px-3 text-muted small" style="font-size: 0.8rem;">or register with details</span>
+              <hr class="flex-grow-1 my-0" style="border-color: #ede3d7;">
+            </div>
 
             <form id="registerForm" novalidate>
-              <!-- STEP 1: INITIAL QUESTION -->
+              <!-- ROLE SELECTION -->
               <div class="mb-4">
-                <label class="form-label fw-bold text-dark fs-6 mb-2">What would you like to do?</label>
+                <label class="form-label fw-bold text-dark fs-6 mb-2">I want to:</label>
                 <div class="row g-3">
                   <div class="col-12 col-md-6">
                     <input type="radio" class="btn-check" name="userRole" id="roleCustomer" value="customer" checked>
-                    <label class="btn btn-outline-teal w-100 p-3 text-start h-100 rounded-4" for="roleCustomer">
+                    <label class="role-option-label" for="roleCustomer">
                       <div class="d-flex align-items-center gap-3">
-                        <div class="bg-teal-subtle p-3 rounded-circle text-teal fs-4">
-                          <i class="bi bi-person-walking"></i>
+                        <div class="role-option-icon">
+                          <i class="bi bi-bicycle"></i>
                         </div>
-                        <div>
-                          <strong class="d-block fs-6 text-dark">A. Rent a Bike</strong>
-                          <small class="text-muted">Customer Account (Rent scooters & motorcycles across Pune)</small>
+                        <div class="flex-grow-1">
+                          <strong class="d-block text-dark fw-bold mb-0" style="font-size: 0.95rem;">Rent a Two-Wheeler</strong>
+                          <small class="text-muted" style="font-size: 0.78rem;">Customer Account (Pune Rider)</small>
                         </div>
                       </div>
                     </label>
                   </div>
                   <div class="col-12 col-md-6">
                     <input type="radio" class="btn-check" name="userRole" id="roleOwner" value="owner">
-                    <label class="btn btn-outline-teal w-100 p-3 text-start h-100 rounded-4" for="roleOwner">
+                    <label class="role-option-label" for="roleOwner">
                       <div class="d-flex align-items-center gap-3">
-                        <div class="bg-teal-subtle p-3 rounded-circle text-teal fs-4">
+                        <div class="role-option-icon">
                           <i class="bi bi-shop"></i>
                         </div>
-                        <div>
-                          <strong class="d-block fs-6 text-dark">B. List My Bike</strong>
-                          <small class="text-muted">Bike Owner Account (Host two-wheelers & earn daily income)</small>
+                        <div class="flex-grow-1">
+                          <strong class="d-block text-dark fw-bold mb-0" style="font-size: 0.95rem;">Host / List Bikes</strong>
+                          <small class="text-muted" style="font-size: 0.78rem;">Owner Account (Earn Rental Income)</small>
                         </div>
                       </div>
                     </label>
@@ -89,34 +121,40 @@
                 </div>
               </div>
 
-              <hr class="my-4">
-
-              <!-- STEP 2: USER DETAILS FORM -->
+              <!-- USER DETAILS -->
               <div class="row g-3">
                 <div class="col-12 col-md-6">
-                  <label class="form-label fw-semibold" for="regFullName">Full Legal Name *</label>
-                  <input type="text" class="form-control" id="regFullName" placeholder="e.g. Ramesh Kulkarni" required>
+                  <label class="form-label fw-bold small text-muted" for="regFullName">
+                    <i class="bi bi-person-fill text-terracotta me-1"></i> Full Legal Name *
+                  </label>
+                  <input type="text" class="form-control form-control-warm" id="regFullName" required>
                   <div class="invalid-feedback">Please enter your full legal name.</div>
                 </div>
 
                 <div class="col-12 col-md-6">
-                  <label class="form-label fw-semibold" for="regEmail">Email Address *</label>
-                  <input type="email" class="form-control" id="regEmail" placeholder="ramesh@example.com" required>
+                  <label class="form-label fw-bold small text-muted" for="regEmail">
+                    <i class="bi bi-envelope-fill text-terracotta me-1"></i> Email Address *
+                  </label>
+                  <input type="email" class="form-control form-control-warm" id="regEmail" required>
                   <div class="invalid-feedback">Please enter a valid email address.</div>
                 </div>
 
                 <div class="col-12 col-md-6">
-                  <label class="form-label fw-semibold" for="regPhone">Mobile Number (10 Digits) *</label>
-                  <div class="input-group has-validation">
+                  <label class="form-label fw-bold small text-muted" for="regPhone">
+                    <i class="bi bi-telephone-fill text-terracotta me-1"></i> Mobile Number (10 Digits) *
+                  </label>
+                  <div class="input-group auth-input-group has-validation">
                     <span class="input-group-text">+91</span>
-                    <input type="tel" class="form-control" id="regPhone" placeholder="98XXXXXXXX" maxlength="10" required>
+                    <input type="tel" class="form-control" id="regPhone" maxlength="10" required>
                     <div class="invalid-feedback">Please enter a valid 10-digit Indian mobile number.</div>
                   </div>
                 </div>
 
                 <div class="col-12 col-md-6">
-                  <label class="form-label fw-semibold" for="regArea">Pune Locality / Area *</label>
-                  <select class="form-select" id="regArea" required>
+                  <label class="form-label fw-bold small text-muted" for="regArea">
+                    <i class="bi bi-geo-alt-fill text-terracotta me-1"></i> Pune Locality / Area *
+                  </label>
+                  <select class="form-select form-select-warm" id="regArea" required>
                     <option value="Kothrud" selected>Kothrud</option>
                     <option value="Baner">Baner</option>
                     <option value="Hinjewadi">Hinjewadi</option>
@@ -128,48 +166,52 @@
                     <option value="Kalyani Nagar">Kalyani Nagar</option>
                     <option value="Shivajinagar">Shivajinagar</option>
                   </select>
-                  <div class="invalid-feedback">Please select your Pune area.</div>
                 </div>
 
                 <div class="col-12 col-md-8">
-                  <label class="form-label fw-semibold" for="regAddress">House / Building / Street Address *</label>
-                  <input type="text" class="form-control" id="regAddress" placeholder="Flat 402, Sai Vihar, Karve Road" required>
+                  <label class="form-label fw-bold small text-muted" for="regAddress">
+                    <i class="bi bi-house-door-fill text-terracotta me-1"></i> House / Street Address *
+                  </label>
+                  <input type="text" class="form-control form-control-warm" id="regAddress" required>
                   <div class="invalid-feedback">Please enter your street address.</div>
                 </div>
 
                 <div class="col-6 col-md-2">
-                  <label class="form-label fw-semibold" for="regCity">City</label>
-                  <input type="text" class="form-control bg-light" id="regCity" value="Pune" readonly>
+                  <label class="form-label fw-bold small text-muted" for="regCity">City</label>
+                  <input type="text" class="form-control form-control-warm fw-bold" id="regCity" value="Pune" readonly style="background-color: var(--home-bg-warm) !important;">
                 </div>
 
                 <div class="col-6 col-md-2">
-                  <label class="form-label fw-semibold" for="regPincode">Pincode *</label>
-                  <input type="text" class="form-control" id="regPincode" placeholder="411038" maxlength="6" value="411038" required>
-                  <div class="invalid-feedback">Valid 6-digit PIN required.</div>
+                  <label class="form-label fw-bold small text-muted" for="regPincode">Pincode *</label>
+                  <input type="text" class="form-control form-control-warm" id="regPincode" maxlength="6" value="411038" required>
+                  <div class="invalid-feedback">Valid PIN required.</div>
                 </div>
 
                 <div class="col-12 col-md-6">
-                  <label class="form-label fw-semibold" for="regPassword">Password (Min 8 Characters) *</label>
-                  <input type="password" class="form-control" id="regPassword" placeholder="••••••••" required>
+                  <label class="form-label fw-bold small text-muted" for="regPassword">
+                    <i class="bi bi-lock-fill text-terracotta me-1"></i> Password (Min 8 Characters) *
+                  </label>
+                  <input type="password" class="form-control form-control-warm" id="regPassword" required>
                   <div class="invalid-feedback">Password must be at least 8 characters long.</div>
                 </div>
 
                 <div class="col-12 col-md-6">
-                  <label class="form-label fw-semibold" for="regConfirmPassword">Confirm Password *</label>
-                  <input type="password" class="form-control" id="regConfirmPassword" placeholder="••••••••" required>
+                  <label class="form-label fw-bold small text-muted" for="regConfirmPassword">
+                    <i class="bi bi-shield-check text-terracotta me-1"></i> Confirm Password *
+                  </label>
+                  <input type="password" class="form-control form-control-warm" id="regConfirmPassword" required>
                   <div class="invalid-feedback">Passwords do not match.</div>
                 </div>
               </div>
 
-              <!-- CONDITIONAL SECTION: OWNER SPECIFIC DECLARATION -->
-              <div id="ownerSpecificSection" class="mt-4 p-3 bg-light rounded-3 border border-primary-subtle d-none">
-                <h6 class="fw-bold text-primary mb-2"><i class="bi bi-shield-check me-2"></i>Bike Owner Partner Declaration</h6>
+              <!-- OWNER SPECIFIC DECLARATION -->
+              <div id="ownerSpecificSection" class="mt-4 p-3 rounded-4 border d-none" style="background: var(--home-bg-warm); border-color: var(--home-border) !important;">
+                <h6 class="fw-bold text-terracotta mb-2"><i class="bi bi-patch-check-fill me-2"></i>Bike Owner Partner Declaration</h6>
                 <div class="form-check">
                   <input type="checkbox" class="form-check-input" id="ownerDeclarationCheck">
                   <label class="form-check-label small text-muted" for="ownerDeclarationCheck">
-                    I declare that I am the legal owner or authorized custodian of all two-wheelers I will list on PedalPal. I confirm the vehicles possess valid RTO registration (MH), PUC certification, and comprehensive insurance.
+                    I declare that I am the legal owner or authorized custodian of two-wheelers I list on PedalPal. I confirm the vehicles possess valid RTO registration (MH), PUC certification, and comprehensive insurance.
                   </label>
-                  <div class="invalid-feedback">You must agree to the owner declaration before registering as a host.</div>
                 </div>
               </div>
 
@@ -178,14 +220,13 @@
                 <div class="form-check">
                   <input type="checkbox" class="form-check-input" id="customerTermsCheck" required checked>
                   <label class="form-check-label small text-muted" for="customerTermsCheck">
-                    I agree to the <a href="#" class="text-teal">Terms of Rental Service</a> and confirm I will provide a valid Indian Driving Licence (MCWG/LMV) before taking vehicle delivery.
+                    I agree to the <a href="#" class="auth-warm-link">Terms of Rental Service</a> and confirm I will provide a valid Indian Driving Licence (MCWG/LMV) before vehicle handover.
                   </label>
-                  <div class="invalid-feedback">You must accept the rental terms to proceed.</div>
                 </div>
               </div>
 
-              <div class="mt-4">
-                <button type="submit" class="btn btn-pedal-primary w-100 py-3 fs-6 fw-bold text-dark" id="btnSubmitRegister">
+              <div class="mt-4 text-center">
+                <button type="submit" class="btn btn-auth-submit mx-auto" id="btnSubmitRegister" style="max-width: 440px;">
                   <i class="bi bi-person-check-fill me-1"></i> Complete Free Registration
                 </button>
               </div>
@@ -193,29 +234,52 @@
 
             <p class="text-center text-muted small mt-4 mb-0">
               Already registered on PedalPal? 
-              <a href="login.html" class="fw-bold text-teal text-decoration-none">Sign In Here</a>
+              <a href="login.html" class="auth-warm-link">Sign In Here</a>
             </p>
           </div>
+
+          <!-- TRUST BADGE FOOTNOTE -->
+          <div class="d-flex justify-content-center align-items-center gap-3 mt-3 text-muted small flex-wrap">
+            <span><i class="bi bi-shield-check text-terracotta me-1"></i>100% Refundable Deposit</span>
+            <span>&bull;</span>
+            <span><i class="bi bi-geo-alt text-terracotta me-1"></i>Pune City Hubs</span>
+            <span>&bull;</span>
+            <span><i class="bi bi-headset text-terracotta me-1"></i>24/7 Roadside Assistance</span>
+          </div>
+
         </div>
       </div>
     </div>
   </main>
 
   <!-- FOOTER -->
-  <footer class="bg-white border-top py-3 text-center text-muted small">
-    <div class="container">
-      &copy; 2026 PedalPal Technologies India Pvt. Ltd. Pune, Maharashtra. Built for Academic Review 1.
+  <footer class="site-footer mt-auto">
+    <div class="container text-center">
+      &copy; 2026 PedalPal &bull; Pune Region Two-Wheeler Rental Platform. All rights reserved.
     </div>
   </footer>
 
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/storage.js"></script>
   <script src="../js/auth.js"></script>
   <script src="../js/i18n.js"></script>
   <script src="../js/notifications.js"></script>
+  <script src="../js/app.js"></script>
+
   <script>
-    $(document).ready(function () {
+    $(document).ready(async function () {
+      if (window.PedalPalStorage && PedalPalStorage.init) {
+        await PedalPalStorage.init();
+      }
+
+      // Check URL params for role pre-selection
+      const urlParams = new URLSearchParams(window.location.search);
+      const roleParam = urlParams.get('role');
+      if (roleParam === 'owner') {
+        $('#roleOwner').prop('checked', true).trigger('change');
+      }
+
       // Toggle conditional fields based on role selection
       $('input[name="userRole"]').on('change', function () {
         const role = $(this).val();
@@ -230,117 +294,89 @@
         }
       });
 
-      // Form submission with validation
+      // Continue with Google
+      $('#btnGoogleRegister').on('click', function () {
+        const selectedRole = $('input[name="userRole"]:checked').val() || 'customer';
+        const res = PedalPalAuth.loginGoogle(selectedRole);
+        if (res.success) {
+          PedalPalNotifications.showToast(`Signed up with Google as ${res.user.name}!`, 'success');
+          setTimeout(() => {
+            window.location.href = selectedRole === 'owner' ? 'owner-dashboard.html' : 'customer-dashboard.html';
+          }, 600);
+        } else {
+          $('#registerAlertBox').text(res.message).removeClass('d-none');
+        }
+      });
+
+      // Form submission
       $('#registerForm').on('submit', function (e) {
         e.preventDefault();
-
-        const role = $('input[name="userRole"]:checked').val() || 'customer';
+        const role = $('input[name="userRole"]:checked').val();
         const fullName = $('#regFullName').val().trim();
-        const email = $('#regEmail').val().trim().toLowerCase();
+        const email = $('#regEmail').val().trim();
         const phone = $('#regPhone').val().trim();
-        const address = $('#regAddress').val().trim();
         const area = $('#regArea').val();
+        const address = $('#regAddress').val().trim();
         const city = $('#regCity').val().trim();
         const pincode = $('#regPincode').val().trim();
         const password = $('#regPassword').val();
         const confirmPassword = $('#regConfirmPassword').val();
         const alertBox = $('#registerAlertBox');
 
-        let isValid = true;
         alertBox.addClass('d-none').text('');
 
-        // Reset field classes
-        $('.form-control, .form-select, .form-check-input').removeClass('is-invalid');
-
-        // Validation 1: Full name
+        // Validation
         if (!fullName) {
-          $('#regFullName').addClass('is-invalid');
-          isValid = false;
+          alertBox.text('Please enter your full legal name.').removeClass('d-none');
+          $('#regFullName').focus();
+          return;
         }
-
-        // Validation 2: Email format
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!email || !emailRegex.test(email)) {
-          $('#regEmail').addClass('is-invalid');
-          isValid = false;
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          alertBox.text('Please enter a valid email address.').removeClass('d-none');
+          $('#regEmail').focus();
+          return;
         }
-
-        // Validation 3: 10-digit Indian Mobile
-        const phoneRegex = /^[6-9]\d{9}$/;
-        if (!phone || !phoneRegex.test(phone)) {
-          $('#regPhone').addClass('is-invalid');
-          isValid = false;
+        if (!phone || !/^[6-9]\d{9}$/.test(phone)) {
+          alertBox.text('Please enter a valid 10-digit Indian mobile number.').removeClass('d-none');
+          $('#regPhone').focus();
+          return;
         }
-
-        // Validation 4: Address
-        if (!address) {
-          $('#regAddress').addClass('is-invalid');
-          isValid = false;
+        if (password.length < 8) {
+          alertBox.text('Password must be at least 8 characters long.').removeClass('d-none');
+          $('#regPassword').focus();
+          return;
         }
-
-        // Validation 5: Pincode
-        if (!pincode || !/^\d{6}$/.test(pincode)) {
-          $('#regPincode').addClass('is-invalid');
-          isValid = false;
-        }
-
-        // Validation 6: Password length (min 8)
-        if (!password || password.length < 8) {
-          $('#regPassword').addClass('is-invalid');
-          isValid = false;
-        }
-
-        // Validation 7: Password matching
         if (password !== confirmPassword) {
-          $('#regConfirmPassword').addClass('is-invalid');
-          isValid = false;
+          alertBox.text('Passwords do not match. Please re-enter.').removeClass('d-none');
+          $('#regConfirmPassword').focus();
+          return;
         }
-
-        // Validation 8: Conditional checkboxes
-        if (role === 'owner') {
-          if (!$('#ownerDeclarationCheck').is(':checked')) {
-            $('#ownerDeclarationCheck').addClass('is-invalid');
-            isValid = false;
-          }
-        } else {
-          if (!$('#customerTermsCheck').is(':checked')) {
-            $('#customerTermsCheck').addClass('is-invalid');
-            isValid = false;
-          }
-        }
-
-        if (!isValid) {
-          alertBox.text('Please correct the highlighted fields before submitting.').removeClass('d-none');
+        if (role === 'owner' && !$('#ownerDeclarationCheck').is(':checked')) {
+          alertBox.text('You must agree to the Bike Owner Partner Declaration.').removeClass('d-none');
           return;
         }
 
-        // Call PedalPalAuth.register
-        const res = PedalPalAuth.register({
+        const userData = {
+          role,
           fullName,
           email,
           phone,
-          password,
-          role,
-          address,
           area,
+          address,
           city,
-          pincode
-        });
+          pincode,
+          password
+        };
 
-        if (res.success) {
-          // Clear sensitive fields
-          $('#regPassword, #regConfirmPassword').val('');
+        const result = PedalPalAuth.register(userData);
+        if (result.success) {
           $('#registerForm').addClass('d-none');
           $('#registerSuccessBox').removeClass('d-none');
-
-          PedalPalNotifications.showToast('Account registered successfully! Redirecting to login...', 'success');
-
-          // Redirect to login after 2 seconds
           setTimeout(() => {
             window.location.href = `login.html?registered=1&email=${encodeURIComponent(email)}`;
-          }, 2000);
+          }, 1500);
         } else {
-          alertBox.text(res.message).removeClass('d-none');
+          alertBox.text(result.message).removeClass('d-none');
         }
       });
     });

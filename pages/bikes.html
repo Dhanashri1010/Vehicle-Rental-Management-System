@@ -14,17 +14,22 @@
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/home.css">
 </head>
-<body>
+<body class="home-page">
 
   <!-- NAVBAR -->
   <header class="site-header">
     <div class="container d-flex align-items-center justify-content-between py-2 flex-wrap gap-2">
       <a href="../index.html" class="brand-wrapper">
-        <div class="brand-icon"><i class="bi bi-bicycle"></i></div>
+        <div class="brand-logo-circle">
+          <img src="../images/icons/brand-logo.png" alt="PedalPal Logo" width="36" height="36">
+        </div>
         <div>
-          <span class="brand-name">PedalPal</span>
-          <div class="brand-tagline d-none d-sm-block">Your Ride. Your Way.</div>
+          <div class="brand-name">
+            <span class="brand-pedal">Pedal</span><span class="brand-pal">Pal</span>
+          </div>
+          <div class="brand-tagline d-none d-sm-block">Two-Wheeler Rentals &bull; Pune</div>
         </div>
       </a>
 
@@ -37,10 +42,11 @@
       </nav>
 
       <div class="d-flex align-items-center gap-2 gap-md-3">
-        <div class="lang-toggle-bar">
-          <button type="button" class="lang-btn active" data-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
-          <button type="button" class="lang-btn" data-lang="mr">मराठी</button>
+        <div class="lang-select-wrapper">
+          <select class="form-select form-select-sm lang-select-dropdown" id="langSelectDropdown" aria-label="Select Language">
+            <option value="en" selected>English</option>
+            <option value="mr">मराठी</option>
+          </select>
         </div>
 
         <button type="button" class="btn btn-light rounded-circle position-relative border d-none" id="navNotifBellBtn" style="width: 42px; height: 42px;">
@@ -49,11 +55,49 @@
         </button>
 
         <div id="navAuthArea" class="d-flex align-items-center gap-2">
-          <a href="login.html" class="btn btn-sm btn-outline-teal fw-bold px-3 py-1 rounded-pill">
-            <i class="bi bi-box-arrow-in-right me-1"></i> Login
-          </a>
-          <a href="register.html" class="btn btn-sm btn-pedal-primary fw-bold px-3 py-1 rounded-pill text-white">
-            <i class="bi bi-person-plus me-1"></i> Sign Up
+          <div class="dropdown">
+            <button class="btn btn-sm btn-pedal-accent fw-bold px-3 py-1 rounded-pill dropdown-toggle d-flex align-items-center gap-1 border-0" type="button" id="loginDropdownBtn" data-bs-toggle="dropdown" aria-expanded="false" style="box-shadow: none !important;">
+              <i class="bi bi-box-arrow-in-right me-1"></i> Login
+            </button>
+            <div class="dropdown-menu dropdown-menu-end nav-login-menu-panel mt-2 p-2 border-0" aria-labelledby="loginDropdownBtn">
+              <div class="nav-login-menu-header">
+                <span><i class="bi bi-shield-lock me-1"></i> Choose Portal</span>
+                <span class="badge bg-light text-muted border">Pune</span>
+              </div>
+              <a class="nav-role-dropdown-card card-customer" href="login.html?role=customer">
+                <div class="nav-role-icon-box icon-box-customer">
+                  <i class="bi bi-person-fill"></i>
+                </div>
+                <div class="flex-grow-1">
+                  <div class="nav-role-title-row">
+                    <span class="nav-role-name">Customer Login</span>
+                    <span class="nav-role-pill-badge badge-rider">Rider</span>
+                  </div>
+                  <div class="nav-role-subtitle">Rent two-wheelers in Pune</div>
+                </div>
+                <i class="bi bi-chevron-right nav-role-chevron"></i>
+              </a>
+              <a class="nav-role-dropdown-card card-owner" href="login.html?role=owner">
+                <div class="nav-role-icon-box icon-box-owner">
+                  <i class="bi bi-shop"></i>
+                </div>
+                <div class="flex-grow-1">
+                  <div class="nav-role-title-row">
+                    <span class="nav-role-name">Bike Owner / Host</span>
+                    <span class="nav-role-pill-badge badge-host">Host</span>
+                  </div>
+                  <div class="nav-role-subtitle">Manage fleet &amp; bookings</div>
+                </div>
+                <i class="bi bi-chevron-right nav-role-chevron"></i>
+              </a>
+              <div class="nav-login-menu-footer">
+                <span class="text-muted">New user?</span>
+                <a href="register.html" class="fw-bold text-teal text-decoration-none">Create Account &rarr;</a>
+              </div>
+            </div>
+          </div>
+          <a href="register.html" class="btn btn-sm btn-outline-teal fw-bold px-3 py-1 rounded-pill">
+            <i class="bi bi-person-plus me-1"></i> Register
           </a>
         </div>
       </div>
@@ -61,7 +105,7 @@
   </header>
 
   <!-- PAGE HEADER -->
-  <div class="py-4 bg-white border-bottom">
+  <div class="py-4 page-header-wrap">
     <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
       <div>
         <h2 class="fw-bold mb-1">Explore Bikes &amp; Scooters</h2>
@@ -80,150 +124,178 @@
     </div>
   </div>
 
-  <main class="py-5">
+  <main class="py-4 py-md-5">
     <div class="container">
-      <div class="row g-4">
-        <!-- SIDEBAR FILTERS -->
-        <aside class="col-12 col-lg-3">
-          <div class="pedal-card p-4 sticky-top" style="top: 85px; z-index: 10;">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-              <h5 class="fw-bold mb-0"><i class="bi bi-funnel-fill text-teal me-1"></i> Filters</h5>
-              <button type="button" class="btn btn-sm btn-link text-decoration-none text-muted p-0" id="btnFilterReset">Reset All</button>
+      <!-- HORIZONTAL FILTERS BAR -->
+      <div class="horizontal-filter-card">
+        <div class="filter-header-bar">
+          <div class="d-flex align-items-center gap-2">
+            <div class="filter-header-icon">
+              <i class="bi bi-sliders"></i>
             </div>
-
-            <!-- Search by name/brand -->
-            <div class="mb-3">
-              <label for="filterSearchInput" class="form-label small fw-bold text-muted">Search Vehicle</label>
-              <div class="input-group">
-                <span class="input-group-text bg-light border-end-0"><i class="bi bi-search text-muted"></i></span>
-                <input type="text" id="filterSearchInput" class="form-control border-start-0" placeholder="e.g. Activa, Classic 350...">
-              </div>
-            </div>
-
-            <!-- Pune Location Area -->
-            <div class="mb-3">
-              <label for="filterLocation" class="form-label small fw-bold text-muted">Pune Location</label>
-              <select id="filterLocation" class="form-select form-select-sm rounded-3">
-                <option value="all">All Pune Areas</option>
-                <option value="Kothrud">Kothrud</option>
-                <option value="Baner">Baner</option>
-                <option value="Hinjewadi">Hinjewadi</option>
-                <option value="Wakad">Wakad</option>
-                <option value="Viman Nagar">Viman Nagar</option>
-                <option value="Hadapsar">Hadapsar</option>
-                <option value="Deccan Gymkhana">Deccan Gymkhana</option>
-                <option value="Aundh">Aundh</option>
-                <option value="Shivajinagar">Shivajinagar</option>
-                <option value="Kharadi">Kharadi</option>
-                <option value="Pimple Saudagar">Pimple Saudagar</option>
-                <option value="FC Road">FC Road</option>
-              </select>
-            </div>
-
-            <!-- Vehicle Category -->
-            <div class="mb-3">
-              <label class="form-label small fw-bold text-muted d-block">Category</label>
-              <div class="form-check mb-1">
-                <input class="form-check-input filter-category-radio" type="radio" name="filterCategory" id="catAll" value="all" checked>
-                <label class="form-check-label small fw-bold" for="catAll">All Categories</label>
-              </div>
-              <div class="form-check mb-1">
-                <input class="form-check-input filter-category-radio" type="radio" name="filterCategory" id="catScooters" value="Scooters">
-                <label class="form-check-label small" for="catScooters">Scooters</label>
-              </div>
-              <div class="form-check mb-1">
-                <input class="form-check-input filter-category-radio" type="radio" name="filterCategory" id="catMotorcycles" value="Motorcycles">
-                <label class="form-check-label small" for="catMotorcycles">Motorcycles</label>
-              </div>
-              <div class="form-check mb-1">
-                <input class="form-check-input filter-category-radio" type="radio" name="filterCategory" id="catElectricScooters" value="Electric Scooters">
-                <label class="form-check-label small" for="catElectricScooters">Electric Scooters</label>
-              </div>
-              <div class="form-check">
-                <input class="form-check-input filter-category-radio" type="radio" name="filterCategory" id="catElectricBikes" value="Electric Bikes">
-                <label class="form-check-label small" for="catElectricBikes">Electric Bikes</label>
-              </div>
-            </div>
-
-            <!-- Fuel Type -->
-            <div class="mb-3">
-              <label class="form-label small fw-bold text-muted d-block">Fuel Type</label>
-              <div class="d-flex gap-2">
-                <button type="button" class="btn btn-sm btn-pedal-primary flex-fill filter-fuel-btn active" data-fuel="all">All</button>
-                <button type="button" class="btn btn-sm btn-pedal-secondary flex-fill filter-fuel-btn" data-fuel="Petrol">Petrol</button>
-                <button type="button" class="btn btn-sm btn-pedal-secondary flex-fill filter-fuel-btn" data-fuel="Electric">⚡ EV</button>
-              </div>
-            </div>
-
-            <!-- Max Daily Price Slider -->
-            <div class="mb-3">
-              <div class="d-flex justify-content-between align-items-center mb-1">
-                <label for="priceRangeSlider" class="form-label small fw-bold text-muted mb-0">Max Daily Rent</label>
-                <span class="fw-bold text-teal" id="priceRangeValue">₹1,500/day</span>
-              </div>
-              <input type="range" class="form-range" id="priceRangeSlider" min="200" max="1500" step="50" value="1500">
-              <div class="d-flex justify-content-between text-muted" style="font-size: 0.75rem;">
-                <span>₹200</span>
-                <span>₹1,500</span>
-              </div>
-            </div>
-
-            <!-- Transmission -->
-            <div class="mb-3">
-              <label class="form-label small fw-bold text-muted d-block">Transmission</label>
-              <select id="filterTransmission" class="form-select form-select-sm rounded-3">
-                <option value="all">Any Transmission</option>
-                <option value="Automatic">Automatic (Scooters &amp; EVs)</option>
-                <option value="Manual">Manual (Geared Motorcycles)</option>
-              </select>
-            </div>
-
-            <!-- Availability -->
             <div>
-              <label class="form-label small fw-bold text-muted d-block">Availability</label>
-              <select id="filterAvailability" class="form-select form-select-sm rounded-3">
-                <option value="all">All Listings</option>
-                <option value="available">Available Now</option>
-              </select>
+              <h5 class="fw-bold mb-0">Filter Two-Wheelers</h5>
+              <small class="text-muted">Instant live filters for verified rides across Pune</small>
             </div>
           </div>
-        </aside>
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" id="btnFilterReset">
+            <i class="bi bi-arrow-counterclockwise me-1"></i> Reset All Filters
+          </button>
+        </div>
 
-        <!-- BIKE LISTING GRID -->
-        <section class="col-12 col-lg-9">
-          <div class="row" id="bikesCatalogGrid">
-            <!-- Populated by PedalPalBikes.renderGrid() -->
+        <!-- Row 1: Search, Location, Transmission, Availability -->
+        <div class="row g-3 mb-3">
+          <!-- Search Vehicle -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <label for="filterSearchInput" class="form-label small fw-bold text-muted mb-1">
+              <i class="bi bi-search text-teal me-1"></i> Search Vehicle
+            </label>
+            <div class="input-group">
+              <span class="input-group-text bg-light border-end-0"><i class="bi bi-search text-muted"></i></span>
+              <input type="text" id="filterSearchInput" class="form-control border-start-0" placeholder="e.g. Activa, Classic 350, Ather...">
+            </div>
           </div>
-        </section>
+
+          <!-- Pune Location Area -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <label for="filterLocation" class="form-label small fw-bold text-muted mb-1">
+              <i class="bi bi-geo-alt text-teal me-1"></i> Pune Location
+            </label>
+            <select id="filterLocation" class="form-select rounded-3">
+              <option value="all">All Pune Areas</option>
+              <option value="Kothrud">Kothrud</option>
+              <option value="Baner">Baner</option>
+              <option value="Hinjewadi">Hinjewadi</option>
+              <option value="Wakad">Wakad</option>
+              <option value="Viman Nagar">Viman Nagar</option>
+              <option value="Hadapsar">Hadapsar</option>
+              <option value="Deccan Gymkhana">Deccan Gymkhana</option>
+              <option value="Aundh">Aundh</option>
+              <option value="Shivajinagar">Shivajinagar</option>
+              <option value="Kharadi">Kharadi</option>
+              <option value="Pimple Saudagar">Pimple Saudagar</option>
+              <option value="FC Road">FC Road</option>
+            </select>
+          </div>
+
+          <!-- Transmission -->
+          <div class="col-6 col-lg-2">
+            <label for="filterTransmission" class="form-label small fw-bold text-muted mb-1">
+              <i class="bi bi-gear-fill text-secondary me-1"></i> Transmission
+            </label>
+            <select id="filterTransmission" class="form-select rounded-3">
+              <option value="all">Any Transmission</option>
+              <option value="Automatic">Automatic (Scooters &amp; EVs)</option>
+              <option value="Manual">Manual (Geared Bikes)</option>
+            </select>
+          </div>
+
+          <!-- Availability -->
+          <div class="col-6 col-lg-3">
+            <label for="filterAvailability" class="form-label small fw-bold text-muted mb-1">
+              <i class="bi bi-check-circle-fill text-success me-1"></i> Availability
+            </label>
+            <select id="filterAvailability" class="form-select rounded-3">
+              <option value="all">All Listings</option>
+              <option value="available">Available Now</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-divider"></div>
+
+        <!-- Row 2: Category Pills, Fuel Buttons, Max Price Slider -->
+        <div class="row g-3 align-items-center">
+          <!-- Vehicle Category Pills -->
+          <div class="col-12 col-xl-6">
+            <label class="form-label small fw-bold text-muted mb-2 d-block">
+              <i class="bi bi-grid-fill text-teal me-1"></i> Category
+            </label>
+            <div class="d-flex flex-wrap gap-2">
+              <input class="btn-check filter-category-radio" type="radio" name="filterCategory" id="catAll" value="all" checked>
+              <label class="btn-filter-pill" for="catAll">All Categories</label>
+
+              <input class="btn-check filter-category-radio" type="radio" name="filterCategory" id="catScooters" value="Scooters">
+              <label class="btn-filter-pill" for="catScooters"><i class="bi bi-scooter me-1"></i>Scooters</label>
+
+              <input class="btn-check filter-category-radio" type="radio" name="filterCategory" id="catMotorcycles" value="Motorcycles">
+              <label class="btn-filter-pill" for="catMotorcycles"><i class="bi bi-bicycle me-1"></i>Motorcycles</label>
+
+              <input class="btn-check filter-category-radio" type="radio" name="filterCategory" id="catElectricScooters" value="Electric Scooters">
+              <label class="btn-filter-pill" for="catElectricScooters">&#9889; EV Scooters</label>
+
+              <input class="btn-check filter-category-radio" type="radio" name="filterCategory" id="catElectricBikes" value="Electric Bikes">
+              <label class="btn-filter-pill" for="catElectricBikes">&#9889; EV Bikes</label>
+            </div>
+          </div>
+
+          <!-- Fuel Type -->
+          <div class="col-12 col-sm-6 col-xl-3">
+            <label class="form-label small fw-bold text-muted mb-2 d-block">
+              <i class="bi bi-fuel-pump-fill text-warning me-1"></i> Fuel Type
+            </label>
+            <div class="d-flex gap-2">
+              <button type="button" class="filter-fuel-btn flex-fill active" data-fuel="all">All</button>
+              <button type="button" class="filter-fuel-btn flex-fill" data-fuel="Petrol">Petrol</button>
+              <button type="button" class="filter-fuel-btn flex-fill" data-fuel="Electric">&#9889; EV</button>
+            </div>
+          </div>
+
+          <!-- Max Daily Price Slider -->
+          <div class="col-12 col-sm-6 col-xl-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label for="priceRangeSlider" class="form-label small fw-bold text-muted mb-0">
+                <i class="bi bi-cash-stack text-success me-1"></i> Max Daily Rent
+              </label>
+              <span class="fw-bold text-teal" id="priceRangeValue">&#8377;1,500/day</span>
+            </div>
+            <input type="range" class="form-range" id="priceRangeSlider" min="200" max="1500" step="50" value="1500">
+            <div class="d-flex justify-content-between text-muted" style="font-size: 0.75rem;">
+               <span>&#8377;200</span>
+               <span>&#8377;1,500</span>
+            </div>
+          </div>
+        </div>
       </div>
+
+      <!-- FULL-WIDTH BIKE LISTING GRID -->
+      <section class="col-12">
+        <div class="row" id="bikesCatalogGrid">
+          <!-- Populated by PedalPalBikes.renderGrid() -->
+        </div>
+      </section>
     </div>
   </main>
 
   <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container">
-      <div class="row g-4">
-        <div class="col-12 col-md-5">
+      <div class="row g-4 justify-content-between align-items-start">
+        <div class="col-12 col-md-6">
           <div class="d-flex align-items-center gap-2 mb-2">
-            <div class="brand-icon" style="width: 32px; height: 32px; font-size: 1rem;"><i class="bi bi-bicycle"></i></div>
-            <span class="fs-4 fw-bold text-white">PedalPal</span>
+            <div class="brand-logo-circle" style="width: 34px; height: 34px;">
+              <img src="../images/icons/brand-logo.png" alt="PedalPal Logo" width="28" height="28">
+            </div>
+            <span class="fs-4 fw-bold text-white"><span class="brand-pedal text-white">Pedal</span><span class="brand-pal">Pal</span></span>
           </div>
-          <p class="text-light mb-0">Your Ride. Your Way. Transparent two-wheeler rentals in Pune.</p>
+          <p class="text-white-50 small mb-2">Your Ride. Your Way. Transparent two-wheeler rentals across Pune with doorstep delivery and zero deposit delay.</p>
+          <div class="text-white-50 small">
+            <i class="bi bi-geo-alt text-teal me-1"></i> Kothrud, Hinjewadi, Baner, Viman Nagar &amp; Pune Hubs
+          </div>
         </div>
-        <div class="col-6 col-md-3">
+        <div class="col-12 col-md-4">
           <h5 class="footer-heading">Navigation</h5>
-          <a href="../index.html" class="footer-link">Home</a>
-          <a href="compare.html" class="footer-link">Compare Bikes</a>
-          <a href="wishlist.html" class="footer-link">Wishlist</a>
-        </div>
-        <div class="col-6 col-md-4">
-          <h5 class="footer-heading">Portals</h5>
-          <a href="owner-dashboard.html" class="footer-link"><i class="bi bi-shop text-success me-1"></i> Owner Portal</a>
-          <a href="admin-dashboard.html" class="footer-link"><i class="bi bi-shield-lock text-danger me-1"></i> Admin Portal</a>
+          <div class="d-flex flex-wrap gap-x-4 gap-y-2">
+            <a href="customer-dashboard.html" class="footer-link me-3">Home</a>
+            <a href="bikes.html" class="footer-link me-3">Explore Bikes</a>
+            <a href="compare.html" class="footer-link me-3">Compare</a>
+            <a href="wishlist.html" class="footer-link me-3">Wishlist</a>
+            <a href="my-bookings.html" class="footer-link">My Bookings</a>
+          </div>
         </div>
       </div>
       <div class="footer-bottom text-center">
-        © 2026 PedalPal. Academic College Project. All demonstration data fictional.
+        <span>&copy; 2026 PedalPal &bull; Pune Region Two-Wheeler Rental Platform. All rights reserved.</span>
       </div>
     </div>
   </footer>
@@ -265,7 +337,12 @@
   <script src="../js/app.js"></script>
 
   <script>
-    $(document).ready(function () {
+    $(document).ready(async function () {
+      // Ensure data storage is fully loaded
+      if (window.PedalPalStorage && PedalPalStorage.init) {
+        await PedalPalStorage.init();
+      }
+
       // Read initial URL params
       const urlParams = new URLSearchParams(window.location.search);
       const initialCat = urlParams.get('category');
@@ -305,18 +382,18 @@
         PedalPalBikes.renderGrid('#bikesCatalogGrid', filters, sort);
       }
 
-      // Filter events
+      // Live filter events
       $('#filterSearchInput, #filterLocation, #filterTransmission, #filterAvailability, #sortSelector').on('change input', refreshCatalog);
       $('input[name="filterCategory"]').on('change', refreshCatalog);
 
       $('#priceRangeSlider').on('input', function () {
-        $('#priceRangeValue').text(`₹${$(this).val()}/day`);
+        $('#priceRangeValue').text(`₹${Number($(this).val()).toLocaleString()}/day`);
         refreshCatalog();
       });
 
       $('.filter-fuel-btn').on('click', function () {
-        $('.filter-fuel-btn').removeClass('active btn-pedal-primary').addClass('btn-pedal-secondary');
-        $(this).addClass('active btn-pedal-primary').removeClass('btn-pedal-secondary');
+        $('.filter-fuel-btn').removeClass('active');
+        $(this).addClass('active');
         refreshCatalog();
       });
 
@@ -324,13 +401,19 @@
         $('#filterSearchInput').val('');
         $('#filterLocation').val('all');
         $('input[name="filterCategory"][value="all"]').prop('checked', true);
-        $('.filter-fuel-btn[data-fuel="all"]').click();
+        $('.filter-fuel-btn').removeClass('active');
+        $('.filter-fuel-btn[data-fuel="all"]').addClass('active');
         $('#priceRangeSlider').val(1500);
         $('#priceRangeValue').text('₹1,500/day');
         $('#filterTransmission').val('all');
         $('#filterAvailability').val('all');
         $('#sortSelector').val('default');
         refreshCatalog();
+      });
+
+      // Reset button delegation for empty state card
+      $(document).on('click', '#btnResetFilters', function () {
+        $('#btnFilterReset').click();
       });
 
       // Initial Catalog Render

@@ -5,6 +5,8 @@
  */
 
 const Bikes = (function () {
+  let carouselTimer = null;
+
   function getPathPrefix() {
     return window.location.pathname.includes('/pages/') ? '' : 'pages/';
   }
@@ -13,41 +15,167 @@ const Bikes = (function () {
     return window.location.pathname.includes('/pages/') ? '../' : '';
   }
 
+  function goToSlide($carousel, targetIndex) {
+    const $slides = $carousel.find('.bike-carousel-slide');
+    const $dots = $carousel.find('.bike-carousel-dot');
+    const total = $slides.length;
+    if (total <= 1) return;
+
+    let nextIndex = targetIndex;
+    if (nextIndex >= total) nextIndex = 0;
+    if (nextIndex < 0) nextIndex = total - 1;
+
+    $slides.removeClass('active').eq(nextIndex).addClass('active');
+    $dots.removeClass('active').eq(nextIndex).addClass('active');
+  }
+
+  function startAutoCarousels() {
+    if (carouselTimer) clearInterval(carouselTimer);
+
+    // Auto rotate every 2 seconds (2000ms)
+    carouselTimer = setInterval(function () {
+      $('.bike-card-carousel').each(function () {
+        const $carousel = $(this);
+        // Pause auto-rotation when user is hovering over the card
+        if ($carousel.closest('.bike-card').is(':hover')) return;
+
+        const $slides = $carousel.find('.bike-carousel-slide');
+        if ($slides.length <= 1) return;
+
+        const currentIndex = $slides.filter('.active').data('index') || 0;
+        goToSlide($carousel, currentIndex + 1);
+      });
+    }, 2000);
+  }
+
+  function initCarouselEvents() {
+    // Arrow navigation clicks (< and >)
+    $(document).off('click', '.bike-carousel-nav').on('click', '.bike-carousel-nav', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const $btn = $(this);
+      const $carousel = $btn.closest('.bike-card-carousel');
+      const dir = $btn.data('dir');
+      const currentIndex = $carousel.find('.bike-carousel-slide.active').data('index') || 0;
+      const nextIndex = dir === 'next' ? currentIndex + 1 : currentIndex - 1;
+      goToSlide($carousel, nextIndex);
+    });
+
+    // Dot navigation clicks
+    $(document).off('click', '.bike-carousel-dot').on('click', '.bike-carousel-dot', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const $dot = $(this);
+      const $carousel = $dot.closest('.bike-card-carousel');
+      const targetIndex = parseInt($dot.data('index'), 10);
+      goToSlide($carousel, targetIndex);
+    });
+  }
+
   function renderBikeCard(bike) {
     const isSaved = PedalPalStorage.isInWishlist(bike.id);
     const prefix = getPathPrefix();
     const imgPrefix = getImgPrefix();
 
     const evBadge = bike.fuelType === 'Electric'
-      ? `<span class="badge-status status-confirmed"><i class="bi bi-lightning-charge-fill text-success"></i> ${bike.mileageOrRange}</span>`
-      : `<span class="badge-status status-requested"><i class="bi bi-fuel-pump-fill text-warning"></i> ${bike.mileageOrRange}</span>`;
+      ? `<span class="bike-spec-pill" style="background:#ecfdf5; color:#065f46;"><i class="bi bi-lightning-charge-fill text-success"></i> ${bike.mileageOrRange}</span>`
+      : `<span class="bike-spec-pill"><i class="bi bi-fuel-pump-fill text-warning"></i> ${bike.mileageOrRange}</span>`;
 
     const availBadge = bike.isAvailable
-      ? `<span class="badge bg-success-subtle text-success fw-bold px-2 py-1 rounded-pill">Available</span>`
-      : `<span class="badge bg-danger-subtle text-danger fw-bold px-2 py-1 rounded-pill">Booked</span>`;
+      ? `<span class="badge-status-pill available"><span class="pulse-dot-sm"></span> Available</span>`
+      : `<span class="badge-status-pill booked">Reserved</span>`;
+
+    // Multi-angle images
+    const bikeImages = Array.isArray(bike.images) && bike.images.length > 0
+      ? bike.images
+      : (Array.isArray(bike.additionalImages) && bike.additionalImages.length > 0
+          ? bike.additionalImages
+          : [bike.image]);
+
+    function resolveImg(img) {
+      if (!img) return '';
+      if (img.startsWith('data:') || img.startsWith('http://') || img.startsWith('https://')) {
+        return img;
+      }
+      return imgPrefix + img;
+    }
+
+    // Slides
+    const slidesHtml = bikeImages.map((img, idx) => `
+      <div class="bike-carousel-slide ${idx === 0 ? 'active' : ''}" data-index="${idx}">
+        <img src="${resolveImg(img)}" alt="${bike.name} - View ${idx + 1}" loading="lazy">
+      </div>
+    `).join('');
+
+    // Dots
+    const dotsHtml = bikeImages.length > 1 ? `
+      <div class="bike-carousel-dots">
+        ${bikeImages.map((_, idx) => `
+          <button type="button" class="bike-carousel-dot ${idx === 0 ? 'active' : ''}" data-index="${idx}" aria-label="Angle ${idx + 1}"></button>
+        `).join('')}
+      </div>
+    ` : '';
+
+    // Arrows
+    const navButtonsHtml = bikeImages.length > 1 ? `
+      <button type="button" class="bike-carousel-nav prev" data-dir="prev" aria-label="Previous Angle">
+        <i class="bi bi-chevron-left"></i>
+      </button>
+      <button type="button" class="bike-carousel-nav next" data-dir="next" aria-label="Next Angle">
+        <i class="bi bi-chevron-right"></i>
+      </button>
+    ` : '';
+
+    const categoryIcon = bike.category.toLowerCase().includes('scooter') ? 'bi-scooter' : 'bi-bicycle';
+    const categoryLabel = bike.category.toLowerCase().includes('scooter') ? 'Scooter' : 'Bike';
 
     return `
       <div class="col-12 col-md-6 col-lg-4 mb-4">
         <div class="pedal-card bike-card">
-          <div class="bike-card-img-wrap">
-            <img src="${imgPrefix + bike.image}" alt="${bike.name}" loading="lazy">
-            <div class="bike-card-badge-top-left">
-              ${availBadge}
+          <!-- Motoshare Style Multi-Angle Carousel -->
+          <div class="bike-card-img-wrap bike-card-carousel" data-bike-id="${bike.id}">
+            <div class="bike-carousel-slides">
+              ${slidesHtml}
             </div>
-            <button type="button" class="bike-card-wishlist-btn ${isSaved ? 'active' : ''}" data-id="${bike.id}" title="${isSaved ? 'Remove from wishlist' : 'Save to wishlist'}">
-              <i class="bi ${isSaved ? 'bi-heart-fill' : 'bi-heart'}"></i>
-            </button>
+
+            <!-- Top Left: Catalog Badge -->
+            <div class="bike-card-badge-top-left">
+              <span class="badge-catalog-pill">
+                <span class="catalog-dot"></span> CATALOG &bull; ${bike.model || bike.name}
+              </span>
+            </div>
+
+            <!-- Top Right: Availability & Wishlist -->
+            <div style="position: absolute; top: 10px; right: 10px; z-index: 5; display: flex; align-items: center; gap: 6px;">
+              ${availBadge}
+              <button type="button" class="bike-card-wishlist-btn position-static ${isSaved ? 'active' : ''}" data-id="${bike.id}" title="${isSaved ? 'Remove from wishlist' : 'Save to wishlist'}">
+                <i class="bi ${isSaved ? 'bi-heart-fill' : 'bi-heart'}"></i>
+              </button>
+            </div>
+
+            <!-- Bottom Left: Category Pill -->
+            <div class="bike-card-badge-bottom-left">
+              <span class="badge-vehicle-pill">
+                <i class="bi ${categoryIcon}"></i> ${categoryLabel}
+              </span>
+            </div>
+
+            <!-- Navigation Arrows (< and >) -->
+            ${navButtonsHtml}
+
+            <!-- Bottom Center Dots -->
+            ${dotsHtml}
           </div>
 
           <div class="bike-card-body">
             <div>
-              <div class="d-flex justify-content-between align-items-start mb-1">
-                <span class="badge bg-secondary-subtle text-dark fw-bold">${bike.category}</span>
-                <span class="text-warning fw-bold"><i class="bi bi-star-fill"></i> ${bike.rating} (${bike.reviewCount})</span>
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="badge bg-light text-secondary border fw-bold px-2 py-1 rounded-pill">${bike.category}</span>
+                <span class="text-warning small fw-bold"><i class="bi bi-star-fill"></i> ${bike.rating} <span class="text-muted">(${bike.reviewCount})</span></span>
               </div>
 
-              <h4 class="fw-bold mb-1 text-truncate" title="${bike.name}">${bike.name}</h4>
-              <p class="text-muted small mb-2"><i class="bi bi-geo-alt-fill text-danger me-1"></i>${bike.location}</p>
+              <h4 class="bike-card-title text-truncate" title="${bike.name}">${bike.name}</h4>
+              <p class="text-muted small mb-2"><i class="bi bi-geo-alt text-teal me-1"></i>${bike.location}</p>
 
               <div class="d-flex flex-wrap gap-1 mb-2">
                 ${evBadge}
@@ -63,18 +191,18 @@ const Bikes = (function () {
                   </div>
                   <span class="text-secondary small fw-bold">₹${bike.pricePerHour}/hr</span>
                 </div>
-                <div class="text-muted small mt-1">
-                  Safety deposit: <strong>₹${bike.securityDeposit}</strong> (100% returned)
+                <div class="text-success small fw-bold mt-1">
+                  <i class="bi bi-shield-check me-1"></i>₹${bike.securityDeposit} Deposit (100% Refundable)
                 </div>
               </div>
             </div>
 
             <div class="d-flex gap-2 mt-2">
-              <a href="${prefix}bike-details.html?id=${bike.id}" class="btn btn-pedal-outline w-50">
+              <a href="${prefix}bike-details.html?id=${bike.id}" class="btn btn-pedal-outline w-50 py-2">
                 <i class="bi bi-info-circle"></i> Details
               </a>
-              <a href="${prefix}booking.html?id=${bike.id}" class="btn btn-pedal-accent w-50 ${!bike.isAvailable ? 'disabled' : ''}">
-                <i class="bi bi-calendar-check"></i> Book
+              <a href="${prefix}booking.html?id=${bike.id}" class="btn btn-pedal-accent w-50 py-2 ${!bike.isAvailable ? 'disabled' : ''}">
+                <i class="bi bi-calendar-check"></i> Book Now
               </a>
             </div>
 
@@ -127,6 +255,10 @@ const Bikes = (function () {
         $container.append(renderBikeCard(bike));
       });
 
+      // Initialize Motoshare-style carousel controls & 2s auto-sliding
+      initCarouselEvents();
+      startAutoCarousels();
+
       // Update count text if element exists
       const $countEl = $('#bikeResultsCount');
       if ($countEl.length) {
@@ -157,8 +289,40 @@ const Bikes = (function () {
       $('#detailBikeName').text(bike.name);
       $('#detailBikeCategory').text(bike.category);
       $('#detailBikeRating').html(`★ ${bike.rating} <span class="text-muted">(${bike.reviewCount} customer reviews)</span>`);
-      $('#detailBikeLocation').html(`<i class="bi bi-geo-alt-fill text-danger me-1"></i>${bike.location}`);
-      $('#detailMainImage').attr('src', imgPrefix + bike.image).attr('alt', bike.name);
+      $('#detailBikeLocation').html(`<i class="bi bi-geo-alt text-teal me-1"></i>${bike.location}`);
+      const mainImgSrc = (bike.image && (bike.image.startsWith('data:') || bike.image.startsWith('http')))
+        ? bike.image
+        : imgPrefix + bike.image;
+      $('#detailMainImage').attr('src', mainImgSrc).attr('alt', bike.name);
+
+      // Multi-Angle Interactive Thumbnails
+      const $thumbnails = $('#detailThumbnails');
+      if ($thumbnails.length) {
+        $thumbnails.empty();
+        const bikeImages = Array.isArray(bike.images) && bike.images.length > 0
+          ? bike.images
+          : (Array.isArray(bike.additionalImages) && bike.additionalImages.length > 0 ? bike.additionalImages : [bike.image]);
+
+        bikeImages.forEach((img, idx) => {
+          const tSrc = (img && (img.startsWith('data:') || img.startsWith('http')))
+            ? img
+            : imgPrefix + img;
+          $thumbnails.append(`
+            <img src="${tSrc}" 
+                 class="detail-thumb-img ${idx === 0 ? 'border-teal' : 'border-light'}" 
+                 data-src="${tSrc}" 
+                 alt="${bike.name} view ${idx + 1}"
+                 style="width: 80px; height: 55px; object-fit: cover; border-radius: 8px; border: 2px solid ${idx === 0 ? 'var(--primary-teal)' : '#e2e8f0'}; cursor: pointer; transition: transform 0.2s ease;">
+          `);
+        });
+
+        $thumbnails.find('.detail-thumb-img').on('click', function () {
+          const newSrc = $(this).data('src');
+          $('#detailMainImage').attr('src', newSrc);
+          $thumbnails.find('.detail-thumb-img').css('border-color', '#e2e8f0');
+          $(this).css('border-color', 'var(--primary-teal)');
+        });
+      }
 
       // Specs
       $('#specBrand').text(bike.brand);

@@ -10,18 +10,22 @@
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/responsive.css">
-  <link rel="stylesheet" href="../css/customer.css">
+  <link rel="stylesheet" href="../css/home.css">
 </head>
-<body>
+<body class="home-page">
 
   <!-- NAVBAR -->
   <header class="site-header">
     <div class="container d-flex align-items-center justify-content-between py-2 flex-wrap gap-2">
       <a href="../index.html" class="brand-wrapper">
-        <div class="brand-icon"><i class="bi bi-bicycle"></i></div>
+        <div class="brand-logo-circle">
+          <img src="../images/icons/brand-logo.png" alt="PedalPal Logo" width="36" height="36">
+        </div>
         <div>
-          <span class="brand-name">PedalPal</span>
-          <div class="brand-tagline d-none d-sm-block">Your Ride. Your Way.</div>
+          <div class="brand-name">
+            <span class="brand-pedal">Pedal</span><span class="brand-pal">Pal</span>
+          </div>
+          <div class="brand-tagline d-none d-sm-block">Two-Wheeler Rentals &bull; Pune</div>
         </div>
       </a>
       <nav class="d-none d-lg-flex align-items-center gap-1 desktop-nav-links">
@@ -32,41 +36,135 @@
         <a href="my-bookings.html" class="nav-menu-link">My Bookings</a>
       </nav>
       <div class="d-flex align-items-center gap-2 gap-md-3">
-        <div class="lang-toggle-bar">
-          <button type="button" class="lang-btn active" data-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
-          <button type="button" class="lang-btn" data-lang="mr">मराठी</button>
+        <div class="lang-select-wrapper">
+          <select class="form-select form-select-sm lang-select-dropdown" id="langSelectDropdown" aria-label="Select Language">
+            <option value="en" selected>English</option>
+            <option value="mr">मराठी</option>
+          </select>
         </div>
+        <button type="button" class="btn btn-light rounded-circle position-relative border d-none" id="navNotifBellBtn" title="Notifications" aria-label="Notifications" style="width: 42px; height: 42px;">
+          <i class="bi bi-bell-fill text-teal"></i>
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger nav-notif-badge d-none">0</span>
+        </button>
         <div id="navAuthArea" class="d-flex align-items-center gap-2">
-          <a href="login.html" class="btn btn-sm btn-outline-teal fw-bold px-3 py-1 rounded-pill">
-            <i class="bi bi-box-arrow-in-right me-1"></i> Login
-          </a>
-          <a href="register.html" class="btn btn-sm btn-pedal-primary fw-bold px-3 py-1 rounded-pill text-white">
-            <i class="bi bi-person-plus me-1"></i> Sign Up
+          <div class="dropdown">
+            <button class="btn btn-sm btn-pedal-accent fw-bold px-3 py-1 rounded-pill dropdown-toggle d-flex align-items-center gap-1 border-0" type="button" id="loginDropdownBtn" data-bs-toggle="dropdown" aria-expanded="false" style="box-shadow: none !important;">
+              <i class="bi bi-box-arrow-in-right me-1"></i> Login
+            </button>
+            <div class="dropdown-menu dropdown-menu-end nav-login-menu-panel mt-2 p-2 border-0" aria-labelledby="loginDropdownBtn">
+              <div class="nav-login-menu-header">
+                <span><i class="bi bi-shield-lock me-1"></i> Choose Portal</span>
+                <span class="badge bg-light text-muted border">Pune</span>
+              </div>
+              <a class="nav-role-dropdown-card card-customer" href="login.html?role=customer">
+                <div class="nav-role-icon-box icon-box-customer">
+                  <i class="bi bi-person-fill"></i>
+                </div>
+                <div class="flex-grow-1">
+                  <div class="nav-role-title-row">
+                    <span class="nav-role-name">Customer Login</span>
+                    <span class="nav-role-pill-badge badge-rider">Rider</span>
+                  </div>
+                  <div class="nav-role-subtitle">Rent two-wheelers in Pune</div>
+                </div>
+                <i class="bi bi-chevron-right nav-role-chevron"></i>
+              </a>
+              <a class="nav-role-dropdown-card card-owner" href="login.html?role=owner">
+                <div class="nav-role-icon-box icon-box-owner">
+                  <i class="bi bi-shop"></i>
+                </div>
+                <div class="flex-grow-1">
+                  <div class="nav-role-title-row">
+                    <span class="nav-role-name">Bike Owner / Host</span>
+                    <span class="nav-role-pill-badge badge-host">Host</span>
+                  </div>
+                  <div class="nav-role-subtitle">Manage fleet &amp; bookings</div>
+                </div>
+                <i class="bi bi-chevron-right nav-role-chevron"></i>
+              </a>
+              <div class="nav-login-menu-footer">
+                <span class="text-muted">New user?</span>
+                <a href="register.html" class="fw-bold text-teal text-decoration-none">Create Account &rarr;</a>
+              </div>
+            </div>
+          </div>
+          <a href="register.html" class="btn btn-sm btn-outline-teal fw-bold px-3 py-1 rounded-pill">
+            <i class="bi bi-person-plus me-1"></i> Register
           </a>
         </div>
       </div>
     </div>
   </header>
 
-  <main class="py-5">
-    <div class="container">
-      <div class="mb-4">
+  <!-- PAGE HEADER -->
+  <div class="py-4 page-header-wrap">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div>
         <h2 class="fw-bold mb-1">Compare Two-Wheelers</h2>
-        <p class="text-muted mb-0">Inspect prices, mileage, deposits and specs side-by-side to make the right choice.</p>
+        <p class="text-muted mb-0">Inspect rental tariffs, mileage, security deposits and specs side-by-side across Pune.</p>
       </div>
+      <a href="bikes.html" class="btn btn-sm btn-pedal-outline">
+        <i class="bi bi-arrow-left me-1"></i> Back to Explore Bikes
+      </a>
+    </div>
+  </div>
 
+  <main class="py-4 py-md-5">
+    <div class="container">
       <div id="compareMatrixContainer">
         <!-- Rendered by PedalPalComparison.renderComparisonMatrix() -->
       </div>
     </div>
   </main>
 
+  <!-- FOOTER -->
   <footer class="site-footer">
-    <div class="container text-center">
-      © 2026 PedalPal. Academic College Project. All demonstration data fictional.
+    <div class="container">
+      <div class="row g-4 justify-content-between align-items-start">
+        <div class="col-12 col-md-6">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <div class="brand-logo-circle" style="width: 34px; height: 34px;">
+              <img src="../images/icons/brand-logo.png" alt="PedalPal Logo" width="28" height="28">
+            </div>
+            <span class="fs-4 fw-bold text-white"><span class="brand-pedal text-white">Pedal</span><span class="brand-pal">Pal</span></span>
+          </div>
+          <p class="text-white-50 small mb-2">Your Ride. Your Way. Transparent two-wheeler rentals across Pune with doorstep delivery and zero deposit delay.</p>
+          <div class="text-white-50 small">
+            <i class="bi bi-geo-alt text-teal me-1"></i> Kothrud, Hinjewadi, Baner, Viman Nagar &amp; Pune Hubs
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <h5 class="footer-heading">Navigation</h5>
+          <div class="d-flex flex-wrap gap-x-4 gap-y-2">
+            <a href="customer-dashboard.html" class="footer-link me-3">Home</a>
+            <a href="bikes.html" class="footer-link me-3">Explore Bikes</a>
+            <a href="compare.html" class="footer-link me-3">Compare</a>
+            <a href="wishlist.html" class="footer-link me-3">Wishlist</a>
+            <a href="my-bookings.html" class="footer-link">My Bookings</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom text-center">
+        <span>&copy; 2026 PedalPal &bull; Pune Region Two-Wheeler Rental Platform. All rights reserved.</span>
+      </div>
     </div>
   </footer>
+
+  <!-- Notification Modal -->
+  <div class="modal fade" id="notificationsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+      <div class="modal-content rounded-4 border-0 shadow">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold"><i class="bi bi-bell-fill text-teal me-2"></i> Notifications</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body"><div id="notificationsListContainer"></div></div>
+        <div class="modal-footer border-0 pt-0">
+          <button type="button" class="btn btn-pedal-outline w-100" id="btnMarkAllNotifsRead"><i class="bi bi-check2-all"></i> Mark all read</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -80,7 +178,10 @@
   <script src="../js/app.js"></script>
 
   <script>
-    $(document).ready(function () {
+    $(document).ready(async function () {
+      if (window.PedalPalStorage && PedalPalStorage.init) {
+        await PedalPalStorage.init();
+      }
       PedalPalComparison.renderComparisonMatrix('#compareMatrixContainer');
     });
   </script>

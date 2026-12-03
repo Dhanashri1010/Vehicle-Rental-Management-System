@@ -59,6 +59,15 @@
     padding: 18px;
   }
 
+  .horizontal-filter-card {
+    padding: 18px 14px;
+  }
+
+  .filter-header-bar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
   .portal-sidebar {
     width: 100% !important;
     position: static !important;

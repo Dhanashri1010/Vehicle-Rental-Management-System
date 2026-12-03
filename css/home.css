@@ -1,0 +1,1463 @@
+/* =====================================================================
+   PedalPal Homepage Stylesheet (css/home.css)
+   Warm Palette Theme: Tuscan Terracotta & Sunlit Cream
+   Distinct from Customer (Teal), Owner (Gold/Amber), and Admin (Mocha).
+   ===================================================================== */
+
+:root {
+  /* Tuscan Terracotta & Sunlit Cream Palette Tokens */
+  --home-terracotta: #c25534;
+  --home-terracotta-dark: #9e3f22;
+  --home-terracotta-light: #fbeee8;
+  --home-terracotta-subtle: rgba(194, 85, 52, 0.12);
+  --home-terracotta-glow: rgba(194, 85, 52, 0.25);
+
+  --home-apricot: #e07a5f;
+  --home-apricot-light: #fdf2ed;
+  --home-coral-gold: #f4a261;
+
+  --home-bg-main: #fbf8f3;       /* Sunlit Alabaster Linen */
+  --home-bg-warm: #f4ede3;       /* Warm Sandalwood Cream */
+  --home-bg-card: #ffffff;       /* Pure Warm White */
+  --home-bg-card-warm: #fef7f2;  /* Subtle Biscuit Apricot */
+
+  --home-text-primary: #2c2420;  /* Deep Warm Espresso Charcoal */
+  --home-text-secondary: #5a4e47;/* Warm Mocha Slate */
+  --home-text-muted: #887a71;    /* Warm Pebble Slate */
+
+  --home-border: #ede3d7;        /* Warm Sand Border */
+  --home-border-subtle: #f4ece2;
+  --home-border-focus: rgba(194, 85, 52, 0.4);
+
+  --home-shadow-sm: 0 2px 8px -2px rgba(44, 36, 32, 0.06), 0 1px 4px -1px rgba(44, 36, 32, 0.04);
+  --home-shadow-md: 0 12px 24px -6px rgba(44, 36, 32, 0.08), 0 4px 10px -2px rgba(44, 36, 32, 0.03);
+  --home-shadow-lg: 0 20px 35px -8px rgba(44, 36, 32, 0.12), 0 8px 16px -4px rgba(44, 36, 32, 0.04);
+  --home-shadow-terracotta: 0 10px 24px -4px rgba(194, 85, 52, 0.35);
+}
+
+/* Base Body Application */
+body.home-page {
+  background-color: var(--home-bg-main) !important;
+  color: var(--home-text-primary) !important;
+}
+
+/* =====================================================================
+   1. SITE HEADER & NAVIGATION
+   ===================================================================== */
+.home-page .site-header {
+  position: static !important;
+  top: auto !important;
+  background: #ffffff !important;
+  border-bottom: 1px solid var(--home-border) !important;
+  box-shadow: 0 2px 10px rgba(44, 36, 32, 0.03) !important;
+}
+
+.home-page .brand-wrapper .brand-name {
+  color: var(--home-text-primary) !important;
+}
+
+.home-page .brand-wrapper .brand-pedal {
+  color: var(--home-text-primary) !important;
+}
+
+.home-page .brand-wrapper .brand-pal {
+  color: var(--home-terracotta) !important;
+}
+
+.home-page .brand-wrapper .brand-tagline {
+  color: var(--home-text-muted) !important;
+}
+
+.home-page .desktop-nav-links .nav-menu-link {
+  color: var(--home-text-secondary) !important;
+  font-weight: 600 !important;
+  padding: 6px 14px !important;
+  border-radius: 9999px !important;
+  transition: all 0.2s ease !important;
+}
+
+.home-page .desktop-nav-links .nav-menu-link:hover {
+  color: var(--home-terracotta) !important;
+  background-color: var(--home-terracotta-light) !important;
+}
+
+.home-page .desktop-nav-links .nav-menu-link.active {
+  background-color: var(--home-terracotta-light) !important;
+  color: var(--home-terracotta) !important;
+  font-weight: 700 !important;
+}
+
+/* Controls */
+.home-page .nav-login-menu-panel {
+  background: #ffffff !important;
+  border: 1.5px solid var(--home-border) !important;
+  box-shadow: var(--home-shadow-lg) !important;
+  border-radius: 16px !important;
+}
+
+.home-page .nav-login-menu-header {
+  color: var(--home-text-secondary) !important;
+  font-weight: 700 !important;
+}
+
+.home-page .nav-role-dropdown-card {
+  border: 1px solid transparent !important;
+  border-radius: 12px !important;
+  transition: all 0.2s ease !important;
+}
+
+.home-page .nav-role-dropdown-card:hover {
+  background-color: var(--home-terracotta-light) !important;
+  border-color: var(--home-border) !important;
+}
+
+.home-page .lang-select-dropdown {
+  border-color: var(--home-border) !important;
+  background-color: #ffffff !important;
+  color: var(--home-text-primary) !important;
+  font-weight: 600 !important;
+}
+
+.home-page #btnListenAloud {
+  border-color: var(--home-border) !important;
+  color: var(--home-text-secondary) !important;
+  background-color: transparent !important;
+}
+
+.home-page #btnListenAloud:hover {
+  background-color: var(--home-terracotta-light) !important;
+  color: var(--home-terracotta) !important;
+  border-color: var(--home-terracotta) !important;
+}
+
+.home-page .btn-pedal-accent {
+  background: linear-gradient(135deg, var(--home-terracotta) 0%, #d86847 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: var(--home-shadow-terracotta) !important;
+  font-weight: 700 !important;
+  transition: all 0.25s ease !important;
+}
+
+.home-page .btn-pedal-accent:hover {
+  background: linear-gradient(135deg, var(--home-terracotta-dark) 0%, var(--home-terracotta) 100%) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -4px rgba(194, 85, 52, 0.45) !important;
+  color: #ffffff !important;
+}
+
+.home-page .btn-outline-teal {
+  border: 1.5px solid var(--home-terracotta) !important;
+  color: var(--home-terracotta) !important;
+  background: transparent !important;
+  font-weight: 700 !important;
+  transition: all 0.25s ease !important;
+}
+
+.home-page .btn-outline-teal:hover {
+  background-color: var(--home-terracotta-light) !important;
+  color: var(--home-terracotta-dark) !important;
+  border-color: var(--home-terracotta-dark) !important;
+}
+
+/* =====================================================================
+   STRICT OVERRIDE: ABSOLUTE ZERO-HOVER FOR LOGIN & REGISTER BUTTONS IN NAVBAR
+   ===================================================================== */
+.home-page .site-header #loginDropdownBtn,
+.home-page .site-header #loginDropdownBtn:hover,
+.home-page .site-header #loginDropdownBtn:focus,
+.home-page .site-header #loginDropdownBtn:active,
+.home-page .site-header #navLoginDropdown,
+.home-page .site-header #navLoginDropdown:hover,
+.home-page .site-header #navLoginDropdown:focus,
+.home-page .site-header #navLoginDropdown:active,
+.home-page .site-header .btn-pedal-accent,
+.home-page .site-header .btn-pedal-accent:hover,
+.home-page .site-header .btn-pedal-accent:focus,
+.home-page .site-header .btn-pedal-accent:active,
+.home-page .site-header #navAuthArea .btn,
+.home-page .site-header #navAuthArea .btn:hover,
+.home-page .site-header #navAuthArea .btn:focus,
+.home-page .site-header #navAuthArea .btn:active,
+.home-page .site-header a.btn-outline-teal,
+.home-page .site-header a.btn-outline-teal:hover,
+.home-page .site-header a.btn-outline-teal:focus,
+.home-page .site-header a.btn-outline-teal:active {
+  transform: none !important;
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+  filter: none !important;
+  transition: none !important;
+}
+
+.home-page .site-header #loginDropdownBtn,
+.home-page .site-header #loginDropdownBtn:hover,
+.home-page .site-header #loginDropdownBtn:focus,
+.home-page .site-header #navLoginDropdown,
+.home-page .site-header #navLoginDropdown:hover,
+.home-page .site-header #navLoginDropdown:focus,
+.home-page .site-header .btn-pedal-accent,
+.home-page .site-header .btn-pedal-accent:hover,
+.home-page .site-header .btn-pedal-accent:focus {
+  background: var(--home-terracotta) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+}
+
+.home-page .site-header a.btn-outline-teal,
+.home-page .site-header a.btn-outline-teal:hover,
+.home-page .site-header a.btn-outline-teal:focus {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--home-terracotta) !important;
+  border: 1.5px solid var(--home-terracotta) !important;
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+}
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+  transform: none !important;
+}
+
+/* =====================================================================
+   2. HERO SECTION & TRUST BADGE
+   ==================================================================== */
+.home-page .hero-section-wrap {
+  background: linear-gradient(180deg, #fbf8f3 0%, #f4ede3 100%) !important;
+  border-bottom: 1px solid var(--home-border) !important;
+}
+
+.home-page .hero-trust-badge {
+  background: #ffffff !important;
+  border: 1px solid var(--home-border) !important;
+  color: var(--home-terracotta) !important;
+  box-shadow: var(--home-shadow-sm) !important;
+  font-weight: 700 !important;
+}
+
+.home-page .hero-trust-badge .badge-icon {
+  color: var(--home-terracotta) !important;
+}
+
+.home-page h1.display-5 {
+  color: var(--home-text-primary) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.home-page .text-gradient-teal {
+  background: linear-gradient(135deg, #c25534 0%, #e07a5f 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.home-page .lead {
+  color: var(--home-text-secondary) !important;
+  font-weight: 500 !important;
+}
+
+.home-page .text-teal {
+  color: var(--home-terracotta) !important;
+}
+
+.home-page .btn-pedal-outline {
+  border: 1.5px solid var(--home-terracotta) !important;
+  color: var(--home-terracotta) !important;
+  background: #ffffff !important;
+  font-weight: 700 !important;
+  box-shadow: var(--home-shadow-sm) !important;
+  transition: all 0.25s ease !important;
+}
+
+.home-page .btn-pedal-outline:hover {
+  background: var(--home-terracotta-light) !important;
+  color: var(--home-terracotta-dark) !important;
+  border-color: var(--home-terracotta-dark) !important;
+  transform: translateY(-2px);
+}
+
+/* =====================================================================
+   3. HERO SHOWCASE CARD (NO MORE COLD BLACK CARD!)
+   ===================================================================== */
+.home-page .hero-showcase-card {
+  border: 1.5px solid var(--home-border) !important;
+  border-radius: 24px !important;
+  box-shadow: var(--home-shadow-lg) !important;
+  background-color: #2c2420 !important;
+}
+
+.home-page .hero-showcase-gradient {
+  background: linear-gradient(180deg, rgba(44, 36, 32, 0.04) 0%, rgba(44, 36, 32, 0.4) 45%, rgba(44, 36, 32, 0.95) 100%) !important;
+}
+
+.home-page .hero-showcase-title {
+  color: #ffffff !important;
+  font-weight: 800 !important;
+}
+
+.home-page .hero-meta-pill {
+  background: rgba(255, 255, 255, 0.16) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: #ffffff !important;
+}
+
+.home-page .hero-deposit-badge {
+  background: rgba(224, 122, 95, 0.32) !important;
+  border: 1px solid rgba(244, 162, 97, 0.5) !important;
+  color: #ffffff !important;
+}
+
+/* =====================================================================
+   4. HERO SEARCH BOX (WARM IVORY & TERRACOTTA)
+   ===================================================================== */
+.home-page .hero-search-container {
+  background: #ffffff !important;
+  border: 1px solid var(--home-border) !important;
+  box-shadow: var(--home-shadow-md) !important;
+  border-radius: 20px !important;
+}
+
+.home-page .search-field-label {
+  color: var(--home-terracotta) !important;
+  font-weight: 700 !important;
+}
+
+.home-page .search-field-trigger,
+.home-page .search-field-input {
+  background: var(--home-bg-main) !important;
+  border: 1.5px solid var(--home-border) !important;
+  border-radius: 12px !important;
+  color: var(--home-text-primary) !important;
+  font-weight: 600 !important;
+}
+
+.home-page .search-field-trigger:hover,
+.home-page .search-field-input:focus {
+  border-color: var(--home-terracotta) !important;
+  box-shadow: 0 0 0 3px var(--home-terracotta-glow) !important;
+}
+
+.home-page .search-field-val {
+  color: var(--home-text-primary) !important;
+}
+
+.home-page .search-custom-dropdown {
+  background: #ffffff !important;
+  border: 1px solid var(--home-border) !important;
+  box-shadow: var(--home-shadow-lg) !important;
+  border-radius: 16px !important;
+}
+
+.home-page .search-dropdown-item:hover,
+.home-page .search-dropdown-item.active {
+  background: var(--home-terracotta-light) !important;
+}
+
+.home-page .search-dropdown-item.active .item-name {
+  color: var(--home-terracotta) !important;
+}
+
+.home-page .search-drop-icon {
+  background: var(--home-terracotta-light) !important;
+  color: var(--home-terracotta) !important;
+}
+
+/* =====================================================================
+   5. EXPLORE BY CATEGORY SECTION
+   ===================================================================== */
+.home-page .category-section-wrap {
+  background-color: #ffffff !important;
+  border-bottom: 1px solid var(--home-border) !important;
+}
+
+.home-page .category-section-wrap h2 {
+  color: var(--home-text-primary) !important;
+  font-weight: 800 !important;
+}
+
+.home-page .category-section-wrap .text-muted {
+  color: var(--home-text-muted) !important;
+}
+
+.home-page .category-section-wrap .pedal-card {
+  background: var(--home-bg-main) !important;
+  border: 1.5px solid var(--home-border) !important;
+  border-radius: 18px !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.home-page .category-section-wrap .pedal-card:hover {
+  transform: translateY(-5px) !important;
+  border-color: var(--home-terracotta) !important;
+  box-shadow: var(--home-shadow-md) !important;
+  background: #ffffff !important;
+}
+
+.home-page .category-section-wrap .pedal-card h5 {
+  color: var(--home-text-primary) !important;
+}
+
+.home-page .category-section-wrap .category-emblem-box {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =====================================================================
+   6. POPULAR BIKES SHOWCASE
+   ===================================================================== */
+.home-page #popularBikesSection {
+  background-color: var(--home-bg-warm) !important;
+}
+
+.home-page #popularBikesSection h2 {
+  color: var(--home-text-primary) !important;
+  font-weight: 800 !important;
+}
+
+.home-page .home-filter-tab {
+  font-weight: 700 !important;
+  border-radius: 9999px !important;
+  padding: 6px 16px !important;
+  transition: all 0.2s ease !important;
+}
+
+.home-page .home-filter-tab.active,
+.home-page .home-filter-tab.btn-pedal-primary {
+  background: var(--home-terracotta) !important;
+  color: #ffffff !important;
+  border-color: var(--home-terracotta) !important;
+  box-shadow: var(--home-shadow-terracotta) !important;
+}
+
+.home-page .home-filter-tab.btn-pedal-secondary {
+  background: #ffffff !important;
+  color: var(--home-text-secondary) !important;
+  border: 1px solid var(--home-border) !important;
+}
+
+.home-page .home-filter-tab.btn-pedal-secondary:hover {
+  background: var(--home-terracotta-light) !important;
+  color: var(--home-terracotta) !important;
+  border-color: var(--home-terracotta) !important;
+}
+
+/* Vehicle Cards in Home Grid */
+.home-page .bike-card {
+  background: #ffffff !important;
+  border: 1.5px solid var(--home-border) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--home-shadow-sm) !important;
+}
+
+.home-page .bike-card:hover {
+  border-color: var(--home-terracotta) !important;
+  box-shadow: var(--home-shadow-md) !important;
+}
+
+.home-page .bike-card-title {
+  color: var(--home-text-primary) !important;
+  font-weight: 700 !important;
+}
+
+.home-page .bike-card .price-val {
+  color: var(--home-terracotta) !important;
+  font-weight: 800 !important;
+}
+
+.home-page .bike-card .btn-pedal-primary {
+  background: var(--home-terracotta) !important;
+  border-color: var(--home-terracotta) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+.home-page .bike-card .btn-pedal-primary:hover {
+  background: var(--home-terracotta-dark) !important;
+  border-color: var(--home-terracotta-dark) !important;
+}
+
+.home-page .bike-card .btn-pedal-outline {
+  border-color: var(--home-border) !important;
+  color: var(--home-text-secondary) !important;
+}
+
+.home-page .bike-card .btn-pedal-outline:hover {
+  background: var(--home-terracotta-light) !important;
+  color: var(--home-terracotta) !important;
+  border-color: var(--home-terracotta) !important;
+}
+
+/* =====================================================================
+   7. HOW IT WORKS SECTION
+   ===================================================================== */
+.home-page #howItWorksSection {
+  background-color: #ffffff !important;
+  border-top: 1px solid var(--home-border) !important;
+  border-bottom: 1px solid var(--home-border) !important;
+}
+
+.home-page #howItWorksSection h2,
+.home-page #howItWorksSection h4 {
+  color: var(--home-text-primary) !important;
+  font-weight: 800 !important;
+}
+
+.home-page #howItWorksSection .pedal-card {
+  background: var(--home-bg-main) !important;
+  border: 1.5px solid var(--home-border) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--home-shadow-sm) !important;
+}
+
+.home-page #howItWorksSection .step-emblem-box {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =====================================================================
+   8. WHY CHOOSE PEDALPAL SECTION
+   ===================================================================== */
+.home-page #whyUsSection {
+  background-color: var(--home-bg-warm) !important;
+}
+
+.home-page #whyUsSection h2,
+.home-page #whyUsSection h5 {
+  color: var(--home-text-primary) !important;
+  font-weight: 800 !important;
+}
+
+.home-page #whyUsSection .pedal-card {
+  background: #ffffff !important;
+  border: 1px solid var(--home-border) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--home-shadow-sm) !important;
+}
+
+.home-page #whyUsSection .empty-state-icon {
+  background: var(--home-terracotta-light) !important;
+  color: var(--home-terracotta) !important;
+}
+
+/* =====================================================================
+   9. RIDER REVIEWS (TESTIMONIALS)
+   ===================================================================== */
+.home-page .testimonials-section-wrap {
+  background-color: #ffffff !important;
+  border-top: 1px solid var(--home-border) !important;
+  border-bottom: 1px solid var(--home-border) !important;
+}
+
+.home-page .testimonials-section-wrap h2 {
+  color: var(--home-text-primary) !important;
+  font-weight: 800 !important;
+}
+
+.home-page .badge.bg-teal-subtle {
+  background-color: var(--home-terracotta-light) !important;
+  color: var(--home-terracotta) !important;
+}
+
+.home-page .testimonial-card-modern {
+  background: var(--home-bg-main) !important;
+  border: 1.5px solid var(--home-border) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--home-shadow-sm) !important;
+}
+
+.home-page .testimonial-card-modern p {
+  color: var(--home-text-primary) !important;
+}
+
+.home-page .testimonial-card-modern .badge.bg-teal-subtle {
+  background-color: var(--home-terracotta-light) !important;
+  color: var(--home-terracotta) !important;
+}
+
+/* =====================================================================
+   10. FAQS SECTION
+   ===================================================================== */
+.home-page #faqSection {
+  background-color: var(--home-bg-warm) !important;
+}
+
+.home-page #faqSection h2 {
+  color: var(--home-text-primary) !important;
+  font-weight: 800 !important;
+}
+
+.home-page .faq-accordion-card {
+  background: #ffffff !important;
+  border: 1px solid var(--home-border) !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  margin-bottom: 12px !important;
+  box-shadow: var(--home-shadow-sm) !important;
+}
+
+.home-page .faq-btn {
+  background: #ffffff !important;
+  color: var(--home-text-primary) !important;
+  font-weight: 700 !important;
+}
+
+.home-page .faq-btn:not(.collapsed) {
+  background: var(--home-bg-main) !important;
+  color: var(--home-terracotta) !important;
+}
+
+.home-page .faq-icon-bubble {
+  background: var(--home-terracotta-light) !important;
+  color: var(--home-terracotta) !important;
+}
+
+.home-page .faq-body-text {
+  color: var(--home-text-secondary) !important;
+  background-color: #ffffff !important;
+  line-height: 1.7 !important;
+}
+
+/* Callout Box */
+.home-page .faq-callout-box {
+  background: #ffffff !important;
+  border: 1.5px solid var(--home-border) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--home-shadow-sm) !important;
+}
+
+.home-page .faq-callout-box h6 {
+  color: var(--home-text-primary) !important;
+}
+
+/* =====================================================================
+   11. GLOBAL FOOTER (DEEP WARM ROASTED ESPRESSO)
+   ===================================================================== */
+.home-page .site-footer {
+  background-color: #231b18 !important; /* Deep Warm Roasted Espresso */
+  color: #ede4db !important;
+  border-top: 1px solid #362c27 !important;
+}
+
+.home-page .site-footer .brand-pal {
+  color: var(--home-coral-gold) !important;
+}
+
+.home-page .site-footer p {
+  color: #b5a79f !important;
+}
+
+.home-page .footer-loc-line {
+  color: #c9beb6 !important;
+}
+
+.home-page .footer-loc-line i {
+  color: var(--home-coral-gold) !important;
+}
+
+.home-page .footer-heading {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  margin-bottom: 16px !important;
+}
+
+.home-page .footer-link {
+  color: #c9beb6 !important;
+  transition: all 0.2s ease !important;
+}
+
+.home-page .footer-link:hover {
+  color: var(--home-coral-gold) !important;
+  padding-left: 4px !important;
+}
+
+.home-page .site-footer .bg-dark {
+  background-color: #2e2420 !important;
+  border-color: #42352f !important;
+}
+
+.home-page .site-footer .footer-bottom {
+  border-top: 1px solid #362c27 !important;
+  color: #9c8e86 !important;
+}
+
+/* =====================================================================
+   12. EXPLORE BIKES CATALOG PAGE STYLING
+   ===================================================================== */
+.home-page .page-header-wrap {
+  background: linear-gradient(180deg, #fbf8f3 0%, #f4ede3 100%) !important;
+  border-bottom: 1px solid var(--home-border) !important;
+}
+
+.home-page .page-header-wrap h2 {
+  color: var(--home-text-primary) !important;
+  font-weight: 800 !important;
+}
+
+.home-page .page-header-wrap #bikeResultsCount {
+  color: var(--home-text-muted) !important;
+  font-weight: 500 !important;
+}
+
+.home-page #sortSelector {
+  border: 1.5px solid var(--home-border) !important;
+  background-color: #ffffff !important;
+  color: var(--home-text-primary) !important;
+  font-weight: 700 !important;
+}
+
+.home-page #sortSelector:focus {
+  border-color: var(--home-terracotta) !important;
+  box-shadow: 0 0 0 3px var(--home-terracotta-glow) !important;
+}
+
+/* Horizontal Filter Card */
+.home-page .horizontal-filter-card {
+  background: #ffffff !important;
+  border: 1.5px solid var(--home-border) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--home-shadow-sm) !important;
+}
+
+.home-page .horizontal-filter-card:hover {
+  border-color: rgba(194, 85, 52, 0.35) !important;
+  box-shadow: var(--home-shadow-md) !important;
+}
+
+.home-page .filter-header-bar {
+  border-bottom: 1px solid var(--home-border-subtle) !important;
+}
+
+.home-page .filter-header-bar h5 {
+  color: var(--home-text-primary) !important;
+  font-weight: 800 !important;
+}
+
+.home-page .filter-header-icon {
+  background: var(--home-terracotta-light) !important;
+  color: var(--home-terracotta) !important;
+  border-radius: 12px !important;
+}
+
+.home-page #btnFilterReset {
+  border: 1.5px solid var(--home-border) !important;
+  color: var(--home-text-secondary) !important;
+  font-weight: 600 !important;
+}
+
+.home-page #btnFilterReset:hover {
+  background: var(--home-terracotta-light) !important;
+  color: var(--home-terracotta) !important;
+  border-color: var(--home-terracotta) !important;
+}
+
+.home-page .filter-divider {
+  background: var(--home-border-subtle) !important;
+}
+
+.home-page .form-label {
+  color: var(--home-text-primary) !important;
+  font-weight: 700 !important;
+}
+
+.home-page .form-select,
+.home-page .form-control {
+  border: 1.5px solid var(--home-border) !important;
+  background-color: var(--home-bg-main) !important;
+  color: var(--home-text-primary) !important;
+  font-weight: 600 !important;
+}
+
+.home-page .form-select:focus,
+.home-page .form-control:focus {
+  border-color: var(--home-terracotta) !important;
+  box-shadow: 0 0 0 3px var(--home-terracotta-glow) !important;
+  background-color: #ffffff !important;
+}
+
+.home-page .input-group-text {
+  border-color: var(--home-border) !important;
+  background-color: var(--home-bg-main) !important;
+  color: var(--home-text-muted) !important;
+}
+
+/* Category Filter Pills */
+.home-page .btn-filter-pill {
+  border: 1.5px solid var(--home-border) !important;
+  background: #ffffff !important;
+  color: var(--home-text-secondary) !important;
+  font-weight: 700 !important;
+  transition: all 0.2s ease !important;
+}
+
+.home-page .btn-filter-pill:hover {
+  background: var(--home-terracotta-light) !important;
+  color: var(--home-terracotta) !important;
+  border-color: var(--home-terracotta) !important;
+}
+
+.home-page .btn-check:checked + .btn-filter-pill {
+  background: var(--home-terracotta) !important;
+  color: #ffffff !important;
+  border-color: var(--home-terracotta) !important;
+  box-shadow: var(--home-shadow-terracotta) !important;
+}
+
+/* Fuel Filter Buttons */
+.home-page .filter-fuel-btn {
+  border: 1.5px solid var(--home-border) !important;
+  background: #ffffff !important;
+  color: var(--home-text-secondary) !important;
+  font-weight: 700 !important;
+}
+
+.home-page .filter-fuel-btn:hover {
+  background: var(--home-terracotta-light) !important;
+  color: var(--home-terracotta) !important;
+  border-color: var(--home-terracotta) !important;
+}
+
+.home-page .filter-fuel-btn.active {
+  background: var(--home-terracotta) !important;
+  color: #ffffff !important;
+  border-color: var(--home-terracotta) !important;
+  box-shadow: var(--home-shadow-terracotta) !important;
+}
+
+/* Price Range Slider */
+.home-page #priceRangeValue {
+  color: var(--home-terracotta) !important;
+  font-weight: 800 !important;
+}
+
+.home-page #priceRangeSlider::-webkit-slider-thumb {
+  background: var(--home-terracotta) !important;
+  box-shadow: 0 0 0 3px var(--home-terracotta-light) !important;
+}
+
+.home-page #priceRangeSlider::-moz-range-thumb {
+  background: var(--home-terracotta) !important;
+}
+
+/* Compact Price Box inside Card */
+.home-page .price-box-compact {
+  background: var(--home-bg-main) !important;
+  border: 1px solid var(--home-border) !important;
+  border-radius: 14px !important;
+}
+
+.home-page .price-box-compact .price-val {
+  color: var(--home-terracotta) !important;
+}
+
+/* Empty State Card */
+.home-page .empty-state-card {
+  background: #ffffff !important;
+  border: 1.5px solid var(--home-border) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--home-shadow-sm) !important;
+}
+
+.home-page .empty-state-card .empty-state-icon {
+  background: var(--home-terracotta-light) !important;
+  color: var(--home-terracotta) !important;
+}
+
+/* =====================================================================
+   13. COMPACT COMPARE TWO-WHEELERS MATRIX (NO-SCROLL & NO HOVER JUMPS)
+   ===================================================================== */
+.home-page .compare-table-wrap {
+  background: #ffffff !important;
+  border: 1.5px solid var(--home-border) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04) !important;
+  overflow: hidden !important;
+}
+
+/* Base Matrix Table */
+.home-page .compare-matrix-table {
+  border-color: #ede3d7 !important;
+  margin-bottom: 0 !important;
+  table-layout: fixed !important;
+}
+
+.home-page .compare-matrix-table th,
+.home-page .compare-matrix-table td {
+  border-color: #ede3d7 !important;
+  padding: 8px 12px !important;
+  vertical-align: middle !important;
+  font-size: 0.88rem !important;
+  height: 38px !important;
+}
+
+/* Left Spec Label Column */
+.home-page .compare-label-col {
+  width: 160px !important;
+  min-width: 140px !important;
+  background-color: #faf6f1 !important;
+  color: var(--home-text-secondary) !important;
+  font-weight: 700 !important;
+  font-size: 0.82rem !important;
+  border-right: 2px solid var(--home-border) !important;
+}
+
+th.compare-label-col {
+  height: auto !important;
+  vertical-align: middle !important;
+  text-align: center !important;
+}
+
+/* Bike Column Header Card */
+.home-page .compare-bike-col-head {
+  background-color: #ffffff !important;
+  vertical-align: top !important;
+  padding: 10px 10px 8px !important;
+  height: auto !important;
+}
+
+.home-page .compare-bike-summary-card {
+  position: relative !important;
+  text-align: center !important;
+  padding: 2px 4px !important;
+}
+
+/* Bike Thumbnail in Header */
+.home-page .compare-bike-thumb-box {
+  height: 80px !important;
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #fbf8f4 !important;
+  border: 1px solid #ede3d7 !important;
+  border-radius: 12px !important;
+  padding: 4px 8px !important;
+  margin-bottom: 6px !important;
+  overflow: hidden !important;
+}
+
+.home-page .compare-bike-thumb-img {
+  max-height: 100% !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  mix-blend-mode: multiply !important;
+}
+
+/* Price & Deposit Pill Row */
+.home-page .compare-price-pill-row {
+  background: #faf6f1 !important;
+  border: 1px solid var(--home-border) !important;
+  border-radius: 8px !important;
+  padding: 3px 6px !important;
+  display: inline-flex !important;
+  align-items: baseline !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  width: 100% !important;
+}
+
+.home-page .text-terracotta {
+  color: var(--home-terracotta) !important;
+}
+
+/* Remove button in header */
+.home-page .btn-remove-compare {
+  position: absolute !important;
+  top: -4px !important;
+  right: -4px !important;
+  border: 1px solid #fee2e2 !important;
+  color: #ef4444 !important;
+  background: #ffffff !important;
+  width: 26px !important;
+  height: 26px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 0.85rem !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08) !important;
+  z-index: 5 !important;
+}
+
+.home-page .btn-remove-compare:hover {
+  background: #fee2e2 !important;
+  color: #dc2626 !important;
+  border-color: #fca5a5 !important;
+}
+
+/* =====================================================================
+   STRICT HOVER REMOVAL: PREVENT ANY CARD/ROW JUMPS OR COLOR SHIFTS
+   ===================================================================== */
+.home-page .compare-table-wrap,
+.home-page .compare-table-wrap:hover {
+  transform: none !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04) !important;
+  border-color: var(--home-border) !important;
+}
+
+.home-page .compare-matrix-table tr,
+.home-page .compare-matrix-table td,
+.home-page .compare-matrix-table th,
+.home-page .compare-bike-summary-card,
+.home-page .compare-bike-thumb-box {
+  transition: none !important;
+}
+
+.home-page .compare-matrix-table tbody tr:hover,
+.home-page .compare-matrix-table tbody tr:hover td,
+.home-page .compare-matrix-table tbody tr:hover th {
+  background-color: transparent !important;
+  color: inherit !important;
+  transform: none !important;
+}
+
+.home-page .compare-bike-summary-card:hover,
+.home-page .compare-bike-thumb-box:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* =====================================================================
+   14. WARM AUTHENTICATION PAGES (LOGIN & SIGN UP)
+   ===================================================================== */
+.home-page.auth-page {
+  background-color: var(--home-bg-main) !important;
+  color: var(--home-text-primary) !important;
+}
+
+body.auth-page {
+  height: 100vh !important;
+  min-height: 100vh !important;
+  max-height: 100vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  background-color: var(--home-bg-main) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+@media (max-height: 520px), (max-width: 576px) {
+  body.auth-page {
+    height: auto !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+  }
+}
+
+.home-page .auth-main-wrap {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 0 !important;
+  padding: 4px 16px !important;
+  background: radial-gradient(circle at 50% 20%, rgba(244, 237, 227, 0.7) 0%, rgba(251, 248, 243, 0.95) 70%) !important;
+}
+
+/* Minimal Top Utility Bar */
+.home-page .auth-top-bar {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 6px 16px !important;
+  flex-shrink: 0 !important;
+}
+
+.home-page .auth-top-bar .btn-pedal-outline {
+  border: 1.5px solid var(--home-terracotta) !important;
+  color: var(--home-terracotta) !important;
+  background: #ffffff !important;
+  border-radius: 9999px !important;
+  font-weight: 600 !important;
+  padding: 3px 12px !important;
+  font-size: 0.78rem !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  transition: none !important;
+}
+
+.home-page .auth-top-bar .btn-pedal-outline:hover,
+.home-page .auth-top-bar .btn-pedal-outline:focus,
+.home-page .auth-top-bar .btn-pedal-outline:active {
+  background: #ffffff !important;
+  color: var(--home-terracotta) !important;
+  border-color: var(--home-terracotta) !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Auth Card */
+.home-page .auth-card {
+  background: #ffffff !important;
+  border: 1.5px solid var(--home-border) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 8px 28px rgba(44, 36, 32, 0.05) !important;
+  overflow: hidden !important;
+  max-width: 520px !important;
+  width: 100% !important;
+  padding: 16px 24px 12px 24px !important;
+  margin: 0 auto !important;
+}
+
+/* Portal Badge */
+.home-page .badge-auth-portal {
+  background-color: var(--home-terracotta-light) !important;
+  color: var(--home-terracotta) !important;
+  border: 1px solid rgba(194, 85, 52, 0.22) !important;
+  font-size: 0.65rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.5px !important;
+}
+
+/* Role Selector Tabs (Customer Login vs Bike Owner Login) */
+.home-page .auth-role-tabs {
+  background: var(--home-bg-warm) !important;
+  border: 1.5px solid var(--home-border) !important;
+  border-radius: 10px !important;
+  padding: 2.5px !important;
+  display: flex !important;
+  gap: 3px !important;
+}
+
+.home-page .auth-role-tab {
+  flex: 1 !important;
+  text-align: center !important;
+  padding: 5px 8px !important;
+  border-radius: 8px !important;
+  font-size: 0.80rem !important;
+  font-weight: 700 !important;
+  border: none !important;
+  background: transparent !important;
+  color: var(--home-text-secondary) !important;
+  transition: none !important;
+  cursor: pointer !important;
+}
+
+.home-page .auth-role-tab:hover {
+  color: var(--home-terracotta) !important;
+  transform: none !important;
+}
+
+.home-page .auth-role-tab.active {
+  background: var(--home-terracotta) !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+/* Unified Seamless Input Groups (No visual splits or left gaps) */
+.home-page .auth-input-group {
+  display: flex !important;
+  align-items: center !important;
+  border: 1.5px solid var(--home-border) !important;
+  border-radius: 10px !important;
+  background: #ffffff !important;
+  overflow: hidden !important;
+  height: 34px !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.home-page .auth-input-group:focus-within {
+  border-color: var(--home-terracotta) !important;
+  box-shadow: 0 0 0 2.5px rgba(194, 85, 52, 0.15) !important;
+}
+
+.home-page .auth-input-group .input-group-text {
+  background: transparent !important;
+  border: none !important;
+  color: var(--home-terracotta) !important;
+  padding: 0 8px 0 10px !important;
+  font-size: 0.85rem !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.home-page .auth-input-group .form-control {
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 10px 0 2px !important;
+  color: var(--home-text-primary) !important;
+  background: transparent !important;
+  font-size: 0.85rem !important;
+  height: 34px !important;
+}
+
+.home-page .auth-input-group .form-control:focus {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.home-page .auth-input-group .btn-auth-addon {
+  background: transparent !important;
+  border: none !important;
+  color: var(--home-text-muted) !important;
+  padding: 0 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  cursor: pointer !important;
+}
+
+.home-page .auth-input-group .btn-auth-addon:hover {
+  color: var(--home-terracotta) !important;
+}
+
+/* Standalone Form Controls (in register.html) */
+.home-page .form-control-warm,
+.home-page .form-select-warm {
+  border: 1.5px solid var(--home-border) !important;
+  border-radius: 12px !important;
+  padding: 10px 14px !important;
+  color: var(--home-text-primary) !important;
+  background-color: #ffffff !important;
+  font-size: 0.92rem !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.home-page .form-control-warm:focus,
+.home-page .form-select-warm:focus {
+  border-color: var(--home-terracotta) !important;
+  box-shadow: 0 0 0 3.5px rgba(194, 85, 52, 0.15) !important;
+  background-color: #ffffff !important;
+}
+
+/* Submit Button */
+.home-page .btn-auth-submit {
+  background: var(--home-terracotta) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 0 16px !important;
+  height: 36px !important;
+  font-weight: 700 !important;
+  font-size: 0.86rem !important;
+  box-shadow: none !important;
+  transition: none !important;
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.home-page .btn-auth-submit:hover,
+.home-page .btn-auth-submit:focus,
+.home-page .btn-auth-submit:active {
+  background: var(--home-terracotta-dark) !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* Checkboxes */
+.home-page .form-check-input:checked {
+  background-color: var(--home-terracotta) !important;
+  border-color: var(--home-terracotta) !important;
+}
+
+.home-page .form-check-input:focus {
+  border-color: var(--home-terracotta) !important;
+  box-shadow: 0 0 0 3px rgba(194, 85, 52, 0.15) !important;
+}
+
+/* Warm Links */
+.home-page .auth-warm-link {
+  color: var(--home-terracotta) !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+.home-page .auth-warm-link:hover {
+  color: var(--home-terracotta-dark) !important;
+  text-decoration: underline !important;
+}
+
+/* Quick Demo Fill Buttons */
+.home-page .demo-btn-customer {
+  border: 1.5px solid rgba(194, 85, 52, 0.35) !important;
+  background: #fffcf9 !important;
+  border-radius: 10px !important;
+  transition: all 0.2s ease !important;
+}
+
+.home-page .demo-btn-customer:hover {
+  background: var(--home-terracotta-light) !important;
+  border-color: var(--home-terracotta) !important;
+}
+
+.home-page .demo-btn-owner {
+  border: 1.5px solid rgba(244, 162, 97, 0.45) !important;
+  background: #fffcf9 !important;
+  border-radius: 10px !important;
+  transition: all 0.2s ease !important;
+}
+
+.home-page .demo-btn-owner:hover {
+  background: #fff8f0 !important;
+  border-color: var(--home-coral-gold) !important;
+}
+
+/* Role Selector Tiles (Rent a Bike vs List My Bike in Register) */
+.home-page .role-option-label {
+  border: 1.5px solid var(--home-border) !important;
+  background: #ffffff !important;
+  border-radius: 16px !important;
+  padding: 12px 14px !important;
+  cursor: pointer !important;
+  display: block !important;
+  height: 100% !important;
+}
+
+.home-page .btn-check:checked + .role-option-label {
+  border-color: var(--home-terracotta) !important;
+  background: #fff8f5 !important;
+  box-shadow: 0 4px 14px rgba(194, 85, 52, 0.12) !important;
+}
+
+.home-page .role-option-icon {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  max-width: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  flex-shrink: 0 !important;
+  border-radius: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 1.3rem !important;
+}
+
+.home-page .btn-check:checked + .role-option-label .role-option-icon {
+  background: var(--home-terracotta) !important;
+  color: #ffffff !important;
+}
+
+.home-page .btn-check:not(:checked) + .role-option-label .role-option-icon {
+  background: var(--home-bg-warm) !important;
+  color: var(--home-text-secondary) !important;
+}
+
+/* =====================================================================
+   STRICT HOVER REMOVAL ACROSS ALL ELEMENTS ON LOGIN & SIGN UP PAGES
+   ===================================================================== */
+.auth-page,
+.auth-page *,
+.auth-page .auth-card,
+.auth-page .auth-input-group,
+.auth-page .auth-role-tab,
+.auth-page .role-option-label,
+.auth-page .role-option-icon,
+.auth-page .btn-auth-submit,
+.auth-page .btn-social-auth,
+.auth-page .demo-btn-customer,
+.auth-page .demo-btn-owner,
+.auth-page .btn-pedal-outline,
+.auth-page .form-control,
+.auth-page .form-select,
+.auth-page .auth-warm-link {
+  transition: none !important;
+}
+
+.auth-page .auth-card:hover,
+.auth-page .pedal-card:hover {
+  transform: none !important;
+  border-color: var(--home-border) !important;
+  box-shadow: 0 12px 36px rgba(44, 36, 32, 0.06) !important;
+}
+
+.auth-page .btn-auth-submit:hover,
+.auth-page .btn-auth-submit:focus,
+.auth-page .btn-auth-submit:active {
+  transform: none !important;
+  background: var(--home-terracotta-dark) !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+}
+
+.auth-page .btn-social-auth,
+.auth-page .btn-social-auth:hover,
+.auth-page .btn-social-auth:focus,
+.auth-page .btn-social-auth:active {
+  transform: none !important;
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+  background: #ffffff !important;
+  border-color: var(--home-border) !important;
+}
+
+.auth-page .site-footer {
+  flex-shrink: 0 !important;
+  padding: 4px 12px !important;
+  font-size: 0.72rem !important;
+  background: #231b18 !important;
+  color: #b5a79f !important;
+}
+
+.auth-page .role-option-label:hover {
+  transform: none !important;
+}
+
+.auth-page .btn-check:not(:checked) + .role-option-label:hover {
+  border-color: var(--home-border) !important;
+  background: #ffffff !important;
+}
+
+.auth-page .auth-role-tab:hover {
+  transform: none !important;
+}
+
+.auth-page .auth-role-tab:not(.active):hover {
+  color: var(--home-text-secondary) !important;
+  background: transparent !important;
+}
+
+.auth-page .demo-btn-customer:hover {
+  transform: none !important;
+  background: #fffcf9 !important;
+  border-color: rgba(194, 85, 52, 0.35) !important;
+}
+
+.auth-page .demo-btn-owner:hover {
+  transform: none !important;
+  background: #fffcf9 !important;
+  border-color: rgba(244, 162, 97, 0.45) !important;
+}
+
+.auth-page .btn-pedal-outline:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.auth-page .auth-warm-link:hover {
+  text-decoration: none !important;
+  color: var(--home-terracotta) !important;
+}
+
+.auth-page .auth-input-group:hover,
+.auth-page .form-control:hover,
+.auth-page .form-select:hover {
+  transform: none !important;
+}
+
+
+
+
+

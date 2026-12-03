@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Manage Bike Owners | PedalPal Admin</title>
+  <title>Host Partners &amp; Fleet KYC | PedalPal Pune Admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
@@ -14,79 +14,352 @@
   <link rel="stylesheet" href="../css/responsive.css">
   <link rel="stylesheet" href="../css/admin.css">
 </head>
-<body class="bg-light">
+<body class="admin-body">
 
-  <!-- TOP ADMIN NAVBAR -->
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top py-2 border-bottom border-secondary">
-    <div class="container-fluid px-lg-4">
-      <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
-        <span class="brand-badge bg-danger text-white"><i class="bi bi-gear-fill"></i></span>
-        <span class="brand-text text-white">PEDAL<span class="text-teal">PAL</span> <span class="badge bg-secondary fs-6 fw-normal ms-1">Operations Admin</span></span>
-      </a>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav me-auto ms-4 mb-2 mb-lg-0 gap-1">
-          <li class="nav-item"><a class="nav-link text-white-50" href="admin-dashboard.html"><i class="bi bi-speedometer2 me-1"></i> Executive Overview</a></li>
-          <li class="nav-item"><a class="nav-link text-white-50" href="admin-customers.html"><i class="bi bi-people me-1"></i> Customers</a></li>
-          <li class="nav-item"><a class="nav-link active fw-bold text-white" href="admin-owners.html"><i class="bi bi-person-badge me-1"></i> Owners & RC</a></li>
-          <li class="nav-item"><a class="nav-link text-white-50" href="admin-bikes.html"><i class="bi bi-bicycle me-1"></i> Fleet Moderation</a></li>
-          <li class="nav-item"><a class="nav-link text-white-50" href="admin-bookings.html"><i class="bi bi-receipt me-1"></i> Bookings Audit</a></li>
-          <li class="nav-item"><a class="nav-link text-white-50" href="admin-reports.html"><i class="bi bi-graph-up me-1"></i> Analytics & Revenue</a></li>
-        </ul>
+  <!-- TOP ADMIN NAVBAR (WARM EXECUTIVE PALETTE) -->
+  <nav class="navbar navbar-expand-xl admin-navbar sticky-top">
+    <div class="container-fluid px-lg-4 d-flex align-items-center justify-content-between">
+      <!-- Brand Lockup -->
+      <a class="admin-brand-link" href="admin-dashboard.html">
+        <div class="admin-brand-icon-box">
+          <i class="bi bi-shield-check"></i>
+        </div>
         <div class="d-flex align-items-center gap-2">
-          <a href="admin-dashboard.html" class="btn btn-sm btn-outline-light">&larr; Back to Overview</a>
+          <span class="admin-brand-title">PEDAL<span>PAL</span></span>
+          <span class="admin-brand-pill">ADMIN OPS</span>
+        </div>
+      </a>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#adminNavbarNav" aria-controls="adminNavbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list fs-3 text-dark"></i>
+      </button>
+
+      <!-- Center Navigation Links -->
+      <div class="collapse navbar-collapse" id="adminNavbarNav">
+        <ul class="admin-nav-list ms-xl-3 me-auto">
+          <li>
+            <a class="admin-nav-link" href="admin-dashboard.html">
+              <i class="bi bi-speedometer2"></i> Overview
+            </a>
+          </li>
+          <li>
+            <a class="admin-nav-link" href="admin-customers.html">
+              <i class="bi bi-people"></i> Customers
+            </a>
+          </li>
+          <li>
+            <a class="admin-nav-link active" href="admin-owners.html">
+              <i class="bi bi-person-badge"></i> Hosts
+            </a>
+          </li>
+          <li>
+            <a class="admin-nav-link" href="admin-bikes.html">
+              <i class="bi bi-bicycle"></i> Bikes
+            </a>
+          </li>
+          <li>
+            <a class="admin-nav-link" href="admin-bookings.html">
+              <i class="bi bi-receipt"></i> Bookings
+            </a>
+          </li>
+          <li>
+            <a class="admin-nav-link" href="admin-reports.html">
+              <i class="bi bi-graph-up"></i> Analytics
+            </a>
+          </li>
+        </ul>
+
+        <!-- Right Side Controls -->
+        <div class="admin-nav-right pt-2 pt-xl-0">
+          <div class="admin-dispatch-pulse d-none d-lg-inline-flex">
+            <span class="pulse-dot"></span>
+            <span>Pune Dispatch: <strong>Active</strong></span>
+          </div>
+
+          <div class="dropdown">
+            <button class="nav-user-btn dropdown-toggle border" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <img src="../images/avatars/default-user.svg" alt="Priya Deshmukh" class="nav-user-avatar-img" id="navTopAvatar" onerror="this.src='../images/avatars/default-user.svg'">
+              <div class="nav-user-info-stack d-none d-sm-flex">
+                <span class="nav-user-name-title" id="navUserName">Priya D.</span>
+                <span class="nav-user-subtext"><span class="role-dot dot-admin"></span>Platform Admin</span>
+              </div>
+              <i class="bi bi-chevron-down nav-user-chevron"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-lg rounded-4 p-2 border-0">
+              <li>
+                <div class="px-3 py-2 border-bottom mb-1">
+                  <div class="fw-bold text-dark">Priya Deshmukh</div>
+                  <div class="text-muted small" style="font-size: 0.76rem;">admin@pedalpal.in • Operations Admin</div>
+                </div>
+              </li>
+              <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="admin-dashboard.html"><i class="bi bi-speedometer2 me-2" style="color: var(--admin-accent);"></i>Operations Center</a></li>
+              <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="admin-reports.html"><i class="bi bi-file-earmark-bar-graph me-2 text-primary"></i>Faculty Review Reports</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><button class="dropdown-item rounded-3 py-2 text-danger fw-bold" id="navLogoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Sign Out</button></li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
   </nav>
 
-  <!-- HEADER -->
-  <header class="bg-white border-bottom py-4">
+  <!-- WARM EXECUTIVE HEADER BANNER -->
+  <header class="admin-welcome-banner">
     <div class="container-fluid px-lg-4">
-      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
         <div>
-          <h2 class="fw-bold mb-1">Bike Owners & RC Verification</h2>
-          <p class="text-muted mb-0">Audit two-wheeler hosts in Pune and grant or revoke the verified partner trust badge.</p>
+          <span class="admin-role-badge mb-1">
+            <i class="bi bi-shield-check"></i> PUNE FLEET PARTNER NETWORK • COMMERCIAL RTO VERIFICATION
+          </span>
+          <h1 class="admin-header-title">
+            Host Partners <span class="text-bronze">&amp; Fleet KYC Verification</span>
+          </h1>
+          <p class="admin-header-subtitle">
+            Audit two-wheeler hosts in Pune, verify commercial RC &amp; workshop credentials, and grant or revoke trust badges.
+          </p>
         </div>
-        <div class="w-100 w-md-auto" style="min-width: 300px;">
-          <div class="input-group">
-            <span class="input-group-text"><i class="bi bi-search"></i></span>
-            <input type="text" class="form-control" id="adminOwnerSearchInput" placeholder="Search owner name, email or phone...">
-          </div>
+        <div class="d-flex align-items-center flex-wrap gap-2">
+          <a href="admin-dashboard.html" class="btn btn-admin-outline">
+            <i class="bi bi-arrow-left me-1"></i> Back to Overview
+          </a>
+          <button class="btn btn-admin-primary" onclick="PedalPalNotifications.showToast('Exporting Host Partner Directory (CSV)...', 'info')">
+            <i class="bi bi-download me-1"></i> Export Hosts CSV
+          </button>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- OWNER TABLE -->
-  <main class="container-fluid px-lg-4 py-4">
-    <div class="pedal-card bg-white p-4">
+  <!-- MAIN OPERATIONS CONTENT -->
+  <main class="container-fluid px-lg-4 py-4 flex-grow-1">
+
+    <!-- 1. SUMMARY STAT METRIC TILES -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3">
+        <div class="admin-kpi-card">
+          <div class="kpi-header">
+            <div>
+              <div class="kpi-title">Registered Hosts</div>
+              <div class="kpi-value" id="statOwnerTotal">20</div>
+            </div>
+            <div class="kpi-icon-wrap">
+              <i class="bi bi-person-badge-fill"></i>
+            </div>
+          </div>
+          <div class="kpi-footer trend-up">
+            <i class="bi bi-check2-circle"></i> Pune Fleet Partners
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <div class="admin-kpi-card">
+          <div class="kpi-header">
+            <div>
+              <div class="kpi-title">Verified Hosts</div>
+              <div class="kpi-value text-success" id="statOwnerVerified">20</div>
+            </div>
+            <div class="kpi-icon-wrap">
+              <i class="bi bi-patch-check-fill"></i>
+            </div>
+          </div>
+          <div class="kpi-footer trend-up">
+            <i class="bi bi-shield-check"></i> Badged Partners
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <div class="admin-kpi-card">
+          <div class="kpi-header">
+            <div>
+              <div class="kpi-title">Pending KYC Audit</div>
+              <div class="kpi-value text-warning-emphasis" id="statOwnerPending">0</div>
+            </div>
+            <div class="kpi-icon-wrap">
+              <i class="bi bi-hourglass-split"></i>
+            </div>
+          </div>
+          <div class="kpi-footer">
+            <i class="bi bi-card-checklist"></i> Needs Decision
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <div class="admin-kpi-card">
+          <div class="kpi-header">
+            <div>
+              <div class="kpi-title">Host Cumulative Payouts</div>
+              <div class="kpi-value" id="statOwnerEarnings">₹8,24,000</div>
+            </div>
+            <div class="kpi-icon-wrap">
+              <i class="bi bi-wallet2"></i>
+            </div>
+          </div>
+          <div class="kpi-footer">
+            <i class="bi bi-bank text-muted"></i> Direct UPI / Bank
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. HOST DIRECTORY CARD & FILTERS -->
+    <div class="admin-card">
+      <div class="admin-card-header">
+        <div>
+          <h3 class="admin-card-title">
+            <i class="bi bi-building-check"></i> Pune Host Partners Directory &amp; Trust Badges
+          </h3>
+          <p class="admin-card-subtitle">
+            Showing <strong id="ownerFilteredCount">20</strong> commercial fleet hosts across Pune operating zones.
+          </p>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="d-flex align-items-center flex-wrap gap-2">
+          <div class="admin-pill-group">
+            <button class="admin-pill-btn owner-status-filter-btn active" data-status="all" type="button">All Hosts</button>
+            <button class="admin-pill-btn owner-status-filter-btn" data-status="verified" type="button">Verified Only</button>
+            <button class="admin-pill-btn owner-status-filter-btn" data-status="pending" type="button">Pending Audit</button>
+          </div>
+
+          <select class="form-select form-select-sm" id="adminOwnerAreaFilter" style="width: auto; min-width: 170px; border-color: var(--admin-border); font-size: 0.8rem; font-weight: 600; color: var(--admin-text-main);">
+            <option value="all" selected>All Pune Localities</option>
+            <option value="Kothrud">Kothrud</option>
+            <option value="Baner">Baner</option>
+            <option value="Hinjewadi">Hinjewadi</option>
+            <option value="Viman Nagar">Viman Nagar</option>
+            <option value="Wakad">Wakad</option>
+            <option value="Deccan Gymkhana">Deccan Gymkhana</option>
+            <option value="Shivajinagar">Shivajinagar</option>
+            <option value="Aundh">Aundh</option>
+            <option value="Kharadi">Kharadi</option>
+            <option value="Hadapsar">Hadapsar</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Search Input -->
+      <div class="mb-3">
+        <div class="input-group">
+          <span class="input-group-text bg-white border-end-0" style="border-color: var(--admin-border); color: var(--admin-text-muted);">
+            <i class="bi bi-search"></i>
+          </span>
+          <input type="text" class="form-control border-start-0" id="adminOwnerSearchInput" placeholder="Search by host name, trading name, email, mobile phone, ID (e.g. usr-o01), or locality..." style="border-color: var(--admin-border); font-size: 0.86rem;">
+        </div>
+      </div>
+
+      <!-- Hosts Table -->
       <div class="table-responsive">
-        <table class="table align-middle table-hover mb-0">
-          <thead class="table-light">
+        <table class="admin-table">
+          <thead>
             <tr>
-              <th>Owner Host</th>
-              <th>Email</th>
-              <th>Mobile</th>
-              <th>City & Area</th>
-              <th>Trust Badge</th>
-              <th>Action</th>
+              <th>Host Partner</th>
+              <th>Contact Details</th>
+              <th>Operating Hub</th>
+              <th>Fleet Capacity</th>
+              <th>Trust Badge &amp; Payouts</th>
+              <th class="text-end">Operations Action</th>
             </tr>
           </thead>
           <tbody id="adminOwnersTbody">
-            <!-- Injected by js/admin.js -->
+            <!-- Rendered dynamically by js/admin.js -->
           </tbody>
         </table>
       </div>
     </div>
+
   </main>
 
-  <!-- FOOTER -->
-  <footer class="bg-white border-top py-3 text-center text-muted small mt-auto">
+  <!-- HOST DETAILS & FLEET AUDIT MODAL -->
+  <div class="modal fade" id="hostDetailsModal" tabindex="-1" aria-labelledby="hostDetailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg" style="border-radius: 16px; overflow: hidden;">
+        <div class="modal-header py-3 px-4" style="background-color: var(--admin-wash); border-bottom: 1px solid var(--admin-border);">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-shield-check fs-5" style="color: var(--admin-accent);"></i>
+            <h5 class="modal-title fw-bold text-dark" id="hostDetailsModalLabel" style="font-size: 1.05rem;">
+              Host Partner &amp; Fleet KYC Audit
+            </h5>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <!-- Host Profile Header -->
+          <div class="d-flex align-items-center gap-3 mb-3 pb-3 border-bottom">
+            <img src="../images/avatars/default-user.svg" alt="Avatar" id="modalOwnerAvatar" class="rounded-circle border" width="56" height="56" style="object-fit: cover;">
+            <div>
+              <h5 class="fw-bold text-dark mb-0" id="modalOwnerName">Host Name</h5>
+              <div class="text-muted small">
+                Partner ID: <span class="font-monospace fw-semibold" id="modalOwnerId">usr-o01</span> • 
+                <span class="text-warning-emphasis fw-bold" id="modalOwnerRating">★ 4.9 Rating</span>
+              </div>
+              <div class="mt-1" id="modalOwnerStatus"></div>
+            </div>
+          </div>
+
+          <!-- Host Specs Grid -->
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <div class="p-2 border rounded-3 bg-light">
+                <span class="text-muted d-block" style="font-size: 0.72rem;">Email Address</span>
+                <span class="fw-semibold text-dark text-break" style="font-size: 0.82rem;" id="modalOwnerEmail">email@example.com</span>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-2 border rounded-3 bg-light">
+                <span class="text-muted d-block" style="font-size: 0.72rem;">Primary Mobile</span>
+                <span class="fw-semibold text-dark" style="font-size: 0.82rem;" id="modalOwnerPhone">9822012345</span>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-2 border rounded-3 bg-light">
+                <span class="text-muted d-block" style="font-size: 0.72rem;">Registered Workshop Hub</span>
+                <span class="fw-semibold text-dark" style="font-size: 0.82rem;" id="modalOwnerLocation">Kothrud, Pune</span>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-2 border rounded-3 bg-light">
+                <span class="text-muted d-block" style="font-size: 0.72rem;">Gross Settled Payouts</span>
+                <span class="fw-bold font-monospace text-success" style="font-size: 0.86rem;" id="modalOwnerEarnings">₹42,500</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Listed Fleet Vehicles -->
+          <div>
+            <h6 class="fw-bold mb-2 text-dark" style="font-size: 0.88rem;">Listed Two-Wheeler Fleet</h6>
+            <div id="modalOwnerFleetList">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer py-2 px-4 bg-light border-top">
+          <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WARM FOOTER (CLEAN & WITHOUT ACADEMIC REVIEW TEXT) -->
+  <footer class="admin-footer">
     <div class="container-fluid px-lg-4">
-      &copy; 2026 PedalPal Operations Control Platform. Academic College Project Review 1.
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 text-muted small">
+        <div>
+          &copy; 2026 PedalPal Operations Control Platform • Pune Region Two-Wheeler Network. All rights reserved.
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <span>Pune Central Dispatch Active</span>
+          <span>•</span>
+          <span>SuperAdmin Console v2.4</span>
+        </div>
+      </div>
     </div>
   </footer>
 
+  <!-- SCRIPTS -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/storage.js"></script>
@@ -97,7 +370,18 @@
   <script src="../js/app.js"></script>
   <script>
     $(document).ready(function () {
-      if (!PedalPalAuth.requireAuth(['admin'])) return;
+      // Auto-set demo SuperAdmin session if not already in admin session for seamless preview
+      const currentUser = PedalPalAuth.getCurrentUser();
+      if (!currentUser || currentUser.role !== 'admin') {
+        const adminUser = PedalPalStorage.getUsers().find(u => u.role === 'admin') || {
+          id: 'usr-admin-01',
+          name: 'Priya Deshmukh',
+          email: 'admin@pedalpal.in',
+          role: 'admin',
+          avatar: 'images/avatars/default-user.svg'
+        };
+        PedalPalStorage.setCurrentUser(adminUser);
+      }
       PedalPalAdmin.initOwners();
     });
   </script>
