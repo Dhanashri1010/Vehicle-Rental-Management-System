@@ -130,7 +130,7 @@ const Bikes = (function () {
     const categoryLabel = bike.category.toLowerCase().includes('scooter') ? 'Scooter' : 'Bike';
 
     return `
-      <div class="col-12 col-md-6 col-lg-4 mb-4">
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4">
         <div class="pedal-card bike-card">
           <!-- Motoshare Style Multi-Angle Carousel -->
           <div class="bike-card-img-wrap bike-card-carousel" data-bike-id="${bike.id}">
@@ -198,15 +198,15 @@ const Bikes = (function () {
             </div>
 
             <div class="d-flex gap-2 mt-2">
-              <a href="${prefix}bike-details.html?id=${bike.id}" class="btn btn-pedal-outline w-50 py-2">
+              <a href="${prefix}bike-details.html?id=${bike.id}" class="btn btn-sm btn-pedal-outline w-50 py-1" style="font-size: 0.82rem;">
                 <i class="bi bi-info-circle"></i> Details
               </a>
-              <a href="${prefix}booking.html?id=${bike.id}" class="btn btn-pedal-accent w-50 py-2 ${!bike.isAvailable ? 'disabled' : ''}">
+              <a href="${prefix}booking.html?id=${bike.id}" class="btn btn-sm btn-pedal-accent w-50 py-1 ${!bike.isAvailable ? 'disabled' : ''}" style="font-size: 0.82rem;">
                 <i class="bi bi-calendar-check"></i> Book Now
               </a>
             </div>
 
-            <button type="button" class="btn btn-sm btn-link text-muted mt-2 p-0 text-decoration-none btn-add-compare" data-id="${bike.id}">
+            <button type="button" class="btn btn-sm btn-link text-muted mt-1 p-0 text-decoration-none btn-add-compare" data-id="${bike.id}" style="font-size: 0.76rem;">
               <i class="bi bi-arrow-left-right"></i> Add to Compare
             </button>
           </div>

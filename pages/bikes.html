@@ -14,9 +14,20 @@
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/customer.css">
   <link rel="stylesheet" href="../css/home.css">
 </head>
 <body class="home-page">
+  <script>
+    (function () {
+      try {
+        var u = JSON.parse(localStorage.getItem('pedalpal_current_user') || 'null');
+        if (u && u.role === 'customer') {
+          document.body.className = 'bg-light customer-portal-view';
+        }
+      } catch (e) {}
+    })();
+  </script>
 
   <!-- NAVBAR -->
   <header class="site-header">

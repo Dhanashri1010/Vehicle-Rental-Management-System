@@ -12,250 +12,287 @@
   <link rel="stylesheet" href="../css/responsive.css">
   <link rel="stylesheet" href="../css/home.css">
 </head>
-<body class="home-page auth-page d-flex flex-column min-vh-100">
+<body class="home-page auth-page">
 
-  <!-- TOP BRAND STRIP -->
-  <header class="site-header">
-    <div class="container d-flex align-items-center justify-content-between py-2 flex-wrap gap-2">
-      <a href="../index.html" class="brand-wrapper">
-        <div class="brand-logo-circle">
-          <img src="../images/icons/brand-logo.png" alt="PedalPal Logo" width="36" height="36">
-        </div>
-        <div>
-          <div class="brand-name">
-            <span class="brand-pedal">Pedal</span><span class="brand-pal">Pal</span>
-          </div>
-          <div class="brand-tagline d-none d-sm-block">Two-Wheeler Rentals &bull; Pune</div>
-        </div>
+  <!-- TOP UTILITY BAR (BACK TO SIGN IN ON LEFT, LANGUAGE ON RIGHT) -->
+  <div class="auth-top-bar">
+    <div class="container d-flex justify-content-between align-items-center gap-2" style="max-width: 1340px;">
+      <a href="login.html" class="btn btn-sm btn-pedal-outline">
+        <i class="bi bi-arrow-left me-1"></i> Back to Sign In
       </a>
-      <div class="d-flex align-items-center gap-3">
-        <div class="lang-select-wrapper">
-          <select class="form-select form-select-sm lang-select-dropdown" id="langSelectDropdown" aria-label="Select Language">
-            <option value="en" selected>English</option>
-            <option value="mr">मराठी</option>
-          </select>
-        </div>
-        <a href="login.html" class="btn btn-sm btn-pedal-outline">
-          <i class="bi bi-box-arrow-in-right me-1"></i> Sign In
-        </a>
+      <div class="lang-select-wrapper">
+        <select class="form-select form-select-sm lang-select-dropdown" id="langSelectDropdown" aria-label="Select Language">
+          <option value="en" selected>English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="mr">मराठी</option>
+        </select>
       </div>
     </div>
-  </header>
+  </div>
 
-  <!-- REGISTER CONTAINER -->
-  <main class="flex-grow-1 d-flex align-items-center py-3 py-md-4 auth-main-wrap">
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-12 col-lg-11 col-xl-10" style="max-width: 940px;">
-          <div class="pedal-card auth-card p-4 p-md-4 shadow-sm">
-            
-            <div class="text-center mb-4">
-              <span class="badge badge-auth-portal mb-2 px-3 py-1 rounded-pill">JOIN PEDALPAL PUNE</span>
-              <h3 class="fw-bold mb-1 text-dark">Create Your Account</h3>
-              <p class="text-muted small mb-0">Rent scooters &amp; motorcycles or list your two-wheeler to start earning in Pune.</p>
+  <!-- REGISTER CONTAINER (SPLIT SCREEN) -->
+  <main class="auth-main-wrap">
+    <div class="container" style="max-width: 1340px;">
+      <div class="row align-items-center justify-content-between g-4">
+
+        <!-- LEFT VISUAL SHOWCASE COLUMN -->
+        <div class="col-12 col-lg-5 d-none d-lg-block">
+          <div class="auth-showcase-panel">
+            <!-- Brand Mark -->
+            <div class="d-inline-flex align-items-center gap-2 mb-3">
+              <img src="../images/icons/brand-logo.png" alt="PedalPal Logo" width="38" height="38">
+              <span class="fw-bold" style="font-size: 1.65rem; letter-spacing: -0.02em;">
+                <span class="brand-pedal text-dark">Pedal</span><span class="brand-pal text-terracotta">Pal</span>
+              </span>
+              <span class="badge badge-auth-portal px-2 py-1 rounded-pill ms-1">PUNE</span>
             </div>
 
-            <!-- SUCCESS CONFIRMATION BOX -->
-            <div id="registerSuccessBox" class="alert alert-success d-none text-center p-4 rounded-4 mb-4" role="alert">
-              <i class="bi bi-check-circle-fill text-success fs-1 d-block mb-2"></i>
-              <h4 class="fw-bold mb-1">Account Created Successfully!</h4>
-              <p class="text-muted small mb-3">Your account is ready. Redirecting you to sign in with your credentials...</p>
-              <a href="login.html" class="btn btn-auth-submit btn-sm px-4">Proceed to Login Now</a>
+            <h1 class="auth-showcase-title mb-2" style="font-size: clamp(1.75rem, 2.6vw, 2.3rem) !important;">
+              Create Your<br>
+              <span>PedalPal Account</span>
+            </h1>
+
+            <p class="auth-showcase-desc mb-3" style="font-size: 0.92rem !important;">
+              Join Pune's verified two-wheeler community to ride or earn.
+            </p>
+
+            <!-- Dynamic Vehicle Visual Frame (Reacts to Selected Role) -->
+            <div class="reg-visual-card mb-3">
+              <div class="reg-visual-img-wrap">
+                <img src="../images/bikes/honda-activa-6g-1.jpg" alt="Pune Two-Wheeler Showcase" id="regShowcaseImg">
+                <span class="reg-visual-badge" id="regShowcaseBadge">
+                  <i class="bi bi-lightning-charge-fill"></i>
+                  <span id="regShowcaseBadgeText">Scooters &amp; Bikes from ₹299/day</span>
+                </span>
+              </div>
+              <div class="d-flex justify-content-between align-items-center pt-2 px-1">
+                <div>
+                  <div class="fw-bold text-dark" style="font-size: 0.86rem;" id="regShowcaseCaption">Ready for Pune Daily Commutes</div>
+                  <div class="text-muted" style="font-size: 0.74rem;" id="regShowcaseSub">Kothrud • Baner • Hinjewadi • Viman Nagar</div>
+                </div>
+                <span class="badge badge-auth-portal px-2 py-1 rounded-pill" id="regShowcasePill">RIDER</span>
+              </div>
             </div>
 
-            <!-- GENERAL ALERT BOX -->
-            <div id="registerAlertBox" class="alert alert-danger d-none rounded-4 mb-4" role="alert"></div>
+            <!-- 3 Mini Pillars -->
+            <div class="reg-mini-pillars">
+              <div class="reg-mini-pillar">
+                <div class="reg-mini-pillar-icon"><i class="bi bi-calendar2-check"></i></div>
+                <div class="reg-mini-pillar-title">Book &amp; Rent Easily</div>
+              </div>
+              <div class="reg-mini-pillar">
+                <div class="reg-mini-pillar-icon"><i class="bi bi-shop"></i></div>
+                <div class="reg-mini-pillar-title">List Your Bike</div>
+              </div>
+              <div class="reg-mini-pillar">
+                <div class="reg-mini-pillar-icon"><i class="bi bi-shield-check"></i></div>
+                <div class="reg-mini-pillar-title">Safe &amp; Verified</div>
+              </div>
+            </div>
+          </div>
+        </div>
 
-            <!-- CONTINUE WITH GOOGLE -->
-            <div class="mb-3 text-center">
-              <button type="button" class="btn-social-auth shadow-sm py-2 mx-auto" id="btnGoogleRegister" style="max-width: 380px;">
-                <svg width="18" height="18" viewBox="0 0 18 18" class="me-1">
+        <!-- RIGHT REGISTRATION CARD COLUMN -->
+        <div class="col-12 col-lg-7 d-flex justify-content-center justify-content-lg-end">
+          <div class="register-card-wrap">
+            <div class="pedal-card auth-card register-card">
+
+              <div class="text-center mb-2">
+                <h5 class="fw-bold mb-0 text-dark" style="font-size: 1.24rem;">Create an Account</h5>
+                <p class="text-muted mb-0" style="font-size: 0.8rem;">Get started with PedalPal in just a minute.</p>
+              </div>
+
+              <!-- SUCCESS CONFIRMATION BOX -->
+              <div id="registerSuccessBox" class="alert alert-success d-none text-center p-3 rounded-4 mb-2" role="alert">
+                <i class="bi bi-check-circle-fill text-success fs-2 d-block mb-1"></i>
+                <h5 class="fw-bold mb-1">Account Created Successfully!</h5>
+                <p class="text-muted small mb-2">Your account is ready. Redirecting you to sign in...</p>
+                <a href="login.html" class="btn btn-auth-submit btn-sm px-4">Proceed to Login Now</a>
+              </div>
+
+              <!-- GENERAL ALERT BOX -->
+              <div id="registerAlertBox" class="alert alert-danger d-none rounded-3 py-1 px-2 small mb-2" role="alert"></div>
+
+              <form id="registerForm" novalidate>
+                <!-- ROLE SELECTION -->
+                <div class="mb-2">
+                  <div class="row g-2">
+                    <div class="col-12 col-sm-6">
+                      <input type="radio" class="btn-check" name="userRole" id="roleCustomer" value="customer" checked>
+                      <label class="role-option-label" for="roleCustomer">
+                        <div class="d-flex align-items-center gap-2">
+                          <div class="role-option-icon">
+                            <i class="bi bi-bicycle"></i>
+                          </div>
+                          <div class="flex-grow-1">
+                            <strong class="d-block text-dark fw-bold mb-0" style="font-size: 0.86rem;">Rent a Two-Wheeler</strong>
+                            <small class="text-muted" style="font-size: 0.72rem;">Customer Account (Rider)</small>
+                          </div>
+                        </div>
+                      </label>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                      <input type="radio" class="btn-check" name="userRole" id="roleOwner" value="owner">
+                      <label class="role-option-label" for="roleOwner">
+                        <div class="d-flex align-items-center gap-2">
+                          <div class="role-option-icon">
+                            <i class="bi bi-shop"></i>
+                          </div>
+                          <div class="flex-grow-1">
+                            <strong class="d-block text-dark fw-bold mb-0" style="font-size: 0.86rem;">Host / List Bikes</strong>
+                            <small class="text-muted" style="font-size: 0.72rem;">Owner Account (Earn Income)</small>
+                          </div>
+                        </div>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- USER DETAILS -->
+                <div class="row g-2">
+                  <div class="col-12 col-md-6">
+                    <label class="form-label fw-bold text-muted" for="regFullName">
+                      <i class="bi bi-person-fill text-terracotta me-1"></i> Full Legal Name *
+                    </label>
+                    <input type="text" class="form-control form-control-warm" id="regFullName" required>
+                    <div class="invalid-feedback">Please enter your full legal name.</div>
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <label class="form-label fw-bold text-muted" for="regEmail">
+                      <i class="bi bi-envelope-fill text-terracotta me-1"></i> Email Address *
+                    </label>
+                    <input type="email" class="form-control form-control-warm" id="regEmail" required>
+                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <label class="form-label fw-bold text-muted" for="regPhone">
+                      <i class="bi bi-telephone-fill text-terracotta me-1"></i> Mobile Number (10 Digits) *
+                    </label>
+                    <div class="input-group auth-input-group has-validation">
+                      <span class="input-group-text" style="font-size: 0.82rem; font-weight: 700;">+91</span>
+                      <input type="tel" class="form-control" id="regPhone" maxlength="10" required>
+                      <div class="invalid-feedback">Please enter a valid 10-digit Indian mobile number.</div>
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <label class="form-label fw-bold text-muted" for="regArea">
+                      <i class="bi bi-geo-alt-fill text-terracotta me-1"></i> Pune Locality / Area *
+                    </label>
+                    <select class="form-select form-select-warm" id="regArea" required>
+                      <option value="Kothrud" selected>Kothrud</option>
+                      <option value="Baner">Baner</option>
+                      <option value="Hinjewadi">Hinjewadi</option>
+                      <option value="Viman Nagar">Viman Nagar</option>
+                      <option value="Wakad">Wakad</option>
+                      <option value="Deccan Gymkhana">Deccan Gymkhana</option>
+                      <option value="Aundh">Aundh</option>
+                      <option value="Hadapsar">Hadapsar</option>
+                      <option value="Kalyani Nagar">Kalyani Nagar</option>
+                      <option value="Shivajinagar">Shivajinagar</option>
+                    </select>
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <label class="form-label fw-bold text-muted" for="regAddress">
+                      <i class="bi bi-house-door-fill text-terracotta me-1"></i> House / Street Address *
+                    </label>
+                    <input type="text" class="form-control form-control-warm" id="regAddress" required>
+                    <div class="invalid-feedback">Please enter your street address.</div>
+                  </div>
+
+                  <div class="col-6 col-md-3">
+                    <label class="form-label fw-bold text-muted" for="regCity">City</label>
+                    <input type="text" class="form-control form-control-warm fw-bold" id="regCity" value="Pune" readonly style="background-color: var(--home-bg-warm) !important;">
+                  </div>
+
+                  <div class="col-6 col-md-3">
+                    <label class="form-label fw-bold text-muted" for="regPincode">Pincode *</label>
+                    <input type="text" class="form-control form-control-warm" id="regPincode" maxlength="6" value="411038" required>
+                    <div class="invalid-feedback">Valid PIN required.</div>
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <label class="form-label fw-bold text-muted" for="regPassword">
+                      <i class="bi bi-lock-fill text-terracotta me-1"></i> Password (Min 8 Chars) *
+                    </label>
+                    <input type="password" class="form-control form-control-warm" id="regPassword" required>
+                    <div class="invalid-feedback">Password must be at least 8 characters long.</div>
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <label class="form-label fw-bold text-muted" for="regConfirmPassword">
+                      <i class="bi bi-shield-check text-terracotta me-1"></i> Confirm Password *
+                    </label>
+                    <input type="password" class="form-control form-control-warm" id="regConfirmPassword" required>
+                    <div class="invalid-feedback">Passwords do not match.</div>
+                  </div>
+                </div>
+
+                <!-- OWNER SPECIFIC DECLARATION -->
+                <div id="ownerSpecificSection" class="mt-2 px-2 py-1 rounded-3 border d-none" style="background: var(--home-bg-warm); border-color: var(--home-border) !important;">
+                  <div class="form-check mb-0 d-flex align-items-center gap-2">
+                    <input type="checkbox" class="form-check-input my-0 flex-shrink-0" id="ownerDeclarationCheck">
+                    <label class="form-check-label text-muted" for="ownerDeclarationCheck" style="font-size: 0.71rem; line-height: 1.3;">
+                      <strong class="text-terracotta">Owner Declaration:</strong> I confirm my listed two-wheelers have valid MH RTO registration, PUC &amp; insurance.
+                    </label>
+                  </div>
+                </div>
+
+                <!-- CUSTOMER SPECIFIC TERMS -->
+                <div id="customerSpecificSection" class="mt-2 px-2 py-1 rounded-3 border border-transparent">
+                  <div class="form-check mb-0 d-flex align-items-center gap-2">
+                    <input type="checkbox" class="form-check-input my-0 flex-shrink-0" id="customerTermsCheck" required checked>
+                    <label class="form-check-label text-muted" for="customerTermsCheck" style="font-size: 0.71rem; line-height: 1.3;">
+                      I agree to the <a href="#" class="auth-warm-link">Terms of Rental Service</a> and hold a valid Indian Driving Licence (MCWG/LMV).
+                    </label>
+                  </div>
+                </div>
+
+                <div class="mt-2">
+                  <button type="submit" class="btn btn-auth-submit" id="btnSubmitRegister">
+                    <i class="bi bi-person-check-fill me-1"></i> Complete Free Registration
+                  </button>
+                </div>
+              </form>
+
+              <!-- OR SOCIAL DIVIDER -->
+              <div class="d-flex align-items-center my-1">
+                <hr class="flex-grow-1 my-0" style="border-color: #ede3d7;">
+                <span class="px-3 text-muted" style="font-size: 0.72rem;">or</span>
+                <hr class="flex-grow-1 my-0" style="border-color: #ede3d7;">
+              </div>
+
+              <!-- CONTINUE WITH GOOGLE -->
+              <button type="button" class="btn-social-auth mb-1" id="btnGoogleRegister">
+                <svg width="16" height="16" viewBox="0 0 18 18" class="me-2">
                   <path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.616z"/>
                   <path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z"/>
                   <path fill="#FBBC05" d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707s.102-1.167.282-1.707V4.961H.957C.347 6.175 0 7.55 0 9s.347 2.825.957 4.039l3.007-2.332z"/>
                   <path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.961L3.964 7.293C4.672 5.166 6.656 3.58 9 3.58z"/>
                 </svg>
-                <span class="small fw-semibold">Continue with Google</span>
+                <span>Continue with Google</span>
               </button>
+
+              <p class="text-center text-muted mb-0" style="font-size: 0.8rem;">
+                Already have an account? 
+                <a href="login.html" class="auth-warm-link">Sign In</a>
+              </p>
+
             </div>
-
-            <div class="d-flex align-items-center my-3 mx-auto" style="max-width: 480px;">
-              <hr class="flex-grow-1 my-0" style="border-color: #ede3d7;">
-              <span class="px-3 text-muted small" style="font-size: 0.8rem;">or register with details</span>
-              <hr class="flex-grow-1 my-0" style="border-color: #ede3d7;">
-            </div>
-
-            <form id="registerForm" novalidate>
-              <!-- ROLE SELECTION -->
-              <div class="mb-4">
-                <label class="form-label fw-bold text-dark fs-6 mb-2">I want to:</label>
-                <div class="row g-3">
-                  <div class="col-12 col-md-6">
-                    <input type="radio" class="btn-check" name="userRole" id="roleCustomer" value="customer" checked>
-                    <label class="role-option-label" for="roleCustomer">
-                      <div class="d-flex align-items-center gap-3">
-                        <div class="role-option-icon">
-                          <i class="bi bi-bicycle"></i>
-                        </div>
-                        <div class="flex-grow-1">
-                          <strong class="d-block text-dark fw-bold mb-0" style="font-size: 0.95rem;">Rent a Two-Wheeler</strong>
-                          <small class="text-muted" style="font-size: 0.78rem;">Customer Account (Pune Rider)</small>
-                        </div>
-                      </div>
-                    </label>
-                  </div>
-                  <div class="col-12 col-md-6">
-                    <input type="radio" class="btn-check" name="userRole" id="roleOwner" value="owner">
-                    <label class="role-option-label" for="roleOwner">
-                      <div class="d-flex align-items-center gap-3">
-                        <div class="role-option-icon">
-                          <i class="bi bi-shop"></i>
-                        </div>
-                        <div class="flex-grow-1">
-                          <strong class="d-block text-dark fw-bold mb-0" style="font-size: 0.95rem;">Host / List Bikes</strong>
-                          <small class="text-muted" style="font-size: 0.78rem;">Owner Account (Earn Rental Income)</small>
-                        </div>
-                      </div>
-                    </label>
-                  </div>
-                </div>
-              </div>
-
-              <!-- USER DETAILS -->
-              <div class="row g-3">
-                <div class="col-12 col-md-6">
-                  <label class="form-label fw-bold small text-muted" for="regFullName">
-                    <i class="bi bi-person-fill text-terracotta me-1"></i> Full Legal Name *
-                  </label>
-                  <input type="text" class="form-control form-control-warm" id="regFullName" required>
-                  <div class="invalid-feedback">Please enter your full legal name.</div>
-                </div>
-
-                <div class="col-12 col-md-6">
-                  <label class="form-label fw-bold small text-muted" for="regEmail">
-                    <i class="bi bi-envelope-fill text-terracotta me-1"></i> Email Address *
-                  </label>
-                  <input type="email" class="form-control form-control-warm" id="regEmail" required>
-                  <div class="invalid-feedback">Please enter a valid email address.</div>
-                </div>
-
-                <div class="col-12 col-md-6">
-                  <label class="form-label fw-bold small text-muted" for="regPhone">
-                    <i class="bi bi-telephone-fill text-terracotta me-1"></i> Mobile Number (10 Digits) *
-                  </label>
-                  <div class="input-group auth-input-group has-validation">
-                    <span class="input-group-text">+91</span>
-                    <input type="tel" class="form-control" id="regPhone" maxlength="10" required>
-                    <div class="invalid-feedback">Please enter a valid 10-digit Indian mobile number.</div>
-                  </div>
-                </div>
-
-                <div class="col-12 col-md-6">
-                  <label class="form-label fw-bold small text-muted" for="regArea">
-                    <i class="bi bi-geo-alt-fill text-terracotta me-1"></i> Pune Locality / Area *
-                  </label>
-                  <select class="form-select form-select-warm" id="regArea" required>
-                    <option value="Kothrud" selected>Kothrud</option>
-                    <option value="Baner">Baner</option>
-                    <option value="Hinjewadi">Hinjewadi</option>
-                    <option value="Viman Nagar">Viman Nagar</option>
-                    <option value="Wakad">Wakad</option>
-                    <option value="Deccan Gymkhana">Deccan Gymkhana</option>
-                    <option value="Aundh">Aundh</option>
-                    <option value="Hadapsar">Hadapsar</option>
-                    <option value="Kalyani Nagar">Kalyani Nagar</option>
-                    <option value="Shivajinagar">Shivajinagar</option>
-                  </select>
-                </div>
-
-                <div class="col-12 col-md-8">
-                  <label class="form-label fw-bold small text-muted" for="regAddress">
-                    <i class="bi bi-house-door-fill text-terracotta me-1"></i> House / Street Address *
-                  </label>
-                  <input type="text" class="form-control form-control-warm" id="regAddress" required>
-                  <div class="invalid-feedback">Please enter your street address.</div>
-                </div>
-
-                <div class="col-6 col-md-2">
-                  <label class="form-label fw-bold small text-muted" for="regCity">City</label>
-                  <input type="text" class="form-control form-control-warm fw-bold" id="regCity" value="Pune" readonly style="background-color: var(--home-bg-warm) !important;">
-                </div>
-
-                <div class="col-6 col-md-2">
-                  <label class="form-label fw-bold small text-muted" for="regPincode">Pincode *</label>
-                  <input type="text" class="form-control form-control-warm" id="regPincode" maxlength="6" value="411038" required>
-                  <div class="invalid-feedback">Valid PIN required.</div>
-                </div>
-
-                <div class="col-12 col-md-6">
-                  <label class="form-label fw-bold small text-muted" for="regPassword">
-                    <i class="bi bi-lock-fill text-terracotta me-1"></i> Password (Min 8 Characters) *
-                  </label>
-                  <input type="password" class="form-control form-control-warm" id="regPassword" required>
-                  <div class="invalid-feedback">Password must be at least 8 characters long.</div>
-                </div>
-
-                <div class="col-12 col-md-6">
-                  <label class="form-label fw-bold small text-muted" for="regConfirmPassword">
-                    <i class="bi bi-shield-check text-terracotta me-1"></i> Confirm Password *
-                  </label>
-                  <input type="password" class="form-control form-control-warm" id="regConfirmPassword" required>
-                  <div class="invalid-feedback">Passwords do not match.</div>
-                </div>
-              </div>
-
-              <!-- OWNER SPECIFIC DECLARATION -->
-              <div id="ownerSpecificSection" class="mt-4 p-3 rounded-4 border d-none" style="background: var(--home-bg-warm); border-color: var(--home-border) !important;">
-                <h6 class="fw-bold text-terracotta mb-2"><i class="bi bi-patch-check-fill me-2"></i>Bike Owner Partner Declaration</h6>
-                <div class="form-check">
-                  <input type="checkbox" class="form-check-input" id="ownerDeclarationCheck">
-                  <label class="form-check-label small text-muted" for="ownerDeclarationCheck">
-                    I declare that I am the legal owner or authorized custodian of two-wheelers I list on PedalPal. I confirm the vehicles possess valid RTO registration (MH), PUC certification, and comprehensive insurance.
-                  </label>
-                </div>
-              </div>
-
-              <!-- CUSTOMER SPECIFIC TERMS -->
-              <div id="customerSpecificSection" class="mt-4">
-                <div class="form-check">
-                  <input type="checkbox" class="form-check-input" id="customerTermsCheck" required checked>
-                  <label class="form-check-label small text-muted" for="customerTermsCheck">
-                    I agree to the <a href="#" class="auth-warm-link">Terms of Rental Service</a> and confirm I will provide a valid Indian Driving Licence (MCWG/LMV) before vehicle handover.
-                  </label>
-                </div>
-              </div>
-
-              <div class="mt-4 text-center">
-                <button type="submit" class="btn btn-auth-submit mx-auto" id="btnSubmitRegister" style="max-width: 440px;">
-                  <i class="bi bi-person-check-fill me-1"></i> Complete Free Registration
-                </button>
-              </div>
-            </form>
-
-            <p class="text-center text-muted small mt-4 mb-0">
-              Already registered on PedalPal? 
-              <a href="login.html" class="auth-warm-link">Sign In Here</a>
-            </p>
           </div>
-
-          <!-- TRUST BADGE FOOTNOTE -->
-          <div class="d-flex justify-content-center align-items-center gap-3 mt-3 text-muted small flex-wrap">
-            <span><i class="bi bi-shield-check text-terracotta me-1"></i>100% Refundable Deposit</span>
-            <span>&bull;</span>
-            <span><i class="bi bi-geo-alt text-terracotta me-1"></i>Pune City Hubs</span>
-            <span>&bull;</span>
-            <span><i class="bi bi-headset text-terracotta me-1"></i>24/7 Roadside Assistance</span>
-          </div>
-
         </div>
+
       </div>
     </div>
   </main>
 
   <!-- FOOTER -->
-  <footer class="site-footer mt-auto">
-    <div class="container text-center">
-      &copy; 2026 PedalPal &bull; Pune Region Two-Wheeler Rental Platform. All rights reserved.
+  <footer class="site-footer text-center" style="font-size: 0.72rem; background: #231b18; color: #b5a79f;">
+    <div class="container">
+      &copy; 2026 PedalPal &bull; Pune Region Two-Wheeler Rentals &bull; All rights reserved.
     </div>
   </footer>
 
@@ -280,17 +317,27 @@
         $('#roleOwner').prop('checked', true).trigger('change');
       }
 
-      // Toggle conditional fields based on role selection
+      // Toggle conditional fields & left visual showcase based on role selection
       $('input[name="userRole"]').on('change', function () {
         const role = $(this).val();
         if (role === 'owner') {
           $('#ownerSpecificSection').removeClass('d-none');
           $('#customerSpecificSection').addClass('d-none');
           $('#btnSubmitRegister').html('<i class="bi bi-shop me-1"></i> Register as Bike Owner');
+          $('#regShowcaseImg').attr('src', '../images/bikes/re-classic-350-1.jpg');
+          $('#regShowcaseBadgeText').text('Hosts earn up to ₹15,000/month');
+          $('#regShowcaseCaption').text('Turn Idle Two-Wheelers Into Income');
+          $('#regShowcaseSub').text('Verified Riders • Automated Payouts • Pune');
+          $('#regShowcasePill').text('HOST');
         } else {
           $('#ownerSpecificSection').addClass('d-none');
           $('#customerSpecificSection').removeClass('d-none');
           $('#btnSubmitRegister').html('<i class="bi bi-person-check-fill me-1"></i> Complete Free Registration');
+          $('#regShowcaseImg').attr('src', '../images/bikes/honda-activa-6g-1.jpg');
+          $('#regShowcaseBadgeText').text('Scooters & Bikes from ₹299/day');
+          $('#regShowcaseCaption').text('Ready for Pune Daily Commutes');
+          $('#regShowcaseSub').text('Kothrud • Baner • Hinjewadi • Viman Nagar');
+          $('#regShowcasePill').text('RIDER');
         }
       });
 

@@ -118,6 +118,11 @@ function setupNavbar() {
       const path = window.location.pathname;
       if (user.role === 'customer') {
         const isCustomerHome = path.endsWith('customer-dashboard.html');
+        if (document.body.classList.contains('home-page') || path.endsWith('bikes.html') || path.endsWith('compare.html') || path.endsWith('bike-details.html')) {
+          document.body.classList.remove('home-page');
+          document.body.classList.add('bg-light', 'customer-portal-view');
+          $('.brand-tagline').html('Customer Portal &bull; Pune');
+        }
         $navLinks.html(`
           <a href="${prefix}customer-dashboard.html" class="nav-menu-link ${isCustomerHome ? 'active' : ''}">Home</a>
           <a href="${prefix}bikes.html" class="nav-menu-link ${path.endsWith('bikes.html') ? 'active' : ''}">Explore Bikes</a>

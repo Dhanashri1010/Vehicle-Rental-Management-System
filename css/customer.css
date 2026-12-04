@@ -196,3 +196,206 @@ body {
   color: var(--primary-teal);
   flex-shrink: 0;
 }
+
+/* =====================================================================
+   CUSTOMER PORTAL VIEW FOR EXPLORE BIKES & COMPARE (EMERALD TEAL)
+   ===================================================================== */
+body.customer-portal-view {
+  background-color: #f8fafc !important;
+  color: var(--dark-navy) !important;
+}
+
+.customer-portal-view .site-header {
+  position: static !important;
+  top: auto !important;
+}
+
+.customer-portal-view .brand-wrapper .brand-pal {
+  color: var(--primary-teal) !important;
+}
+
+.customer-portal-view .nav-menu-link.active {
+  color: var(--primary-teal) !important;
+  background-color: rgba(13, 148, 136, 0.1) !important;
+}
+
+.customer-portal-view .text-terracotta {
+  color: var(--primary-teal) !important;
+}
+
+.customer-portal-view .btn-pedal-accent {
+  background: linear-gradient(135deg, #14b8a6 0%, var(--primary-teal) 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 4px 14px rgba(13, 148, 136, 0.25) !important;
+}
+
+.customer-portal-view .btn-pedal-accent:hover {
+  background: linear-gradient(135deg, var(--primary-teal) 0%, #0f766e 100%) !important;
+  color: #ffffff !important;
+}
+
+.customer-portal-view .filter-pill.active {
+  background: var(--primary-teal) !important;
+  border-color: var(--primary-teal) !important;
+  color: #ffffff !important;
+}
+
+.customer-portal-view .filter-pill:hover:not(.active) {
+  border-color: var(--primary-teal) !important;
+  color: var(--primary-teal) !important;
+  background: #f0fdfa !important;
+}
+
+.customer-portal-view #priceRangeInput {
+  accent-color: var(--primary-teal);
+}
+
+.customer-portal-view .bike-card {
+  border: 1.5px solid #e2e8f0 !important;
+  border-radius: 18px !important;
+  background: #ffffff !important;
+}
+
+.customer-portal-view .bike-card:hover {
+  border-color: var(--primary-teal) !important;
+  box-shadow: 0 12px 28px -6px rgba(13, 148, 136, 0.14) !important;
+}
+
+.customer-portal-view .bike-card-img-wrap {
+  background-color: #f8fafc !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+}
+
+.customer-portal-view .price-box-compact {
+  background: #f0fdfa !important;
+  border-color: rgba(13, 148, 136, 0.2) !important;
+}
+
+.customer-portal-view .bike-card .price-val {
+  color: var(--primary-teal) !important;
+}
+
+/* Compact Compare Table in Customer Portal Teal */
+.customer-portal-view .compare-table-wrap {
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 20px;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.customer-portal-view .compare-table-wrap.compare-cols-2 {
+  max-width: 840px;
+}
+
+.customer-portal-view .compare-matrix-table {
+  margin-bottom: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  width: 100%;
+}
+
+.customer-portal-view .compare-matrix-table th,
+.customer-portal-view .compare-matrix-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #f1f5f9;
+  border-right: 1px solid #f1f5f9;
+  vertical-align: middle;
+  font-size: 0.85rem;
+}
+
+.customer-portal-view .compare-matrix-table th:last-child,
+.customer-portal-view .compare-matrix-table td:last-child {
+  border-right: none;
+}
+
+.customer-portal-view .compare-matrix-table tr:last-child th,
+.customer-portal-view .compare-matrix-table tr:last-child td {
+  border-bottom: none;
+}
+
+.customer-portal-view .compare-label-col {
+  width: 165px;
+  min-width: 140px;
+  background-color: #f8fafc !important;
+  color: #475569 !important;
+  font-weight: 700 !important;
+  font-size: 0.82rem !important;
+  border-right: 2px solid #e2e8f0 !important;
+}
+
+.customer-portal-view th.compare-label-col {
+  text-align: center !important;
+}
+
+.customer-portal-view .compare-bike-col-head {
+  background-color: #ffffff !important;
+  vertical-align: top !important;
+  padding: 10px 10px 8px !important;
+}
+
+.customer-portal-view .compare-bike-summary-card {
+  position: relative;
+  text-align: center;
+  padding: 2px 4px;
+}
+
+.customer-portal-view .compare-bike-thumb-box {
+  height: 80px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 4px 8px;
+  margin-bottom: 6px;
+  overflow: hidden;
+}
+
+.customer-portal-view .compare-bike-thumb-img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.customer-portal-view .compare-price-pill-row {
+  background: #f0fdfa;
+  border: 1px solid rgba(13, 148, 136, 0.2);
+  border-radius: 8px;
+  padding: 3px 6px;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+}
+
+.customer-portal-view .btn-remove-compare {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  border: 1px solid #fee2e2;
+  color: #ef4444;
+  background: #ffffff;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  z-index: 5;
+}
+
+.customer-portal-view .compare-matrix-table tbody tr:hover,
+.customer-portal-view .compare-matrix-table tbody tr:hover td,
+.customer-portal-view .compare-matrix-table tbody tr:hover th {
+  background-color: transparent !important;
+}

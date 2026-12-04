@@ -29,128 +29,193 @@
     </div>
   </div>
 
-  <!-- LOGIN CONTAINER -->
+  <!-- LOGIN CONTAINER (SPLIT SCREEN) -->
   <main class="auth-main-wrap">
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-12 col-sm-11 col-md-8 col-lg-6 col-xl-5" style="max-width: 520px;">
-          <div class="pedal-card auth-card">
-            
-            <!-- CARD HEADER (COMPACT) -->
-            <div class="text-center mb-1">
-              <div class="d-inline-flex align-items-center gap-1 mb-0.5">
-                <img src="../images/icons/brand-logo.png" alt="PedalPal Logo" width="22" height="22">
-                <span class="fw-bold" style="font-size: 1.15rem;"><span class="brand-pedal text-dark">Pedal</span><span class="brand-pal text-terracotta">Pal</span></span>
-                <span class="badge badge-auth-portal px-1.5 py-0.5 rounded-pill ms-1">PUNE</span>
-              </div>
-              <h6 class="fw-bold mb-0 text-dark" id="loginHeading" style="font-size: 1rem;">Customer Sign In</h6>
-              <p class="text-muted small mb-0" id="loginSubheading" style="font-size: 0.74rem;">Sign in to rent verified two-wheelers in Pune</p>
+    <div class="container" style="max-width: 1200px;">
+      <div class="row align-items-center justify-content-between g-4">
+
+        <!-- LEFT SHOWCASE COLUMN (ORIGINAL PEDALPAL PUNE DESIGN) -->
+        <div class="col-12 col-lg-6 d-none d-lg-block">
+          <div class="auth-showcase-panel">
+            <!-- Brand Mark -->
+            <div class="d-inline-flex align-items-center gap-2 mb-3">
+              <img src="../images/icons/brand-logo.png" alt="PedalPal Logo" width="38" height="38">
+              <span class="fw-bold" style="font-size: 1.65rem; letter-spacing: -0.02em;">
+                <span class="brand-pedal text-dark">Pedal</span><span class="brand-pal text-terracotta">Pal</span>
+              </span>
+              <span class="badge badge-auth-portal px-2 py-1 rounded-pill ms-1">PUNE</span>
             </div>
 
-            <!-- ROLE SELECTOR TABS (COMPACT) -->
-            <div class="auth-role-tabs mb-2">
-              <button type="button" class="auth-role-tab active" data-role="customer" id="tabCustomer">
-                <i class="bi bi-person-fill me-1"></i> Customer Login
-              </button>
-              <button type="button" class="auth-role-tab" data-role="owner" id="tabOwner">
-                <i class="bi bi-shop me-1"></i> Bike Owner Login
-              </button>
+            <div class="mb-3">
+              <span class="auth-showcase-eyebrow">
+                <i class="bi bi-geo-alt-fill"></i> Pune's Peer-to-Peer Two-Wheeler Network
+              </span>
             </div>
 
-            <!-- REGISTRATION SUCCESS NOTICE -->
-            <div id="loginSuccessBanner" class="alert alert-success d-none mb-1.5 py-1 px-2 rounded-3 small" role="alert" style="font-size: 0.75rem;">
-              <i class="bi bi-check-circle-fill me-1"></i><strong>Account created!</strong> Please sign in.
-            </div>
+            <h1 class="auth-showcase-title mb-3">
+              Ride Pune <span>Your Way.</span><br>
+              Rent or Host in Minutes.
+            </h1>
 
-            <!-- REDIRECT NOTICE -->
-            <div id="loginRedirectNotice" class="alert alert-info d-none mb-1.5 py-1 px-2 rounded-3 small" role="alert" style="font-size: 0.75rem;">
-              <i class="bi bi-info-circle-fill me-1"></i>Sign in or register to complete booking.
-            </div>
+            <p class="auth-showcase-desc mb-4">
+              Book verified scooters, EVs &amp; motorcycles across Pune hubs with transparent daily tariffs—or list your two-wheeler to earn steady monthly income.
+            </p>
 
-            <!-- ERROR ALERT BOX -->
-            <div id="loginAlertBox" class="alert alert-danger d-none py-1 px-2 rounded-3 small mb-1.5" role="alert" style="font-size: 0.75rem;"></div>
-
-            <form id="loginForm" novalidate>
-              <div class="mb-1.5">
-                <label class="form-label fw-bold text-muted mb-0" for="loginIdentifier" style="font-size: 0.72rem;">
-                  <i class="bi bi-envelope-fill text-terracotta me-1"></i> Email Address or Mobile Number
-                </label>
-                <div class="input-group auth-input-group">
-                  <span class="input-group-text"><i class="bi bi-person"></i></span>
-                  <input type="text" class="form-control" id="loginIdentifier" required autofocus>
-                </div>
+            <!-- 3 Feature Highlights -->
+            <div class="auth-feature-grid mb-4">
+              <div class="auth-feature-tile">
+                <div class="auth-feature-icon"><i class="bi bi-calendar2-check"></i></div>
+                <div class="auth-feature-title">Instant Booking</div>
+                <div class="auth-feature-sub">Reserve hourly or daily across 8+ hubs</div>
               </div>
-
-              <div class="mb-1.5">
-                <label class="form-label fw-bold text-muted mb-0" for="loginPassword" style="font-size: 0.72rem;">
-                  <i class="bi bi-lock-fill text-terracotta me-1"></i> Password
-                </label>
-                <div class="input-group auth-input-group">
-                  <span class="input-group-text"><i class="bi bi-shield-lock"></i></span>
-                  <input type="password" class="form-control" id="loginPassword" required>
-                  <button class="btn btn-auth-addon" type="button" id="togglePasswordBtn" title="Show or hide password">
-                    <i class="bi bi-eye"></i>
-                  </button>
-                </div>
+              <div class="auth-feature-tile">
+                <div class="auth-feature-icon"><i class="bi bi-shield-check"></i></div>
+                <div class="auth-feature-title">Verified Fleet</div>
+                <div class="auth-feature-sub">RC, insurance &amp; PUC checked bikes</div>
               </div>
-
-              <!-- REMEMBER ME + FORGOT PASSWORD IN ONE COMPACT ROW -->
-              <div class="d-flex justify-content-between align-items-center mb-1.5 pt-0.5">
-                <div class="form-check mb-0 d-flex align-items-center gap-1">
-                  <input type="checkbox" class="form-check-input my-0" id="rememberMe" checked style="width: 13px; height: 13px;">
-                  <label class="form-check-label text-muted" for="rememberMe" style="font-size: 0.72rem;">Remember me</label>
-                </div>
-                <a href="#" class="auth-warm-link" id="btnForgotPassword" style="font-size: 0.72rem;">Forgot Password?</a>
-              </div>
-
-              <!-- LOG IN BUTTON -->
-              <button type="submit" class="btn btn-auth-submit mb-1" id="btnSubmitLogin">
-                <i class="bi bi-box-arrow-in-right me-1"></i> Sign In to PedalPal
-              </button>
-
-              <!-- BELOW LOGIN BUTTON: NEW USER LINK -->
-              <p class="text-center text-muted mb-1" style="font-size: 0.74rem;">
-                New user? 
-                <a href="register.html" class="auth-warm-link">Create an Account &rarr;</a>
-              </p>
-
-              <!-- OR SOCIAL DIVIDER -->
-              <div class="d-flex align-items-center my-1">
-                <hr class="flex-grow-1 my-0" style="border-color: #ede3d7;">
-                <span class="px-2 text-muted" style="font-size: 0.68rem;">or continue with</span>
-                <hr class="flex-grow-1 my-0" style="border-color: #ede3d7;">
-              </div>
-
-              <!-- CONTINUE WITH GOOGLE -->
-              <button type="button" class="btn-social-auth mb-1.5" id="btnGoogleAuth">
-                <svg width="15" height="15" viewBox="0 0 18 18" class="me-1.5">
-                  <path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.616z"/>
-                  <path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z"/>
-                  <path fill="#FBBC05" d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707s.102-1.167.282-1.707V4.961H.957C.347 6.175 0 7.55 0 9s.347 2.825.957 4.039l3.007-2.332z"/>
-                  <path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.961L3.964 7.293C4.672 5.166 6.656 3.58 9 3.58z"/>
-                </svg>
-                <span>Continue with Google</span>
-              </button>
-            </form>
-
-            <!-- 1-CLICK DEMO FILL (SELF-CONTAINED MODULE: SAFE TO REMOVE IN PRODUCTION) -->
-            <div id="demoReviewQuickLogin" class="pt-1.5 border-top" style="border-color: #ede3d7 !important;">
-              <div class="d-flex align-items-center justify-content-between">
-                <span class="text-muted fw-bold" style="font-size: 0.68rem;"><i class="bi bi-lightning-charge-fill text-warning me-1"></i>Demo 1-Click:</span>
-                <div class="d-flex gap-2">
-                  <button type="button" class="btn btn-sm demo-btn-customer demo-quick-login-btn py-0 px-2" data-role="customer" style="font-size: 0.70rem; height: 24px; line-height: 22px;">
-                    <i class="bi bi-person-fill text-terracotta me-1"></i>Rider: Rahul
-                  </button>
-                  <button type="button" class="btn btn-sm demo-btn-owner demo-quick-login-btn py-0 px-2" data-role="owner" style="font-size: 0.70rem; height: 24px; line-height: 22px;">
-                    <i class="bi bi-shop text-terracotta me-1"></i>Host: Suresh
-                  </button>
-                </div>
+              <div class="auth-feature-tile">
+                <div class="auth-feature-icon"><i class="bi bi-wallet2"></i></div>
+                <div class="auth-feature-title">Clear Pricing</div>
+                <div class="auth-feature-sub">No hidden fees &amp; instant deposit tracking</div>
               </div>
             </div>
 
+            <!-- Pune Network Snapshot -->
+            <div class="auth-hub-strip">
+              <div class="auth-stat-item">
+                <span class="auth-stat-value">20+</span>
+                <span class="auth-stat-label">Verified Bikes</span>
+              </div>
+              <div class="auth-stat-divider"></div>
+              <div class="auth-stat-item">
+                <span class="auth-stat-value">8 Hubs</span>
+                <span class="auth-stat-label">Kothrud to Viman Nagar</span>
+              </div>
+              <div class="auth-stat-divider"></div>
+              <div class="auth-stat-item">
+                <span class="auth-stat-value">4.9 ★</span>
+                <span class="auth-stat-label">Pune Rider Rating</span>
+              </div>
+            </div>
           </div>
-
         </div>
+
+        <!-- RIGHT LOGIN CARD COLUMN -->
+        <div class="col-12 col-lg-6 d-flex justify-content-center justify-content-lg-end">
+          <div class="login-card-wrap">
+            <div class="pedal-card auth-card">
+            
+              <!-- CARD HEADER -->
+              <div class="text-center mb-3 pt-1">
+                <h5 class="fw-bold mb-1 text-dark" id="loginHeading" style="font-size: 1.32rem;">Customer Sign In</h5>
+                <p class="text-muted mb-0" id="loginSubheading" style="font-size: 0.85rem;">Sign in to rent verified two-wheelers in Pune</p>
+              </div>
+
+              <!-- ROLE SELECTOR TABS -->
+              <div class="auth-role-tabs mb-2">
+                <button type="button" class="auth-role-tab active" data-role="customer" id="tabCustomer">
+                  <i class="bi bi-person-fill me-1"></i> Customer Login
+                </button>
+                <button type="button" class="auth-role-tab" data-role="owner" id="tabOwner">
+                  <i class="bi bi-shop me-1"></i> Bike Owner Login
+                </button>
+              </div>
+
+              <!-- REGISTRATION SUCCESS NOTICE -->
+              <div id="loginSuccessBanner" class="alert alert-success d-none mb-2 py-1 px-2 rounded-3 small" role="alert" style="font-size: 0.78rem;">
+                <i class="bi bi-check-circle-fill me-1"></i><strong>Account created!</strong> Please sign in.
+              </div>
+
+              <!-- REDIRECT NOTICE -->
+              <div id="loginRedirectNotice" class="alert alert-info d-none mb-2 py-1 px-2 rounded-3 small" role="alert" style="font-size: 0.78rem;">
+                <i class="bi bi-info-circle-fill me-1"></i>Sign in or register to complete booking.
+              </div>
+
+              <!-- ERROR ALERT BOX -->
+              <div id="loginAlertBox" class="alert alert-danger d-none py-1 px-2 rounded-3 small mb-2" role="alert" style="font-size: 0.78rem;"></div>
+
+              <form id="loginForm" novalidate>
+                <div class="mb-2">
+                  <label class="form-label fw-bold text-muted mb-1" for="loginIdentifier" style="font-size: 0.8rem;">
+                    <i class="bi bi-envelope-fill text-terracotta me-1"></i> Email Address or Mobile Number
+                  </label>
+                  <div class="input-group auth-input-group">
+                    <span class="input-group-text"><i class="bi bi-person"></i></span>
+                    <input type="text" class="form-control" id="loginIdentifier" required autofocus>
+                  </div>
+                </div>
+
+                <div class="mb-2">
+                  <label class="form-label fw-bold text-muted mb-1" for="loginPassword" style="font-size: 0.8rem;">
+                    <i class="bi bi-lock-fill text-terracotta me-1"></i> Password
+                  </label>
+                  <div class="input-group auth-input-group">
+                    <span class="input-group-text"><i class="bi bi-shield-lock"></i></span>
+                    <input type="password" class="form-control" id="loginPassword" required>
+                    <button class="btn btn-auth-addon" type="button" id="togglePasswordBtn" title="Show or hide password">
+                      <i class="bi bi-eye"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- REMEMBER ME + FORGOT PASSWORD IN ONE COMPACT ROW -->
+                <div class="d-flex justify-content-between align-items-center mb-2 pt-1">
+                  <div class="form-check mb-0 d-flex align-items-center gap-2">
+                    <input type="checkbox" class="form-check-input my-0" id="rememberMe" checked style="width: 15px; height: 15px;">
+                    <label class="form-check-label text-muted" for="rememberMe" style="font-size: 0.8rem;">Remember me</label>
+                  </div>
+                  <a href="#" class="auth-warm-link" id="btnForgotPassword" style="font-size: 0.8rem;">Forgot Password?</a>
+                </div>
+
+                <!-- LOG IN BUTTON -->
+                <button type="submit" class="btn btn-auth-submit mb-2" id="btnSubmitLogin">
+                  <i class="bi bi-box-arrow-in-right me-1"></i> Sign In to PedalPal
+                </button>
+
+                <!-- BELOW LOGIN BUTTON: NEW USER LINK -->
+                <p class="text-center text-muted mb-2" style="font-size: 0.82rem;">
+                  New user? 
+                  <a href="register.html" class="auth-warm-link">Create an Account &rarr;</a>
+                </p>
+
+                <!-- OR SOCIAL DIVIDER -->
+                <div class="d-flex align-items-center my-2">
+                  <hr class="flex-grow-1 my-0" style="border-color: #ede3d7;">
+                  <span class="px-3 text-muted" style="font-size: 0.76rem;">or continue with</span>
+                  <hr class="flex-grow-1 my-0" style="border-color: #ede3d7;">
+                </div>
+
+                <!-- CONTINUE WITH GOOGLE -->
+                <button type="button" class="btn-social-auth mb-2" id="btnGoogleAuth">
+                  <svg width="16" height="16" viewBox="0 0 18 18" class="me-2">
+                    <path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.616z"/>
+                    <path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z"/>
+                    <path fill="#FBBC05" d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707s.102-1.167.282-1.707V4.961H.957C.347 6.175 0 7.55 0 9s.347 2.825.957 4.039l3.007-2.332z"/>
+                    <path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.961L3.964 7.293C4.672 5.166 6.656 3.58 9 3.58z"/>
+                  </svg>
+                  <span>Continue with Google</span>
+                </button>
+              </form>
+
+              <!-- 1-CLICK DEMO FILL (SELF-CONTAINED MODULE: SAFE TO REMOVE IN PRODUCTION) -->
+              <div id="demoReviewQuickLogin" class="pt-2 mt-1 border-top" style="border-color: #ede3d7 !important;">
+                <div class="d-flex align-items-center justify-content-between">
+                  <span class="text-muted fw-bold" style="font-size: 0.76rem;"><i class="bi bi-lightning-charge-fill text-warning me-1"></i>Demo 1-Click:</span>
+                  <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-sm demo-btn-customer demo-quick-login-btn py-0 px-3" data-role="customer" style="font-size: 0.76rem; height: 28px; line-height: 26px;">
+                      <i class="bi bi-person-fill text-terracotta me-1"></i>Rider: Rahul
+                    </button>
+                    <button type="button" class="btn btn-sm demo-btn-owner demo-quick-login-btn py-0 px-3" data-role="owner" style="font-size: 0.76rem; height: 28px; line-height: 26px;">
+                      <i class="bi bi-shop text-terracotta me-1"></i>Host: Suresh
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
   </main>
