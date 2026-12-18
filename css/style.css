@@ -457,8 +457,8 @@ a:hover {
   color: #475569;
 }
 
-.show > .nav-user-pill .nav-user-chevron,
-.show > .nav-user-btn .nav-user-chevron {
+.show>.nav-user-pill .nav-user-chevron,
+.show>.nav-user-btn .nav-user-chevron {
   transform: rotate(180deg);
 }
 

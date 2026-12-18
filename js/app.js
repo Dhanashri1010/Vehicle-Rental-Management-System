@@ -159,7 +159,7 @@ function setupNavbar() {
       if (!avatarSrc.startsWith('data:image/')) {
         avatarSrc = rootPrefix + avatarSrc;
       }
-      if (avatarSrc.endsWith('user-rahul.svg') || avatarSrc.endsWith('user-suresh.svg') || avatarSrc.endsWith('user-priya.jpg')) {
+      if (avatarSrc.endsWith('user-rahul.svg') || avatarSrc.endsWith('user-suresh.svg') || avatarSrc.endsWith('user-rahul.jpg') || avatarSrc.endsWith('user-suresh.jpg') || avatarSrc.endsWith('user-priya.jpg')) {
         avatarSrc = rootPrefix + 'images/avatars/default-user.svg';
       }
       const firstName = user.name ? user.name.split(' ')[0] : 'User';

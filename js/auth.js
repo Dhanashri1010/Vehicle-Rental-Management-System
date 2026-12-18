@@ -101,7 +101,7 @@ const Auth = (function () {
         status: 'active',
         isVerified: assignedRole === 'owner' ? false : true,
         badge: assignedRole === 'owner' ? 'Pending Verification' : undefined,
-        avatar: assignedRole === 'owner' ? 'images/avatars/user-suresh.jpg' : 'images/avatars/user-rahul.jpg',
+        avatar: 'images/avatars/default-user.svg',
         password: userData.password,
         createdAt: new Date().toISOString()
       };

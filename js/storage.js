@@ -346,6 +346,15 @@ const Storage = (function () {
           ];
         }
         setLocal(KEYS.USERS, users);
+      } else {
+        let usersMigrated = false;
+        users.forEach(u => {
+          if (u.avatar && (u.avatar.endsWith('user-rahul.jpg') || u.avatar.endsWith('user-suresh.jpg') || u.avatar.endsWith('user-priya.jpg') || u.avatar.endsWith('user-rahul.svg') || u.avatar.endsWith('user-suresh.svg'))) {
+            u.avatar = 'images/avatars/default-user.svg';
+            usersMigrated = true;
+          }
+        });
+        if (usersMigrated) setLocal(KEYS.USERS, users);
       }
 
       // 3. Current User (Guests must NOT be auto-logged in)
@@ -363,6 +372,18 @@ const Storage = (function () {
       if (!bookings) {
         bookings = await fetchJson('data/bookings.json') || [];
         setLocal(KEYS.BOOKINGS, bookings);
+      } else if (Array.isArray(bookings) && bookings.length > 0) {
+        let bookingsMigrated = false;
+        bookings.forEach(b => {
+          if (!b.bikeImage || b.bikeImage.endsWith('.svg')) {
+            const matchedBike = bikes.find(bk => bk.id === b.bikeId);
+            if (matchedBike && matchedBike.image) {
+              b.bikeImage = matchedBike.image;
+              bookingsMigrated = true;
+            }
+          }
+        });
+        if (bookingsMigrated) setLocal(KEYS.BOOKINGS, bookings);
       }
 
       // 5. REVIEWS
@@ -514,7 +535,7 @@ const Storage = (function () {
     getCurrentUser() {
       let cur = getLocal(KEYS.CURRENT_USER, null);
       if (cur && cur.avatar) {
-        if (cur.avatar.endsWith('user-rahul.svg') || cur.avatar.endsWith('user-suresh.svg') || cur.avatar.endsWith('user-priya.jpg')) {
+        if (cur.avatar.endsWith('user-rahul.svg') || cur.avatar.endsWith('user-suresh.svg') || cur.avatar.endsWith('user-rahul.jpg') || cur.avatar.endsWith('user-suresh.jpg') || cur.avatar.endsWith('user-priya.jpg')) {
           cur.avatar = 'images/avatars/default-user.svg';
         }
       }

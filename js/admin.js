@@ -628,10 +628,8 @@ const Admin = (function () {
           const hostBikes = bikes.filter(b => b.ownerId === o.id || (b.ownerName && b.ownerName.toLowerCase() === o.name.toLowerCase()));
           const bikesCount = hostBikes.length || (o.id === 'usr-o01' ? 1 : 1);
           let avatarUrl = `${imgPrefix}images/avatars/default-user.svg`;
-          if (o.id === 'usr-o01' || (o.name && o.name.toLowerCase().includes('suresh'))) {
-            avatarUrl = `${imgPrefix}images/avatars/user-suresh.jpg`;
-          } else if (o.avatar && !o.avatar.includes('default-user')) {
-            avatarUrl = imgPrefix + o.avatar;
+          if (o.avatar && !o.avatar.includes('default-user') && !o.avatar.includes('user-suresh') && !o.avatar.includes('user-rahul')) {
+            avatarUrl = o.avatar.startsWith('data:image/') ? o.avatar : imgPrefix + o.avatar;
           }
 
           const isVer = !!o.isVerified;
@@ -735,10 +733,8 @@ const Admin = (function () {
         const imgPrefix = getImgPrefix();
 
         let avatarUrl = `${imgPrefix}images/avatars/default-user.svg`;
-        if (owner.id === 'usr-o01' || (owner.name && owner.name.toLowerCase().includes('suresh'))) {
-          avatarUrl = `${imgPrefix}images/avatars/user-suresh.jpg`;
-        } else if (owner.avatar && !owner.avatar.includes('default-user')) {
-          avatarUrl = imgPrefix + owner.avatar;
+        if (owner.avatar && !owner.avatar.includes('default-user') && !owner.avatar.includes('user-suresh') && !owner.avatar.includes('user-rahul')) {
+          avatarUrl = owner.avatar.startsWith('data:image/') ? owner.avatar : imgPrefix + owner.avatar;
         }
 
         $('#modalOwnerName').text(owner.name);

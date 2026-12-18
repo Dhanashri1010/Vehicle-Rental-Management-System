@@ -864,8 +864,8 @@ const Owner = (function () {
       const imgPrefix = getImgPrefix();
 
       function resolveAvatar(avatarPath) {
-        if (!avatarPath || avatarPath.includes('default-user')) {
-          return '../images/avatars/user-suresh.jpg';
+        if (!avatarPath || avatarPath.includes('default-user') || avatarPath.includes('user-suresh') || avatarPath.includes('user-rahul')) {
+          return imgPrefix + 'images/avatars/default-user.svg';
         }
         if (avatarPath.startsWith('data:') || avatarPath.startsWith('http://') || avatarPath.startsWith('https://')) {
           return avatarPath;
@@ -943,7 +943,7 @@ const Owner = (function () {
 
       // Remove photo
       $(document).off('click', '#btnRemoveHostPhoto').on('click', '#btnRemoveHostPhoto', function () {
-        const defaultAvatar = '../images/avatars/user-suresh.jpg';
+        const defaultAvatar = '../images/avatars/default-user.svg';
         $('#hostAvatarImg').attr('src', defaultAvatar);
         $('#navTopAvatar').attr('src', defaultAvatar);
         $('#hostAvatarInput').val('');

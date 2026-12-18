@@ -16,16 +16,24 @@
   --home-apricot-light: #fdf2ed;
   --home-coral-gold: #f4a261;
 
-  --home-bg-main: #fbf8f3;       /* Sunlit Alabaster Linen */
-  --home-bg-warm: #f4ede3;       /* Warm Sandalwood Cream */
-  --home-bg-card: #ffffff;       /* Pure Warm White */
-  --home-bg-card-warm: #fef7f2;  /* Subtle Biscuit Apricot */
+  --home-bg-main: #fbf8f3;
+  /* Sunlit Alabaster Linen */
+  --home-bg-warm: #f4ede3;
+  /* Warm Sandalwood Cream */
+  --home-bg-card: #ffffff;
+  /* Pure Warm White */
+  --home-bg-card-warm: #fef7f2;
+  /* Subtle Biscuit Apricot */
 
-  --home-text-primary: #2c2420;  /* Deep Warm Espresso Charcoal */
-  --home-text-secondary: #5a4e47;/* Warm Mocha Slate */
-  --home-text-muted: #887a71;    /* Warm Pebble Slate */
+  --home-text-primary: #2c2420;
+  /* Deep Warm Espresso Charcoal */
+  --home-text-secondary: #5a4e47;
+  /* Warm Mocha Slate */
+  --home-text-muted: #887a71;
+  /* Warm Pebble Slate */
 
-  --home-border: #ede3d7;        /* Warm Sand Border */
+  --home-border: #ede3d7;
+  /* Warm Sand Border */
   --home-border-subtle: #f4ece2;
   --home-border-focus: rgba(194, 85, 52, 0.4);
 
@@ -220,9 +228,10 @@ body.home-page {
   filter: none !important;
   transform: none !important;
 }
-  box-shadow: none !important;
-  -webkit-box-shadow: none !important;
-  transform: none !important;
+
+box-shadow: none !important;
+-webkit-box-shadow: none !important;
+transform: none !important;
 }
 
 /* =====================================================================
@@ -663,7 +672,8 @@ body.home-page {
    11. GLOBAL FOOTER (DEEP WARM ROASTED ESPRESSO)
    ===================================================================== */
 .home-page .site-footer {
-  background-color: #231b18 !important; /* Deep Warm Roasted Espresso */
+  background-color: #231b18 !important;
+  /* Deep Warm Roasted Espresso */
   color: #ede4db !important;
   border-top: 1px solid #362c27 !important;
 }
@@ -825,7 +835,7 @@ body.home-page {
   border-color: var(--home-terracotta) !important;
 }
 
-.home-page .btn-check:checked + .btn-filter-pill {
+.home-page .btn-check:checked+.btn-filter-pill {
   background: var(--home-terracotta) !important;
   color: #ffffff !important;
   border-color: var(--home-terracotta) !important;
@@ -1067,7 +1077,8 @@ body.auth-page {
   padding: 0 !important;
 }
 
-@media (max-height: 600px), (max-width: 991.98px) {
+@media (max-height: 600px),
+(max-width: 991.98px) {
   body.auth-page {
     height: auto !important;
     max-height: none !important;
@@ -1529,16 +1540,20 @@ body.auth-page {
   .home-page .auth-card {
     padding: 18px 32px 14px 32px !important;
   }
+
   .home-page .auth-role-tab {
     padding: 6px 10px !important;
   }
+
   .home-page .auth-input-group,
   .home-page .auth-input-group .form-control {
     height: 38px !important;
   }
+
   .home-page .btn-auth-submit {
     height: 40px !important;
   }
+
   .home-page .btn-social-auth {
     height: 38px !important;
   }
@@ -1612,7 +1627,7 @@ body.auth-page {
   height: 100% !important;
 }
 
-.home-page .btn-check:checked + .role-option-label {
+.home-page .btn-check:checked+.role-option-label {
   border-color: var(--home-terracotta) !important;
   background: #fff8f5 !important;
   box-shadow: 0 4px 14px rgba(194, 85, 52, 0.12) !important;
@@ -1633,12 +1648,12 @@ body.auth-page {
   font-size: 1.3rem !important;
 }
 
-.home-page .btn-check:checked + .role-option-label .role-option-icon {
+.home-page .btn-check:checked+.role-option-label .role-option-icon {
   background: var(--home-terracotta) !important;
   color: #ffffff !important;
 }
 
-.home-page .btn-check:not(:checked) + .role-option-label .role-option-icon {
+.home-page .btn-check:not(:checked)+.role-option-label .role-option-icon {
   background: var(--home-bg-warm) !important;
   color: var(--home-text-secondary) !important;
 }
@@ -1704,7 +1719,7 @@ body.auth-page {
   transform: none !important;
 }
 
-.auth-page .btn-check:not(:checked) + .role-option-label:hover {
+.auth-page .btn-check:not(:checked)+.role-option-label:hover {
   border-color: var(--home-border) !important;
   background: #ffffff !important;
 }
@@ -1745,8 +1760,3 @@ body.auth-page {
 .auth-page .form-select:hover {
   transform: none !important;
 }
-
-
-
-
-

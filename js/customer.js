@@ -45,13 +45,25 @@ const Customer = (function () {
       const imgPrefix = getImgPrefix();
       const prefix = getPathPrefix();
 
+      function resolveBookingBikeImg(booking) {
+        let img = booking && booking.bikeImage ? booking.bikeImage : '';
+        if (!img || img.endsWith('.svg')) {
+          const bike = booking && booking.bikeId ? PedalPalStorage.getBikeById(booking.bikeId) : null;
+          if (bike && bike.image) img = bike.image;
+        }
+        if (!img) img = 'images/bikes/honda-activa-6g-1.jpg';
+        if (img.startsWith('data:') || img.startsWith('http://') || img.startsWith('https://')) return img;
+        return imgPrefix + img;
+      }
+
       if (activeTrip) {
+        const activeImgSrc = resolveBookingBikeImg(activeTrip);
         $activeContainer.html(`
           <div class="active-trip-hero-box">
             <div class="row align-items-center g-3">
               <div class="col-12 col-md-4 text-center">
                 <div class="p-3 bg-light rounded-4 d-flex align-items-center justify-content-center" style="height: 150px;">
-                  <img src="${imgPrefix + activeTrip.bikeImage}" alt="${activeTrip.bikeName}" class="img-fluid" style="max-height: 100%; object-fit: contain;">
+                  <img src="${activeImgSrc}" alt="${activeTrip.bikeName}" class="img-fluid" style="max-height: 100%; object-fit: contain;" onerror="this.src='${imgPrefix}images/bikes/honda-activa-6g-1.jpg'">
                 </div>
               </div>
               <div class="col-12 col-md-8">
@@ -152,7 +164,7 @@ const Customer = (function () {
               <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
                 <div class="d-flex align-items-center gap-3">
                   <div class="booking-thumb-box shadow-sm">
-                    <img src="${imgPrefix + b.bikeImage}" alt="${b.bikeName}">
+                    <img src="${(function(){ let img = b.bikeImage || ''; if (!img || img.endsWith('.svg')) { const bk = PedalPalStorage.getBikeById(b.bikeId); if (bk && bk.image) img = bk.image; } return img.startsWith('data:') || img.startsWith('http') ? img : imgPrefix + (img || 'images/bikes/honda-activa-6g-1.jpg'); })()}" alt="${b.bikeName}" onerror="this.src='${imgPrefix}images/bikes/honda-activa-6g-1.jpg'">
                   </div>
                   <div>
                     <div class="d-flex align-items-center gap-2 mb-1 flex-wrap">
@@ -251,7 +263,7 @@ const Customer = (function () {
       function getResolvedAvatar(av) {
         if (!av) return getImgPrefix() + 'images/avatars/default-user.svg';
         if (av.startsWith('data:image/')) return av;
-        if (av.endsWith('.svg')) return getImgPrefix() + 'images/avatars/default-user.svg';
+        if (av.endsWith('.svg') || av.endsWith('user-rahul.jpg') || av.endsWith('user-suresh.jpg') || av.endsWith('user-priya.jpg')) return getImgPrefix() + 'images/avatars/default-user.svg';
         return getImgPrefix() + av;
       }
 
