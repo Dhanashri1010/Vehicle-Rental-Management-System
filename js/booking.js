@@ -289,14 +289,7 @@ const BookingFlow = (function () {
           paymentMethod: paymentMethod
         };
 
-        const saved = PedalPalStorage.createBooking(newBooking);
-
-        // Show confirmation modal
-        $('#confirmModalRef').text(saved.id);
-        $('#confirmModalBike').text(saved.bikeName);
-        $('#confirmModalAmount').text(`₹${saved.totalAmount}`);
-        const modal = new bootstrap.Modal(document.getElementById('bookingConfirmationModal'));
-        modal.show();
+        PedalPalNotifications.showToast('Booking submission will connect to Spring Boot Booking Service once ready.', 'info');
       });
     }
   };

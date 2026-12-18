@@ -105,9 +105,34 @@
               <!-- SUCCESS CONFIRMATION BOX -->
               <div id="registerSuccessBox" class="alert alert-success d-none text-center p-3 rounded-4 mb-2" role="alert">
                 <i class="bi bi-check-circle-fill text-success fs-2 d-block mb-1"></i>
-                <h5 class="fw-bold mb-1">Account Created Successfully!</h5>
+                <h5 class="fw-bold mb-1">Account Verified &amp; Activated!</h5>
                 <p class="text-muted small mb-2">Your account is ready. Redirecting you to sign in...</p>
                 <a href="login.html" class="btn btn-auth-submit btn-sm px-4">Proceed to Login Now</a>
+              </div>
+
+              <!-- OTP VERIFICATION BOX (SHOWN AFTER REGISTER API SUCCEEDS) -->
+              <div id="registerOtpBox" class="d-none">
+                <div class="alert alert-warning rounded-3 py-2 px-3 small mb-2" style="font-size: 0.78rem;">
+                  <i class="bi bi-shield-lock-fill me-1"></i>
+                  <strong>Verify Email &amp; Mobile OTP:</strong> Enter the 6-digit OTP.
+                </div>
+                <div class="mb-2">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <label class="form-label fw-bold text-muted mb-0" for="otpEmailInput">Email OTP (<span id="otpEmailLabel"></span>)</label>
+                    <button type="button" class="btn btn-link p-0 auth-warm-link" id="btnResendEmailOtp" style="font-size: 0.74rem;">Resend Email OTP</button>
+                  </div>
+                  <input type="text" class="form-control form-control-warm" id="otpEmailInput" maxlength="6">
+                </div>
+                <div class="mb-3">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <label class="form-label fw-bold text-muted mb-0" for="otpMobileInput">Mobile OTP (<span id="otpMobileLabel"></span>)</label>
+                    <button type="button" class="btn btn-link p-0 auth-warm-link" id="btnResendMobileOtp" style="font-size: 0.74rem;">Resend Mobile OTP</button>
+                  </div>
+                  <input type="text" class="form-control form-control-warm" id="otpMobileInput" maxlength="6">
+                </div>
+                <button type="button" class="btn btn-auth-submit mb-2" id="btnVerifyOtps">
+                  <i class="bi bi-check2-circle me-1"></i> Verify &amp; Activate Account
+                </button>
               </div>
 
               <!-- GENERAL ALERT BOX -->
@@ -218,16 +243,24 @@
                     <label class="form-label fw-bold text-muted" for="regPassword">
                       <i class="bi bi-lock-fill text-terracotta me-1"></i> Password (Min 8 Chars) *
                     </label>
-                    <input type="password" class="form-control form-control-warm" id="regPassword" required>
-                    <div class="invalid-feedback">Password must be at least 8 characters long.</div>
+                    <div class="input-group auth-input-group">
+                      <input type="password" class="form-control ps-3" id="regPassword" required>
+                      <button class="btn btn-auth-addon toggle-reg-pwd" type="button" data-target="#regPassword" title="Show or hide password">
+                        <i class="bi bi-eye"></i>
+                      </button>
+                    </div>
                   </div>
 
                   <div class="col-12 col-md-6">
                     <label class="form-label fw-bold text-muted" for="regConfirmPassword">
                       <i class="bi bi-shield-check text-terracotta me-1"></i> Confirm Password *
                     </label>
-                    <input type="password" class="form-control form-control-warm" id="regConfirmPassword" required>
-                    <div class="invalid-feedback">Passwords do not match.</div>
+                    <div class="input-group auth-input-group">
+                      <input type="password" class="form-control ps-3" id="regConfirmPassword" required>
+                      <button class="btn btn-auth-addon toggle-reg-pwd" type="button" data-target="#regConfirmPassword" title="Show or hide password">
+                        <i class="bi bi-eye"></i>
+                      </button>
+                    </div>
                   </div>
                 </div>
 
@@ -258,25 +291,7 @@
                 </div>
               </form>
 
-              <!-- OR SOCIAL DIVIDER -->
-              <div class="d-flex align-items-center my-1">
-                <hr class="flex-grow-1 my-0" style="border-color: #ede3d7;">
-                <span class="px-3 text-muted" style="font-size: 0.72rem;">or</span>
-                <hr class="flex-grow-1 my-0" style="border-color: #ede3d7;">
-              </div>
-
-              <!-- CONTINUE WITH GOOGLE -->
-              <button type="button" class="btn-social-auth mb-1" id="btnGoogleRegister">
-                <svg width="16" height="16" viewBox="0 0 18 18" class="me-2">
-                  <path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.616z"/>
-                  <path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z"/>
-                  <path fill="#FBBC05" d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707s.102-1.167.282-1.707V4.961H.957C.347 6.175 0 7.55 0 9s.347 2.825.957 4.039l3.007-2.332z"/>
-                  <path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.961L3.964 7.293C4.672 5.166 6.656 3.58 9 3.58z"/>
-                </svg>
-                <span>Continue with Google</span>
-              </button>
-
-              <p class="text-center text-muted mb-0" style="font-size: 0.8rem;">
+              <p class="text-center text-muted mt-2 mb-0" style="font-size: 0.8rem;">
                 Already have an account? 
                 <a href="login.html" class="auth-warm-link">Sign In</a>
               </p>
@@ -299,6 +314,7 @@
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/storage.js"></script>
+  <script src="../js/api.js"></script>
   <script src="../js/auth.js"></script>
   <script src="../js/i18n.js"></script>
   <script src="../js/notifications.js"></script>
@@ -341,22 +357,26 @@
         }
       });
 
-      // Continue with Google
-      $('#btnGoogleRegister').on('click', function () {
-        const selectedRole = $('input[name="userRole"]:checked').val() || 'customer';
-        const res = PedalPalAuth.loginGoogle(selectedRole);
-        if (res.success) {
-          PedalPalNotifications.showToast(`Signed up with Google as ${res.user.name}!`, 'success');
-          setTimeout(() => {
-            window.location.href = selectedRole === 'owner' ? 'owner-dashboard.html' : 'customer-dashboard.html';
-          }, 600);
+      // Toggle password visibility for Password & Confirm Password
+      $(document).on('click', '.toggle-reg-pwd', function () {
+        const $input = $($(this).data('target'));
+        const $icon = $(this).find('i');
+        if ($input.attr('type') === 'password') {
+          $input.attr('type', 'text');
+          $icon.removeClass('bi-eye').addClass('bi-eye-slash');
         } else {
-          $('#registerAlertBox').text(res.message).removeClass('d-none');
+          $input.attr('type', 'password');
+          $icon.removeClass('bi-eye-slash').addClass('bi-eye');
         }
       });
 
-      // Form submission
-      $('#registerForm').on('submit', function (e) {
+      let pendingEmail = '';
+      let pendingMobile = '';
+      let emailOtpDone = false;
+      let mobileOtpDone = false;
+
+      // Form submission -> Spring Boot /api/auth/register
+      $('#registerForm').on('submit', async function (e) {
         e.preventDefault();
         const role = $('input[name="userRole"]:checked').val();
         const fullName = $('#regFullName').val().trim();
@@ -372,24 +392,37 @@
 
         alertBox.addClass('d-none').text('');
 
-        // Validation
-        if (!fullName) {
-          alertBox.text('Please enter your full legal name.').removeClass('d-none');
+        // Validation aligned with Spring Boot RegisterRequest + Faculty checks
+        const validEmailRegex = /^[A-Za-z][A-Za-z0-9._%+-]{2,}@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+        const validMobileRegex = /^[6-9]\d{9}$/;
+
+        if (!fullName || fullName.length < 2 || !/^\p{L}+(?:\s+\p{L}+)*$/u.test(fullName)) {
+          alertBox.text('Full name must contain only letters and spaces (min 2 characters).').removeClass('d-none');
           $('#regFullName').focus();
           return;
         }
-        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          alertBox.text('Please enter a valid email address.').removeClass('d-none');
+        if (!email || !validEmailRegex.test(email)) {
+          alertBox.text('Please enter a valid email address starting with letters (e.g. name@gmail.com, not 1234@gmail.com).').removeClass('d-none');
           $('#regEmail').focus();
           return;
         }
-        if (!phone || !/^[6-9]\d{9}$/.test(phone)) {
-          alertBox.text('Please enter a valid 10-digit Indian mobile number.').removeClass('d-none');
+        if (!phone || !validMobileRegex.test(phone) || /^([6-9])\1{9}$/.test(phone)) {
+          alertBox.text('Please enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9.').removeClass('d-none');
           $('#regPhone').focus();
           return;
         }
-        if (password.length < 8) {
-          alertBox.text('Password must be at least 8 characters long.').removeClass('d-none');
+        if (!address || address.length < 5) {
+          alertBox.text('Please enter your house / street address (minimum 5 characters).').removeClass('d-none');
+          $('#regAddress').focus();
+          return;
+        }
+        if (!pincode || !/^[1-9]\d{5}$/.test(pincode)) {
+          alertBox.text('Please enter a valid 6-digit Indian pincode.').removeClass('d-none');
+          $('#regPincode').focus();
+          return;
+        }
+        if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9])[\x21-\x7E]{8,72}$/.test(password)) {
+          alertBox.text('Password must be 8-72 chars with uppercase, lowercase, number, and special character.').removeClass('d-none');
           $('#regPassword').focus();
           return;
         }
@@ -398,12 +431,20 @@
           $('#regConfirmPassword').focus();
           return;
         }
+        if (role === 'customer' && !$('#customerTermsCheck').is(':checked')) {
+          alertBox.text('Please agree to the Terms of Rental Service.').removeClass('d-none');
+          return;
+        }
         if (role === 'owner' && !$('#ownerDeclarationCheck').is(':checked')) {
           alertBox.text('You must agree to the Bike Owner Partner Declaration.').removeClass('d-none');
           return;
         }
 
-        const userData = {
+        const $btn = $('#btnSubmitRegister');
+        const origHtml = $btn.html();
+        $btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-2"></span>Creating Account...');
+
+        const result = await PedalPalAuth.register({
           role,
           fullName,
           email,
@@ -413,18 +454,87 @@
           city,
           pincode,
           password
-        };
+        });
 
-        const result = PedalPalAuth.register(userData);
+        $btn.prop('disabled', false).html(origHtml);
+
         if (result.success) {
+          pendingEmail = email.toLowerCase();
+          pendingMobile = phone;
+          emailOtpDone = false;
+          mobileOtpDone = false;
+          $('#otpEmailLabel').text(pendingEmail);
+          $('#otpMobileLabel').text(pendingMobile);
           $('#registerForm').addClass('d-none');
-          $('#registerSuccessBox').removeClass('d-none');
-          setTimeout(() => {
-            window.location.href = `login.html?registered=1&email=${encodeURIComponent(email)}`;
-          }, 1500);
+          $('#registerOtpBox').removeClass('d-none');
+          PedalPalNotifications.showToast('Account created! Please verify your email and mobile OTPs.', 'info');
         } else {
           alertBox.text(result.message).removeClass('d-none');
         }
+      });
+
+      // Resend OTP handlers
+      $('#btnResendEmailOtp').on('click', async function () {
+        if (!pendingEmail) return;
+        const res = await PedalPalAuth.sendVerificationOtp(pendingEmail);
+        PedalPalNotifications.showToast(res.message, res.success ? 'info' : 'danger');
+      });
+
+      $('#btnResendMobileOtp').on('click', async function () {
+        if (!pendingMobile) return;
+        const res = await PedalPalAuth.sendVerificationOtp(pendingMobile);
+        PedalPalNotifications.showToast(res.message, res.success ? 'info' : 'danger');
+      });
+
+      // Verify both Email and Mobile OTPs
+      $('#btnVerifyOtps').on('click', async function () {
+        const alertBox = $('#registerAlertBox');
+        alertBox.addClass('d-none').text('');
+
+        const emailOtp = $('#otpEmailInput').val().trim();
+        const mobileOtp = $('#otpMobileInput').val().trim();
+
+        if (!emailOtpDone && !emailOtp) {
+          alertBox.text('Please enter the Email OTP.').removeClass('d-none');
+          return;
+        }
+        if (!mobileOtpDone && !mobileOtp) {
+          alertBox.text('Please enter the Mobile OTP.').removeClass('d-none');
+          return;
+        }
+
+        const $btn = $(this);
+        const origHtml = $btn.html();
+        $btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-2"></span>Verifying...');
+
+        if (!emailOtpDone) {
+          const emailRes = await PedalPalAuth.verifyOtp(pendingEmail, emailOtp);
+          if (!emailRes.success) {
+            $btn.prop('disabled', false).html(origHtml);
+            alertBox.text('Email OTP: ' + emailRes.message).removeClass('d-none');
+            return;
+          }
+          emailOtpDone = true;
+          $('#otpEmailInput').prop('disabled', true);
+        }
+
+        if (!mobileOtpDone) {
+          const mobileRes = await PedalPalAuth.verifyOtp(pendingMobile, mobileOtp);
+          if (!mobileRes.success) {
+            $btn.prop('disabled', false).html(origHtml);
+            alertBox.text('Mobile OTP: ' + mobileRes.message).removeClass('d-none');
+            return;
+          }
+          mobileOtpDone = true;
+          $('#otpMobileInput').prop('disabled', true);
+        }
+
+        $btn.prop('disabled', false).html(origHtml);
+        $('#registerOtpBox').addClass('d-none');
+        $('#registerSuccessBox').removeClass('d-none');
+        setTimeout(() => {
+          window.location.href = `login.html?registered=1&email=${encodeURIComponent(pendingEmail)}`;
+        }, 1400);
       });
     });
   </script>

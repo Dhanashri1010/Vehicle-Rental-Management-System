@@ -178,39 +178,19 @@
                   <a href="register.html" class="auth-warm-link">Create an Account &rarr;</a>
                 </p>
 
-                <!-- OR SOCIAL DIVIDER -->
+                <!-- OR OTP DIVIDER -->
                 <div class="d-flex align-items-center my-2">
                   <hr class="flex-grow-1 my-0" style="border-color: #ede3d7;">
-                  <span class="px-3 text-muted" style="font-size: 0.76rem;">or continue with</span>
+                  <span class="px-3 text-muted" style="font-size: 0.76rem;">or sign in without password</span>
                   <hr class="flex-grow-1 my-0" style="border-color: #ede3d7;">
                 </div>
 
-                <!-- CONTINUE WITH GOOGLE -->
-                <button type="button" class="btn-social-auth mb-2" id="btnGoogleAuth">
-                  <svg width="16" height="16" viewBox="0 0 18 18" class="me-2">
-                    <path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.616z"/>
-                    <path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z"/>
-                    <path fill="#FBBC05" d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707s.102-1.167.282-1.707V4.961H.957C.347 6.175 0 7.55 0 9s.347 2.825.957 4.039l3.007-2.332z"/>
-                    <path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.961L3.964 7.293C4.672 5.166 6.656 3.58 9 3.58z"/>
-                  </svg>
-                  <span>Continue with Google</span>
+                <!-- LOGIN WITH OTP -->
+                <button type="button" class="btn-social-auth mb-1" id="btnOpenOtpLogin">
+                  <i class="bi bi-shield-check text-terracotta me-2"></i>
+                  <span>Sign In with OTP</span>
                 </button>
               </form>
-
-              <!-- 1-CLICK DEMO FILL (SELF-CONTAINED MODULE: SAFE TO REMOVE IN PRODUCTION) -->
-              <div id="demoReviewQuickLogin" class="pt-2 mt-1 border-top" style="border-color: #ede3d7 !important;">
-                <div class="d-flex align-items-center justify-content-between">
-                  <span class="text-muted fw-bold" style="font-size: 0.76rem;"><i class="bi bi-lightning-charge-fill text-warning me-1"></i>Demo 1-Click:</span>
-                  <div class="d-flex gap-2">
-                    <button type="button" class="btn btn-sm demo-btn-customer demo-quick-login-btn py-0 px-3" data-role="customer" style="font-size: 0.76rem; height: 28px; line-height: 26px;">
-                      <i class="bi bi-person-fill text-terracotta me-1"></i>Rider: Rahul
-                    </button>
-                    <button type="button" class="btn btn-sm demo-btn-owner demo-quick-login-btn py-0 px-3" data-role="owner" style="font-size: 0.76rem; height: 28px; line-height: 26px;">
-                      <i class="bi bi-shop text-terracotta me-1"></i>Host: Suresh
-                    </button>
-                  </div>
-                </div>
-              </div>
 
             </div>
           </div>
@@ -220,20 +200,76 @@
     </div>
   </main>
 
-  <!-- FORGOT PASSWORD MODAL -->
+  <!-- OTP LOGIN MODAL -->
+  <div class="modal fade" id="otpLoginModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow p-4">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h5 class="fw-bold mb-0 text-dark"><i class="bi bi-key-fill text-terracotta me-2"></i>Sign In with OTP</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <p class="text-muted small mb-3">Enter your registered email or mobile number to receive a 6-digit login OTP.</p>
+        <div id="otpLoginAlert" class="alert alert-danger d-none py-1 px-2 small mb-2"></div>
+        <div class="mb-2">
+          <label class="form-label fw-bold text-muted small mb-1" for="otpLoginIdent">Email or Mobile Number</label>
+          <div class="input-group auth-input-group">
+            <span class="input-group-text"><i class="bi bi-person"></i></span>
+            <input type="text" class="form-control" id="otpLoginIdent">
+          </div>
+        </div>
+        <button type="button" class="btn btn-sm btn-pedal-outline mb-3" id="btnSendLoginOtp">Send Login OTP</button>
+        <div id="otpLoginVerifyWrap" class="d-none">
+          <div class="mb-3">
+            <label class="form-label fw-bold text-muted small mb-1" for="otpLoginCode">6-Digit OTP</label>
+            <div class="input-group auth-input-group">
+              <span class="input-group-text"><i class="bi bi-shield-lock"></i></span>
+              <input type="text" class="form-control" id="otpLoginCode" maxlength="6">
+            </div>
+          </div>
+          <button type="button" class="btn btn-auth-submit w-100" id="btnVerifyLoginOtp">Verify &amp; Sign In</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORGOT PASSWORD OTP RESET MODAL -->
   <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content rounded-4 border-0 shadow text-center p-4">
-        <div class="empty-state-icon mx-auto text-terracotta mb-3" style="width: 50px; height: 50px; font-size: 1.6rem; background: #fdf2ed; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-          <i class="bi bi-shield-lock"></i>
+      <div class="modal-content rounded-4 border-0 shadow p-4">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h5 class="fw-bold mb-0 text-dark"><i class="bi bi-shield-lock text-terracotta me-2"></i>Reset Password</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <h5 class="fw-bold mb-1 text-dark">Password Recovery</h5>
-        <p class="text-muted small mb-2" style="font-size: 0.82rem;">For pre-configured demonstration accounts, the default password is:</p>
-        <div class="p-2 bg-light rounded-3 mb-2 border">
-          <code class="fs-6 fw-bold text-terracotta">Password@123</code>
+        <p class="text-muted small mb-3">Request an OTP on your registered email/mobile, then set a new strong password.</p>
+        <div id="forgotPwdAlert" class="alert alert-danger d-none py-1 px-2 small mb-2"></div>
+        <div class="mb-2">
+          <label class="form-label fw-bold text-muted small mb-1" for="forgotEmailInput">Registered Email</label>
+          <div class="input-group auth-input-group">
+            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+            <input type="email" class="form-control" id="forgotEmailInput">
+          </div>
         </div>
-        <p class="text-muted small mb-3" style="font-size: 0.8rem;">If you registered a new account, use the password you created during sign up.</p>
-        <button type="button" class="btn btn-auth-submit w-100 py-1.5" data-bs-dismiss="modal" style="font-size: 0.88rem;">Got It, Back to Sign In</button>
+        <button type="button" class="btn btn-sm btn-pedal-outline mb-3" id="btnSendResetOtp">Send Reset OTP</button>
+        <div id="forgotResetWrap" class="d-none">
+          <div class="mb-2">
+            <label class="form-label fw-bold text-muted small mb-1" for="forgotOtpInput">6-Digit OTP</label>
+            <div class="input-group auth-input-group">
+              <span class="input-group-text"><i class="bi bi-key"></i></span>
+              <input type="text" class="form-control" id="forgotOtpInput" maxlength="6">
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-bold text-muted small mb-1" for="forgotNewPwdInput">New Password</label>
+            <div class="input-group auth-input-group">
+              <span class="input-group-text"><i class="bi bi-lock"></i></span>
+              <input type="password" class="form-control" id="forgotNewPwdInput">
+              <button class="btn btn-auth-addon" type="button" id="toggleForgotNewPwdBtn" title="Show or hide password">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-auth-submit w-100" id="btnConfirmResetPwd">Reset Password</button>
+        </div>
       </div>
     </div>
   </div>
@@ -248,6 +284,7 @@
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/storage.js"></script>
+  <script src="../js/api.js"></script>
   <script src="../js/auth.js"></script>
   <script src="../js/i18n.js"></script>
   <script src="../js/notifications.js"></script>
@@ -311,38 +348,123 @@
         }
       });
 
-      // Forgot Password Modal
+      // Toggle password visibility in Reset Password Modal
+      $('#toggleForgotNewPwdBtn').on('click', function () {
+        const input = $('#forgotNewPwdInput');
+        const icon = $(this).find('i');
+        if (input.attr('type') === 'password') {
+          input.attr('type', 'text');
+          icon.removeClass('bi-eye').addClass('bi-eye-slash');
+        } else {
+          input.attr('type', 'password');
+          icon.removeClass('bi-eye-slash').addClass('bi-eye');
+        }
+      });
+
+      // Open Forgot Password OTP Reset Modal
       $('#btnForgotPassword').on('click', function (e) {
         e.preventDefault();
-        const modal = new bootstrap.Modal(document.getElementById('forgotPasswordModal'));
-        modal.show();
+        $('#forgotPwdAlert').addClass('d-none').text('');
+        $('#forgotResetWrap').addClass('d-none');
+        const identVal = $('#loginIdentifier').val().trim();
+        if (identVal.includes('@')) $('#forgotEmailInput').val(identVal);
+        new bootstrap.Modal(document.getElementById('forgotPasswordModal')).show();
       });
 
-      // Continue with Google
-      $('#btnGoogleAuth').on('click', function () {
-        const res = PedalPalAuth.loginGoogle(selectedRole);
+      $('#btnSendResetOtp').on('click', async function () {
+        const email = $('#forgotEmailInput').val().trim();
+        const $alert = $('#forgotPwdAlert');
+        $alert.addClass('d-none').text('');
+        if (!email) {
+          $alert.text('Please enter your registered email.').removeClass('d-none');
+          return;
+        }
+        const res = await PedalPalAuth.sendForgotPasswordOtp(email);
         if (res.success) {
-          PedalPalNotifications.showToast(`Authenticated via Google as ${res.user.name}!`, 'success');
+          $('#forgotResetWrap').removeClass('d-none');
+          PedalPalNotifications.showToast(res.message, 'info');
+        } else {
+          $alert.text(res.message).removeClass('d-none');
+        }
+      });
+
+      $('#btnConfirmResetPwd').on('click', async function () {
+        const email = $('#forgotEmailInput').val().trim();
+        const otp = $('#forgotOtpInput').val().trim();
+        const newPwd = $('#forgotNewPwdInput').val();
+        const $alert = $('#forgotPwdAlert');
+        $alert.addClass('d-none').text('');
+        if (!otp || !newPwd) {
+          $alert.text('Please enter both OTP and new password.').removeClass('d-none');
+          return;
+        }
+        const res = await PedalPalAuth.resetPassword(email, otp, newPwd);
+        if (res.success) {
+          bootstrap.Modal.getInstance(document.getElementById('forgotPasswordModal')).hide();
+          PedalPalNotifications.showToast(res.message, 'success');
+        } else {
+          $alert.text(res.message).removeClass('d-none');
+        }
+      });
+
+      // Open OTP Login Modal
+      $('#btnOpenOtpLogin').on('click', function () {
+        $('#otpLoginAlert').addClass('d-none').text('');
+        $('#otpLoginVerifyWrap').addClass('d-none');
+        const identVal = $('#loginIdentifier').val().trim();
+        if (identVal) $('#otpLoginIdent').val(identVal);
+        new bootstrap.Modal(document.getElementById('otpLoginModal')).show();
+      });
+
+      $('#btnSendLoginOtp').on('click', async function () {
+        const ident = $('#otpLoginIdent').val().trim();
+        const $alert = $('#otpLoginAlert');
+        $alert.addClass('d-none').text('');
+        if (!ident) {
+          $alert.text('Please enter your email or mobile number.').removeClass('d-none');
+          return;
+        }
+        const res = await PedalPalAuth.sendLoginOtp(ident);
+        if (res.success) {
+          $('#otpLoginVerifyWrap').removeClass('d-none');
+          PedalPalNotifications.showToast(res.message, 'info');
+        } else {
+          $alert.text(res.message).removeClass('d-none');
+        }
+      });
+
+      $('#btnVerifyLoginOtp').on('click', async function () {
+        const ident = $('#otpLoginIdent').val().trim();
+        const otp = $('#otpLoginCode').val().trim();
+        const $alert = $('#otpLoginAlert');
+        $alert.addClass('d-none').text('');
+        if (!otp) {
+          $alert.text('Please enter the 6-digit OTP.').removeClass('d-none');
+          return;
+        }
+        const res = await PedalPalAuth.loginWithOtp(ident, otp, selectedRole);
+        if (res.success) {
+          bootstrap.Modal.getInstance(document.getElementById('otpLoginModal')).hide();
+          PedalPalNotifications.showToast(`Welcome back, ${res.user.name}!`, 'success');
           handleRedirect(res.user);
         } else {
-          $('#loginAlertBox').text(res.message).removeClass('d-none');
+          $alert.text(res.message).removeClass('d-none');
         }
       });
 
-      // 1-Click Demo Fill Buttons
-      $('.demo-quick-login-btn').on('click', function () {
-        const role = $(this).data('role');
-        const result = PedalPalAuth.quickLogin(role);
-        if (result.success) {
-          PedalPalNotifications.showToast(`Signed in as ${result.user.name} (${result.user.role.toUpperCase()})`, 'success');
-          handleRedirect(result.user);
-        } else {
-          $('#loginAlertBox').text(result.message).removeClass('d-none');
-        }
-      });
+      const validEmailRegex = /^[A-Za-z][A-Za-z0-9._%+-]{2,}@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+      const validMobileRegex = /^[6-9]\d{9}$/;
 
-      // Normal login form submission
-      $('#loginForm').on('submit', function (e) {
+      function isValidIdentifier(val) {
+        if (!val) return false;
+        if (/^\d+$/.test(val)) {
+          return validMobileRegex.test(val) && !/^([6-9])\1{9}$/.test(val);
+        }
+        return validEmailRegex.test(val);
+      }
+
+      // Normal password login form submission -> Spring Boot /api/auth/login
+      $('#loginForm').on('submit', async function (e) {
         e.preventDefault();
         const ident = $('#loginIdentifier').val().trim();
         const pwd = $('#loginPassword').val();
@@ -354,12 +476,23 @@
           alertBox.text('Please enter your email or mobile number.').removeClass('d-none');
           return;
         }
+        if (!isValidIdentifier(ident)) {
+          alertBox.text('Enter a valid email (e.g. name@gmail.com) or 10-digit Indian mobile starting with 6-9.').removeClass('d-none');
+          $('#loginIdentifier').focus();
+          return;
+        }
         if (!pwd) {
           alertBox.text('Please enter your password.').removeClass('d-none');
           return;
         }
 
-        const result = PedalPalAuth.login(ident, pwd);
+        const $btn = $('#btnSubmitLogin');
+        const origHtml = $btn.html();
+        $btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-2"></span>Signing In...');
+
+        const result = await PedalPalAuth.login(ident, pwd, selectedRole);
+        $btn.prop('disabled', false).html(origHtml);
+
         if (result.success) {
           alertBox.addClass('d-none');
           PedalPalNotifications.showToast(`Welcome back, ${result.user.name}!`, 'success');
@@ -375,7 +508,9 @@
             window.location.href = decodeURIComponent(redirectTarget);
             return;
           }
-          if (user.role === 'owner') {
+          if (user.role === 'admin') {
+            window.location.href = 'admin-dashboard.html';
+          } else if (user.role === 'owner') {
             window.location.href = 'owner-dashboard.html';
           } else {
             window.location.href = 'customer-dashboard.html';

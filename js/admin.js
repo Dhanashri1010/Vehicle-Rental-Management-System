@@ -499,16 +499,43 @@ const Admin = (function () {
       renderTable();
 
       // Toggle Suspend / Activate
-      $(document).off('click', '.btn-toggle-user-status').on('click', '.btn-toggle-user-status', function () {
-        const id = $(this).data('id');
+      $(document).off('click', '.btn-toggle-user-status').on('click', '.btn-toggle-user-status', async function () {
+        const $btn = $(this);
+        const id = $btn.data('id');
         const user = PedalPalStorage.getUsers().find(u => u.id === id);
-        const actionLabel = (user && user.status === 'suspended') ? 'reactivate' : 'suspend';
+        const isSuspended = !!(user && user.status === 'suspended');
+        const actionLabel = isSuspended ? 'reactivate' : 'suspend';
+        const nextBackendStatus = isSuspended ? 'ACTIVE' : 'SUSPENDED';
 
-        if (confirm(`Admin confirmation: Are you sure you want to ${actionLabel} customer account #${id}?`)) {
-          const newStatus = PedalPalStorage.toggleUserStatus(id);
-          PedalPalNotifications.showToast(`Customer account #${id} is now ${newStatus.toUpperCase()}`, newStatus === 'active' ? 'success' : 'warning');
-          renderTable($('#adminCustSearchInput').val().trim());
+        if (!confirm(`Admin confirmation: Are you sure you want to ${actionLabel} customer account #${id}?`)) {
+          return;
         }
+
+        const isNumericId = /^\d+$/.test(String(id));
+        const hasAdminToken = typeof PedalPalApi !== 'undefined' && !!PedalPalApi.getToken();
+
+        if (isNumericId && hasAdminToken && typeof PedalPalAuth !== 'undefined' && PedalPalAuth.updateAdminUserStatus) {
+          $btn.prop('disabled', true);
+          const res = await PedalPalAuth.updateAdminUserStatus(id, nextBackendStatus);
+          $btn.prop('disabled', false);
+
+          if (!res.success) {
+            PedalPalNotifications.showToast(res.message || 'Failed to update account status.', 'error');
+            return;
+          }
+
+          if (user) {
+            user.status = nextBackendStatus === 'ACTIVE' ? 'active' : 'suspended';
+          }
+          const updatedStatus = (res.user && res.user.accountStatus) || nextBackendStatus;
+          PedalPalNotifications.showToast(`Customer account #${id} is now ${updatedStatus}`, updatedStatus === 'ACTIVE' ? 'success' : 'warning');
+          renderTable($('#adminCustSearchInput').val().trim());
+          return;
+        }
+
+        const newStatus = PedalPalStorage.toggleUserStatus(id);
+        PedalPalNotifications.showToast(`Customer account #${id} is now ${newStatus.toUpperCase()}`, newStatus === 'active' ? 'success' : 'warning');
+        renderTable($('#adminCustSearchInput').val().trim());
       });
 
       // View Customer Details Modal

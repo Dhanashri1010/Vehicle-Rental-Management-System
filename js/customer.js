@@ -210,15 +210,9 @@ const Customer = (function () {
       // Initial render
       renderList('all');
 
-      // Cancel booking handler
+      // Cancel booking handler (pending Spring Boot Booking Service)
       $(document).on('click', '.btn-cancel-booking', function () {
-        const id = $(this).data('id');
-        if (confirm(`Are you sure you want to cancel booking ${id}? Your security deposit and rent will be 100% refunded.`)) {
-          PedalPalStorage.updateBookingStatus(id, 'Cancelled');
-          PedalPalNotifications.showToast(`Booking ${id} cancelled. Refund of deposit initiated.`, 'info');
-          const activeFilter = $('.booking-filter-btn.active').data('status') || 'all';
-          renderList(activeFilter);
-        }
+        PedalPalNotifications.showToast('Booking cancellation will connect to Spring Boot Booking Service once ready.', 'info');
       });
 
       // View bill modal
@@ -248,6 +242,15 @@ const Customer = (function () {
     initProfile() {
       let user = PedalPalStorage.getCurrentUser();
       if (!user) return;
+
+      if (PedalPalAuth.fetchProfile) {
+        PedalPalAuth.fetchProfile().then(res => {
+          if (res.success && res.user) {
+            $('#profFullName').val(res.user.name);
+            $('#profNameDisplay').text(res.user.name);
+          }
+        });
+      }
 
       $('#profFullName').val(user.name);
       $('#profNameDisplay').text(user.name);
@@ -322,22 +325,27 @@ const Customer = (function () {
         }
       });
 
-      // Handle Profile Form Submit
-      $('#profileForm').off('submit').on('submit', function (e) {
+      // Handle Profile Form Submit -> sync fullName to Spring Boot PUT /api/users/me
+      $('#profileForm').off('submit').on('submit', async function (e) {
         e.preventDefault();
         const curUser = PedalPalStorage.getCurrentUser();
         if (!curUser) return;
 
+        const newFullName = $('#profFullName').val().trim();
+        const apiRes = await PedalPalAuth.updateProfile(newFullName);
+        if (!apiRes.success) {
+          PedalPalNotifications.showToast(apiRes.message, 'danger');
+          return;
+        }
+
         const updated = {
-          ...curUser,
-          name: $('#profFullName').val().trim(),
+          ...apiRes.user,
           phone: $('#profPhone').val().trim(),
           city: $('#profCity').val().trim(),
           area: $('#profArea').val().trim(),
           licenceNumber: $('#profLicence').val().trim()
         };
 
-        PedalPalStorage.saveUser(updated);
         PedalPalStorage.setCurrentUser(updated);
 
         $('#profNameDisplay').text(updated.name);
@@ -346,7 +354,35 @@ const Customer = (function () {
         $('#navUserNameText, .nav-user-name-title').text(updated.name);
         $('.nav-user-pill .fw-bold').text(updated.name.split(' ')[0]);
 
-        PedalPalNotifications.showToast('Profile information updated successfully!', 'success');
+        PedalPalNotifications.showToast('Profile information updated in backend!', 'success');
+      });
+
+      // Handle Change Password -> PUT /api/users/me/password
+      $('#changePasswordForm').off('submit').on('submit', async function (e) {
+        e.preventDefault();
+        const $alert = $('#custPwdAlert');
+        $alert.addClass('d-none').text('');
+
+        const curPwd = $('#custCurPwd').val();
+        const newPwd = $('#custNewPwd').val();
+        const confPwd = $('#custConfirmNewPwd').val();
+
+        if (!curPwd || !newPwd) {
+          $alert.text('Please fill in your current and new password.').removeClass('d-none');
+          return;
+        }
+        if (newPwd !== confPwd) {
+          $alert.text('New passwords do not match.').removeClass('d-none');
+          return;
+        }
+
+        const res = await PedalPalAuth.changePassword(curPwd, newPwd);
+        if (res.success) {
+          $('#changePasswordForm')[0].reset();
+          PedalPalNotifications.showToast(res.message, 'success');
+        } else {
+          $alert.text(res.message).removeClass('d-none');
+        }
       });
     }
   };

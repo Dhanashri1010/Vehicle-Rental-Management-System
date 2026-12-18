@@ -334,37 +334,25 @@ const Storage = (function () {
         setLocal(KEYS.BIKES, bikes);
       }
 
-      // 2. Load USERS
+      // 2. Load USERS (display directory only; no hardcoded demo passwords)
       let users = getLocal(KEYS.USERS);
       if (!users || users.length === 0) {
-        users = await fetchJson('data/users.json');
-        if (!users || users.length === 0) {
-          users = [
-            { id: "usr-c01", name: "Rahul Patil", phone: "9876543210", email: "rahul.patil@gmail.com", role: "customer", city: "Pune", area: "Kothrud", licenceNumber: "MH12-2021004921", status: "active", avatar: "images/avatars/default-user.svg", password: "Password@123" },
-            { id: "usr-o01", name: "Suresh Deshmukh", phone: "9822012345", email: "suresh.bikes@gmail.com", role: "owner", city: "Pune", area: "Kothrud", isVerified: true, badge: "Verified Owner", rating: 4.9, totalEarnings: 42500, avatar: "images/avatars/default-user.svg", password: "Password@123" },
-            { id: "usr-admin-01", name: "Priya Deshmukh", phone: "9999900000", email: "admin@pedalpal.in", role: "admin", city: "Pune", area: "Shivajinagar", avatar: "images/avatars/default-user.svg", password: "Admin@123" }
-          ];
-        }
+        users = await fetchJson('data/users.json') || [];
+        users.forEach(u => { delete u.password; });
         setLocal(KEYS.USERS, users);
       } else {
         let usersMigrated = false;
         users.forEach(u => {
+          if (u.password) {
+            delete u.password;
+            usersMigrated = true;
+          }
           if (u.avatar && (u.avatar.endsWith('user-rahul.jpg') || u.avatar.endsWith('user-suresh.jpg') || u.avatar.endsWith('user-priya.jpg') || u.avatar.endsWith('user-rahul.svg') || u.avatar.endsWith('user-suresh.svg'))) {
             u.avatar = 'images/avatars/default-user.svg';
             usersMigrated = true;
           }
         });
         if (usersMigrated) setLocal(KEYS.USERS, users);
-      }
-
-      // 3. Current User (Guests must NOT be auto-logged in)
-      let currentUser = getLocal(KEYS.CURRENT_USER, null);
-      if (currentUser && users && users.length > 0) {
-        const userExists = users.find(u => u.id === currentUser.id);
-        if (!userExists || userExists.status === 'suspended') {
-          currentUser = null;
-          localStorage.removeItem(KEYS.CURRENT_USER);
-        }
       }
 
       // 4. BOOKINGS
@@ -474,40 +462,18 @@ const Storage = (function () {
     },
 
     saveBike(bikeData) {
-      const list = getLocal(KEYS.BIKES, []);
-      const idx = list.findIndex(b => b.id === bikeData.id);
-      if (idx >= 0) {
-        list[idx] = { ...list[idx], ...bikeData };
-      } else {
-        bikeData.id = bikeData.id || 'bk-' + Date.now().toString().slice(-4);
-        bikeData.totalTrips = 0;
-        bikeData.reviewCount = 0;
-        bikeData.rating = 5.0;
-        bikeData.isApproved = true;
-        bikeData.isAvailable = true;
-        list.unshift(bikeData);
-      }
-      setLocal(KEYS.BIKES, list);
-      return bikeData;
+      console.info('[Pending Spring Boot Vehicle Service] saveBike skipped in frontend-only mode.');
+      return null;
     },
 
     deleteBike(id) {
-      if (!id || id === 'undefined') return false;
-      let list = getLocal(KEYS.BIKES, []);
-      list = list.filter(b => b.id !== id);
-      setLocal(KEYS.BIKES, list);
-      return true;
+      console.info('[Pending Spring Boot Vehicle Service] deleteBike skipped in frontend-only mode.');
+      return false;
     },
 
     toggleBikeAvailability(id) {
-      const list = getLocal(KEYS.BIKES, []);
-      const bike = list.find(b => b.id === id);
-      if (bike) {
-        bike.isAvailable = !bike.isAvailable;
-        setLocal(KEYS.BIKES, list);
-        return bike.isAvailable;
-      }
-      return false;
+      console.info('[Pending Spring Boot Vehicle Service] toggleBikeAvailability skipped in frontend-only mode.');
+      return null;
     },
 
     toggleBikeApproval(id) {
@@ -550,15 +516,6 @@ const Storage = (function () {
       }
       window.dispatchEvent(new CustomEvent('pedalpal_user_changed', { detail: user }));
       return user;
-    },
-
-    switchDemoUser(role) {
-      const users = this.getUsers();
-      const user = users.find(u => u.role === role);
-      if (user) {
-        return this.setCurrentUser(user);
-      }
-      return null;
     },
 
     saveUser(userData) {
@@ -658,81 +615,13 @@ const Storage = (function () {
     },
 
     createBooking(bookingData) {
-      const list = getLocal(KEYS.BOOKINGS, []);
-      bookingData.id = bookingData.id || 'BK-' + Math.floor(10000 + Math.random() * 90000);
-      bookingData.bookingReference = bookingData.id;
-      bookingData.createdAt = new Date().toISOString();
-      list.unshift(bookingData);
-      setLocal(KEYS.BOOKINGS, list);
-
-      // Create owner notification
-      this.addNotification({
-        userId: bookingData.ownerId,
-        title: "New Booking Request",
-        message: `${bookingData.customerName} has booked your ${bookingData.bikeName}. Please review and accept.`,
-        type: "warning",
-        icon: "bi-calendar-check"
-      });
-
-      // Create customer notification
-      this.addNotification({
-        userId: bookingData.customerId,
-        title: "Booking Submitted",
-        message: `Your booking for ${bookingData.bikeName} (${bookingData.id}) has been sent to the owner.`,
-        type: "info",
-        icon: "bi-send-check"
-      });
-
-      return bookingData;
+      console.info('[Pending Spring Boot Booking Service] createBooking skipped in frontend-only mode.');
+      return null;
     },
 
     updateBookingStatus(id, newStatus) {
-      const list = getLocal(KEYS.BOOKINGS, []);
-      const booking = list.find(b => b.id === id || b.bookingReference === id);
-      if (!booking) return null;
-
-      booking.bookingStatus = newStatus;
-      booking.updatedAt = new Date().toISOString();
-
-      if (newStatus === 'Accepted') {
-        booking.paymentStatus = 'Paid';
-        this.addNotification({
-          userId: booking.customerId,
-          title: "Booking Accepted!",
-          message: `Owner ${booking.ownerName} has accepted your rental for ${booking.bikeName}. Get ready to ride!`,
-          type: "success",
-          icon: "bi-check-circle-fill"
-        });
-      } else if (newStatus === 'Rejected') {
-        booking.paymentStatus = 'Refunded';
-        this.addNotification({
-          userId: booking.customerId,
-          title: "Booking Declined",
-          message: `The owner was unable to accept your booking for ${booking.bikeName}. Your safety deposit is fully refunded.`,
-          type: "danger",
-          icon: "bi-x-circle-fill"
-        });
-      } else if (newStatus === 'Cancelled') {
-        booking.paymentStatus = 'Refunded';
-        this.addNotification({
-          userId: booking.ownerId,
-          title: "Booking Cancelled",
-          message: `Booking ${booking.id} was cancelled by the customer.`,
-          type: "info",
-          icon: "bi-info-circle"
-        });
-      } else if (newStatus === 'Completed') {
-        this.addNotification({
-          userId: booking.customerId,
-          title: "Ride Completed",
-          message: `Hope you enjoyed your ride on ${booking.bikeName}! ₹${booking.securityDeposit} deposit refunded.`,
-          type: "success",
-          icon: "bi-cash-coin"
-        });
-      }
-
-      setLocal(KEYS.BOOKINGS, list);
-      return booking;
+      console.info('[Pending Spring Boot Booking Service] updateBookingStatus skipped in frontend-only mode.');
+      return null;
     },
 
     // WISHLIST API
@@ -797,23 +686,8 @@ const Storage = (function () {
     },
 
     addReview(review) {
-      const list = getLocal(KEYS.REVIEWS, []);
-      review.id = 'rev-' + Date.now();
-      review.date = new Date().toISOString().split('T')[0];
-      list.unshift(review);
-      setLocal(KEYS.REVIEWS, list);
-
-      // Recalculate bike rating
-      const bikeReviews = list.filter(r => r.bikeId === review.bikeId);
-      const avg = bikeReviews.reduce((sum, r) => sum + r.rating, 0) / bikeReviews.length;
-      const bike = this.getBikeById(review.bikeId);
-      if (bike) {
-        bike.rating = Number(avg.toFixed(1));
-        bike.reviewCount = bikeReviews.length;
-        this.saveBike(bike);
-      }
-
-      return review;
+      console.info('[Pending Spring Boot Review Service] addReview skipped in frontend-only mode.');
+      return null;
     },
 
     // NOTIFICATIONS API

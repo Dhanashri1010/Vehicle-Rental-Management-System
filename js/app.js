@@ -153,6 +153,25 @@ function setupNavbar() {
       }
     }
 
+    // 2.5 Update static portal navbar user pill (#navUserName / #navTopAvatar) if present
+    const $staticNavName = $('#navUserName');
+    if ($staticNavName.length && user.name) {
+      const parts = user.name.trim().split(/\s+/);
+      const shortName = parts[0] + (parts[1] ? ' ' + parts[1][0] + '.' : '');
+      $staticNavName.text(shortName);
+    }
+    const $staticNavAvatar = $('#navTopAvatar');
+    if ($staticNavAvatar.length) {
+      let av = user.avatar || 'images/avatars/default-user.svg';
+      if (!av.startsWith('data:image/') && !av.startsWith('http')) {
+        av = rootPrefix + av;
+      }
+      if (av.endsWith('user-rahul.svg') || av.endsWith('user-suresh.svg') || av.endsWith('user-rahul.jpg') || av.endsWith('user-suresh.jpg') || av.endsWith('user-priya.jpg')) {
+        av = rootPrefix + 'images/avatars/default-user.svg';
+      }
+      $staticNavAvatar.attr('src', av).attr('alt', user.name || 'User');
+    }
+
     // 3. Role-specific User Profile Dropdown
     if ($userArea.length) {
       let avatarSrc = user.avatar || 'images/avatars/default-user.svg';

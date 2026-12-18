@@ -1,0 +1,88 @@
+/**
+ * PedalPal Spring Boot API Client (js/api.js)
+ * Central HTTP wrapper for communicating with Spring Boot microservices.
+ */
+
+const PedalPalApi = (function () {
+  const IDENTITY_BASE_URL = '/api';
+  const TOKEN_KEY = 'pedalpal_jwt_token';
+
+  function getToken() {
+    try {
+      return localStorage.getItem(TOKEN_KEY) || null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function setToken(token) {
+    try {
+      if (!token) {
+        localStorage.removeItem(TOKEN_KEY);
+      } else {
+        localStorage.setItem(TOKEN_KEY, token);
+      }
+    } catch (e) {
+      console.error('Error saving JWT token:', e);
+    }
+  }
+
+  function clearToken() {
+    setToken(null);
+  }
+
+  async function request(path, options = {}) {
+    const baseUrl = options.baseUrl || IDENTITY_BASE_URL;
+    const headers = Object.assign({ 'Content-Type': 'application/json' }, options.headers || {});
+    const token = getToken();
+    if (token) {
+      headers['Authorization'] = `Bearer ${token}`;
+    }
+
+    try {
+      const response = await fetch(`${baseUrl}${path}`, {
+        method: options.method || 'GET',
+        headers,
+        body: options.body ? JSON.stringify(options.body) : undefined
+      });
+
+      let data = null;
+      const text = await response.text();
+      if (text) {
+        try {
+          data = JSON.parse(text);
+        } catch (e) {
+          data = { message: text };
+        }
+      }
+
+      if (!response.ok) {
+        let errMsg = (data && data.message) ? data.message : `Request failed (${response.status})`;
+        if (data && data.errors && typeof data.errors === 'object') {
+          const firstErr = Object.values(data.errors)[0];
+          if (firstErr) errMsg = firstErr;
+        }
+        return { ok: false, status: response.status, data, message: errMsg };
+      }
+
+      return { ok: true, status: response.status, data };
+    } catch (err) {
+      return {
+        ok: false,
+        status: 0,
+        data: null,
+        message: 'Cannot reach authentication server (http://localhost:8081). Make sure identity-service is running and CORS is enabled.'
+      };
+    }
+  }
+
+  return {
+    IDENTITY_BASE_URL,
+    getToken,
+    setToken,
+    clearToken,
+    request
+  };
+})();
+
+window.PedalPalApi = PedalPalApi;

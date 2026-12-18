@@ -18,10 +18,27 @@ const Owner = (function () {
     return `<span class="badge-status status-${s}">${status}</span>`;
   }
 
+  function syncOwnerNavbar(user) {
+    if (!user) return;
+    const parts = (user.name || 'Host').trim().split(/\s+/);
+    const shortName = parts[0] + (parts[1] ? ' ' + parts[1][0] + '.' : '');
+    $('#navUserName').text(shortName);
+    const imgPrefix = getImgPrefix();
+    let av = user.avatar || 'images/avatars/default-user.svg';
+    if (!av.startsWith('data:image/') && !av.startsWith('http')) {
+      av = imgPrefix + av;
+    }
+    if (av.includes('user-suresh') || av.includes('user-rahul')) {
+      av = imgPrefix + 'images/avatars/default-user.svg';
+    }
+    $('#navTopAvatar').attr('src', av).attr('alt', user.name || 'Host');
+  }
+
   return {
     initDashboard() {
       const user = PedalPalStorage.getCurrentUser();
       if (!user) return;
+      syncOwnerNavbar(user);
 
       const ownerId = user.id;
       const myBikes = PedalPalStorage.getBikes({ ownerId });
@@ -100,21 +117,9 @@ const Owner = (function () {
         });
       }
 
-      // Event handlers for quick accept/reject
-      $(document).on('click', '.btn-owner-accept', function () {
-        const id = $(this).data('id');
-        PedalPalStorage.updateBookingStatus(id, 'Accepted');
-        PedalPalNotifications.showToast(`Booking ${id} accepted! Customer notified.`, 'success');
-        Owner.initDashboard();
-      });
-
-      $(document).on('click', '.btn-owner-reject', function () {
-        const id = $(this).data('id');
-        if (confirm(`Decline rental request ${id}? Safety money will be refunded to customer.`)) {
-          PedalPalStorage.updateBookingStatus(id, 'Rejected');
-          PedalPalNotifications.showToast(`Booking ${id} declined.`, 'info');
-          Owner.initDashboard();
-        }
+      // Event handlers for quick accept/reject (pending Spring Boot Booking Service)
+      $(document).on('click', '.btn-owner-accept, .btn-owner-reject', function () {
+        PedalPalNotifications.showToast('Rental request actions will connect to Spring Boot Booking Service once ready.', 'info');
       });
     },
 
@@ -264,41 +269,15 @@ const Owner = (function () {
         renderBikesList(myBikes);
       });
 
-      // Toggle availability switch
+      // Toggle availability switch (pending Spring Boot Vehicle Service)
       $(document).off('change', '.bike-avail-toggle').on('change', '.bike-avail-toggle', function () {
-        const id = $(this).data('id');
-        const isNowAvailable = PedalPalStorage.toggleBikeAvailability(id);
-        const targetBike = myBikes.find(b => b.id === id);
-        if (targetBike) {
-          targetBike.isAvailable = isNowAvailable;
-        }
-
-        const $statusLabel = $(`#avail-status-${id}`);
-        if ($statusLabel.length) {
-          $statusLabel
-            .text(isNowAvailable ? 'Live' : 'Paused')
-            .toggleClass('text-success', isNowAvailable)
-            .toggleClass('text-muted', !isNowAvailable);
-        }
-        updateFleetStats(myBikes);
-        PedalPalNotifications.showToast(`Vehicle status updated to: ${isNowAvailable ? 'Live on Catalog' : 'Paused'}`, 'info');
+        $(this).prop('checked', !$(this).prop('checked'));
+        PedalPalNotifications.showToast('Vehicle availability updates will connect to Spring Boot Vehicle Service once ready.', 'info');
       });
 
-      // Delete bike action
+      // Delete bike action (pending Spring Boot Vehicle Service)
       $(document).off('click', '.btn-delete-bike').on('click', '.btn-delete-bike', function () {
-        const id = $(this).data('id');
-        if (confirm(`Are you sure you want to remove this bike listing from PedalPal?`)) {
-          PedalPalStorage.deleteBike(id);
-          const index = myBikes.findIndex(b => b.id === id);
-          if (index !== -1) {
-            myBikes.splice(index, 1);
-          }
-          PedalPalNotifications.showToast('Bike listing removed.', 'warning');
-          $(`#bike-row-${id}`).fadeOut(250, function () {
-            $(this).remove();
-            applyFilters();
-          });
-        }
+        PedalPalNotifications.showToast('Deleting vehicles will connect to Spring Boot Vehicle Service once ready.', 'info');
       });
     },
 
@@ -503,11 +482,7 @@ const Owner = (function () {
           isApproved: true
         };
 
-        PedalPalStorage.saveBike(bikeData);
-        PedalPalNotifications.showToast(editId ? 'Bike listing updated!' : 'New bike listed successfully with photos!', 'success');
-        setTimeout(() => {
-          window.location.href = 'owner-bikes.html';
-        }, 1200);
+        PedalPalNotifications.showToast('Adding/editing bikes will connect to Spring Boot Vehicle Service once ready.', 'info');
       });
     },
 
@@ -722,43 +697,11 @@ const Owner = (function () {
       // Initial render
       renderList();
 
-      // Accept booking
-      $(document).off('click', '.btn-owner-accept').on('click', '.btn-owner-accept', function () {
-        const id = $(this).data('id');
-        PedalPalStorage.updateBookingStatus(id, 'Accepted');
-        PedalPalNotifications.showToast(`Booking ${id} accepted! Customer notified.`, 'success');
-        renderList();
-      });
-
-      // Reject booking
-      $(document).off('click', '.btn-owner-reject').on('click', '.btn-owner-reject', function () {
-        const id = $(this).data('id');
-        if (confirm(`Reject booking request ${id}? Pre-authorized deposit will be returned immediately to customer.`)) {
-          PedalPalStorage.updateBookingStatus(id, 'Rejected');
-          PedalPalNotifications.showToast(`Booking ${id} declined.`, 'info');
-          renderList();
-        }
-      });
-
-      // Handover bike
-      $(document).off('click', '.btn-owner-handover').on('click', '.btn-owner-handover', function () {
-        const id = $(this).data('id');
-        if (confirm(`Confirm physical keys handover to customer for ${id}? Trip will become Ongoing.`)) {
-          PedalPalStorage.updateBookingStatus(id, 'Ongoing');
-          PedalPalNotifications.showToast(`Vehicle handed over. Trip is now Ongoing!`, 'success');
-          renderList();
-        }
-      });
-
-      // Complete return
-      $(document).off('click', '.btn-owner-complete').on('click', '.btn-owner-complete', function () {
-        const id = $(this).data('id');
-        if (confirm(`Confirm return and vehicle inspection for ${id}? Trip will be marked Completed.`)) {
-          PedalPalStorage.updateBookingStatus(id, 'Completed');
-          PedalPalNotifications.showToast(`Trip ${id} completed. Payout added to ledger!`, 'success');
-          renderList();
-        }
-      });
+      // Rental request status actions (pending Spring Boot Booking Service)
+      $(document).off('click', '.btn-owner-accept, .btn-owner-reject, .btn-owner-handover, .btn-owner-complete')
+        .on('click', '.btn-owner-accept, .btn-owner-reject, .btn-owner-handover, .btn-owner-complete', function () {
+          PedalPalNotifications.showToast('Booking status updates will connect to Spring Boot Booking Service once ready.', 'info');
+        });
     },
 
     initEarnings() {
@@ -879,13 +822,14 @@ const Owner = (function () {
         $('#hostAvatarImg').attr('src', avSrc);
         $('#navTopAvatar').attr('src', avSrc);
 
-        $('#profHostNameDisplay').text(u.name || 'Suresh Deshmukh');
-        $('#profHostTradeDisplay').text(u.businessName || 'Suresh Two-Wheeler Rentals Pune');
+        const firstName = (u.name || 'Host').trim().split(/\s+/)[0];
+        $('#profHostNameDisplay').text(u.name || 'Host Partner');
+        $('#profHostTradeDisplay').text(u.businessName || `${firstName} Two-Wheeler Rentals Pune`);
         $('#profHostAreaDisplay').text(`${u.area || 'Kothrud'}, Pune, Maharashtra`);
-        $('#navUserName').text(u.name ? (u.name.split(' ')[0] + (u.name.split(' ')[1] ? ' ' + u.name.split(' ')[1][0] + '.' : '')) : 'Suresh D.');
+        $('#navUserName').text(u.name ? (u.name.split(' ')[0] + (u.name.split(' ')[1] ? ' ' + u.name.split(' ')[1][0] + '.' : '')) : 'Host');
 
-        $('#hostLegalName').val(u.name || 'Suresh Deshmukh');
-        $('#hostBusinessName').val(u.businessName || 'Suresh Two-Wheeler Rentals');
+        $('#hostLegalName').val(u.name || '');
+        $('#hostBusinessName').val(u.businessName || `${firstName} Two-Wheeler Rentals`);
         $('#hostPhone').val(u.phone || '9822012345');
         $('#hostSecondaryPhone').val(u.secondaryPhone || '+91 9876543210');
         $('#hostEmail').val(u.email || 'suresh.bikes@gmail.com');
@@ -901,6 +845,14 @@ const Owner = (function () {
       }
 
       populateFields();
+
+      if (PedalPalAuth.fetchProfile) {
+        PedalPalAuth.fetchProfile().then(res => {
+          if (res.success && res.user) {
+            populateFields();
+          }
+        });
+      }
 
       // Trigger photo input
       $(document).off('click', '#btnTriggerHostPhoto').on('click', '#btnTriggerHostPhoto', function () {
@@ -957,12 +909,19 @@ const Owner = (function () {
         PedalPalNotifications.showToast('Host photo reset.', 'info');
       });
 
-      // Save form
-      $(document).off('submit', '#ownerProfileForm').on('submit', function (e) {
+      // Save form -> sync legal name to Spring Boot PUT /api/users/me
+      $(document).off('submit', '#ownerProfileForm').on('submit', '#ownerProfileForm', async function (e) {
         e.preventDefault();
 
-        const cur = PedalPalStorage.getCurrentUser() || user;
-        cur.name = $('#hostLegalName').val().trim();
+        const legalName = $('#hostLegalName').val().trim();
+        const apiRes = await PedalPalAuth.updateProfile(legalName);
+        if (!apiRes.success) {
+          PedalPalNotifications.showToast(apiRes.message, 'danger');
+          return;
+        }
+
+        const cur = Object.assign({}, PedalPalStorage.getCurrentUser() || user, apiRes.user);
+        cur.name = apiRes.user.name;
         cur.businessName = $('#hostBusinessName').val().trim();
         cur.phone = $('#hostPhone').val().trim();
         cur.secondaryPhone = $('#hostSecondaryPhone').val().trim();
@@ -977,10 +936,37 @@ const Owner = (function () {
         cur.deliveryAvailable = $('#hostDeliveryAvailable').is(':checked');
 
         PedalPalStorage.setCurrentUser(cur);
-        if (PedalPalStorage.saveUser) PedalPalStorage.saveUser(cur);
 
         populateFields();
-        PedalPalNotifications.showToast('Host Profile & KYC settings saved successfully!', 'success');
+        PedalPalNotifications.showToast('Host Profile updated in backend!', 'success');
+      });
+
+      // Owner Change Password -> PUT /api/users/me/password
+      $(document).off('submit', '#ownerChangePasswordForm').on('submit', '#ownerChangePasswordForm', async function (e) {
+        e.preventDefault();
+        const $alert = $('#ownerPwdAlert');
+        $alert.addClass('d-none').text('');
+
+        const curPwd = $('#ownerCurPwd').val();
+        const newPwd = $('#ownerNewPwd').val();
+        const confPwd = $('#ownerConfirmNewPwd').val();
+
+        if (!curPwd || !newPwd) {
+          $alert.text('Please enter current and new password.').removeClass('d-none');
+          return;
+        }
+        if (newPwd !== confPwd) {
+          $alert.text('New passwords do not match.').removeClass('d-none');
+          return;
+        }
+
+        const res = await PedalPalAuth.changePassword(curPwd, newPwd);
+        if (res.success) {
+          $('#ownerChangePasswordForm')[0].reset();
+          PedalPalNotifications.showToast(res.message, 'success');
+        } else {
+          $alert.text(res.message).removeClass('d-none');
+        }
       });
 
       // Reset button
