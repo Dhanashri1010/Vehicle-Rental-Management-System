@@ -399,3 +399,24 @@ body.customer-portal-view {
 .customer-portal-view .compare-matrix-table tbody tr:hover th {
   background-color: transparent !important;
 }
+
+/* Clean Teal-themed User Dropdown Menu */
+.customer-portal-body .dropdown-menu {
+  min-width: 230px;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 14px 34px -8px rgba(15, 23, 42, 0.14) !important;
+}
+.customer-portal-body .dropdown-menu .dropdown-item {
+  color: #334155;
+  font-size: 0.9rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.customer-portal-body .dropdown-menu .dropdown-item:hover {
+  background-color: #f0fdfa;
+  color: #0f766e;
+}
+.customer-portal-body .dropdown-menu .dropdown-item.active,
+.customer-portal-body .dropdown-menu .dropdown-item:active {
+  background-color: rgba(13, 148, 136, 0.12) !important;
+  color: #0f766e !important;
+}

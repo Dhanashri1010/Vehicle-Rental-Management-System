@@ -7,6 +7,25 @@ _backup_stage1/
 *.tmp
 *.log
 
-# Editor directories
+# Maven build outputs
+target/
+*/target/
+**/target/
+
+# Editor / IDE directories
 .vscode/
 .idea/
+*/.idea/
+**/.idea/
+*.iml
+*.ipr
+*.iws
+.settings/
+.classpath
+.project
+
+# Local uploads & environment files
+uploads/
+*/uploads/
+.env
+.env.*

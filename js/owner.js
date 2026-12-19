@@ -18,14 +18,24 @@ const Owner = (function () {
     return `<span class="badge-status status-${s}">${status}</span>`;
   }
 
+  function getStoredAvatar(user) {
+    try {
+      if (user && user.id) {
+        const saved = localStorage.getItem(`pedalpal_avatar_${user.id}`);
+        if (saved) return saved;
+      }
+    } catch (e) {}
+    return (user && user.avatar) || 'images/avatars/default-user.svg';
+  }
+
   function syncOwnerNavbar(user) {
     if (!user) return;
     const parts = (user.name || 'Host').trim().split(/\s+/);
     const shortName = parts[0] + (parts[1] ? ' ' + parts[1][0] + '.' : '');
     $('#navUserName').text(shortName);
     const imgPrefix = getImgPrefix();
-    let av = user.avatar || 'images/avatars/default-user.svg';
-    if (!av.startsWith('data:image/') && !av.startsWith('http')) {
+    let av = getStoredAvatar(user);
+    if (!av.startsWith('data:image/') && !av.startsWith('http') && !av.startsWith('blob:')) {
       av = imgPrefix + av;
     }
     if (av.includes('user-suresh') || av.includes('user-rahul')) {
@@ -35,21 +45,33 @@ const Owner = (function () {
   }
 
   return {
-    initDashboard() {
+    async initDashboard() {
       const user = PedalPalStorage.getCurrentUser();
       if (!user) return;
       syncOwnerNavbar(user);
 
       const ownerId = user.id;
-      const myBikes = PedalPalStorage.getBikes({ ownerId });
-      const myBookings = PedalPalStorage.getBookings({ ownerId });
+      let myBikes = [];
+      if (typeof PedalPalApi !== 'undefined' && PedalPalApi.getToken() && PedalPalApi.vehicleRequest) {
+        const res = await PedalPalApi.vehicleRequest('/owner/vehicles?size=50');
+        if (res.ok && res.data && Array.isArray(res.data.content)) {
+          myBikes = res.data.content.map(v => ({
+            id: v.id,
+            isAvailable: v.listingStatus === 'ACTIVE'
+          }));
+        }
+      } else {
+        myBikes = PedalPalStorage.getBikes({ ownerId });
+      }
+
+      const myBookings = [];
 
       const totalBikes = myBikes.length;
       const activeBikes = myBikes.filter(b => b.isAvailable).length;
       const pendingRequests = myBookings.filter(b => b.bookingStatus === 'Requested').length;
       const acceptedBookings = myBookings.filter(b => ['Accepted', 'Confirmed', 'Ongoing'].includes(b.bookingStatus)).length;
       const completedBookings = myBookings.filter(b => b.bookingStatus === 'Completed');
-      const totalEarnings = completedBookings.reduce((sum, b) => sum + (b.rentAmount || 0), 0) + (user.totalEarnings || 42500);
+      const totalEarnings = completedBookings.reduce((sum, b) => sum + (b.rentAmount || 0), 0);
 
       // DOM Stats
       $('#ownerTotalBikes').text(totalBikes);
@@ -123,14 +145,84 @@ const Owner = (function () {
       });
     },
 
-    initBikes() {
+    async initBikes() {
       const user = PedalPalStorage.getCurrentUser();
       if (!user) return;
 
       const ownerId = user.id;
-      const myBikes = PedalPalStorage.getBikes({ ownerId });
       const $tbody = $('#ownerBikesTbody');
       const imgPrefix = getImgPrefix();
+      let myBikes = [];
+      let usingBackend = false;
+
+      function mapBackendVehicle(v) {
+        const daily = v.pricing && v.pricing.dailyPrice != null ? v.pricing.dailyPrice : 0;
+        return {
+          id: v.id,
+          name: v.name || `${v.brand || ''} ${v.model || ''}`.trim(),
+          brand: v.brand,
+          model: v.model,
+          registrationNumber: v.registrationNumber,
+          category: v.category,
+          fuelType: v.fuelType,
+          location: [v.area, v.city].filter(Boolean).join(', ') || 'Pune',
+          pricePerDay: daily,
+          listingStatus: v.listingStatus || 'DRAFT',
+          verificationStatus: v.verificationStatus || 'NOT_SUBMITTED',
+          isAvailable: v.listingStatus === 'ACTIVE',
+          image: v.primaryPhotoUrl || 'images/bikes/honda-activa-6g.svg',
+          rating: '5.0',
+          reviewCount: 0,
+          _raw: v
+        };
+      }
+
+      async function fetchAuthorizedPhotoUrl(vehicleId, photoId) {
+        try {
+          const token = PedalPalApi.getToken();
+          const resp = await fetch(`${PedalPalApi.VEHICLE_BASE_URL}/owner/vehicles/${vehicleId}/photos/${photoId}/file`, {
+            headers: token ? { 'Authorization': `Bearer ${token}` } : {}
+          });
+          if (!resp.ok) return null;
+          const blob = await resp.blob();
+          return URL.createObjectURL(blob);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      async function loadFleetFromBackend() {
+        const hasToken = typeof PedalPalApi !== 'undefined' && !!PedalPalApi.getToken();
+        if (hasToken && PedalPalApi.vehicleRequest) {
+          const res = await PedalPalApi.vehicleRequest('/owner/vehicles?size=50');
+          if (res.ok && res.data && Array.isArray(res.data.content)) {
+            usingBackend = true;
+            const detailed = await Promise.all(
+              res.data.content.map(async (summary) => {
+                const detailRes = await PedalPalApi.vehicleRequest(`/owner/vehicles/${summary.id}`);
+                const full = (detailRes.ok && detailRes.data) ? detailRes.data : summary;
+                const mapped = mapBackendVehicle(full);
+                const photos = Array.isArray(full.photos) ? full.photos : [];
+                const primary = photos.find(p => p.primaryPhoto) || photos[0];
+                if (primary && primary.id) {
+                  const blobUrl = await fetchAuthorizedPhotoUrl(full.id, primary.id);
+                  if (blobUrl) mapped.image = blobUrl;
+                }
+                return mapped;
+              })
+            );
+            myBikes = detailed;
+            return;
+          }
+          if (res.status === 0) {
+            PedalPalNotifications.showToast(res.message, 'warning');
+          }
+        }
+        usingBackend = false;
+        myBikes = PedalPalStorage.getBikes({ ownerId });
+      }
+
+      await loadFleetFromBackend();
 
       function updateFleetStats(bikes) {
         const total = bikes.length;
@@ -169,16 +261,54 @@ const Owner = (function () {
 
         bikes.forEach(bike => {
           const isAvail = bike.isAvailable;
-          const fuelBadge = bike.fuelType === 'Electric'
+          const isEv = String(bike.fuelType || '').toUpperCase() === 'ELECTRIC';
+          const fuelBadge = isEv
             ? '<span class="badge bg-success-subtle text-success border border-success-subtle fw-semibold px-2.5 py-1"><i class="bi bi-lightning-charge-fill me-1"></i>Electric</span>'
-            : '<span class="badge bg-amber-subtle text-amber fw-semibold px-2.5 py-1"><i class="bi bi-fuel-pump-fill me-1"></i>Petrol</span>';
+            : `<span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle fw-semibold px-2.5 py-1"><i class="bi bi-fuel-pump-fill me-1"></i>${bike.fuelType || 'Petrol'}</span>`;
+
+          const imgSrc = (bike.image && (bike.image.startsWith('http') || bike.image.startsWith('data:') || bike.image.startsWith('blob:')))
+            ? bike.image
+            : (bike.image && bike.image.startsWith('/api/')
+              ? `http://localhost:8082${bike.image}`
+              : imgPrefix + (bike.image || 'images/bikes/honda-activa-6g.svg'));
+
+          const statusHtml = usingBackend
+            ? `<div class="d-flex flex-column gap-1">
+                 <span class="badge ${isAvail ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary'} border" style="width: fit-content;">${bike.listingStatus}</span>
+                 <span class="small text-muted" style="font-size: 0.72rem;">KYC: ${bike.verificationStatus}</span>
+               </div>`
+            : `<div class="d-flex align-items-center gap-2">
+                 <label class="switch-custom mb-0">
+                   <input type="checkbox" class="bike-avail-toggle" data-id="${bike.id}" ${isAvail ? 'checked' : ''}>
+                   <span class="slider-custom"></span>
+                 </label>
+                 <span class="small fw-semibold ${isAvail ? 'text-success' : 'text-muted'}" id="avail-status-${bike.id}">
+                   ${isAvail ? 'Live' : 'Paused'}
+                 </span>
+               </div>`;
+
+          const backendActions = usingBackend
+            ? `${(bike.verificationStatus === 'NOT_SUBMITTED' || bike.verificationStatus === 'CORRECTION_REQUESTED' || bike.verificationStatus === 'REJECTED')
+                ? `<button class="btn btn-sm btn-outline-primary btn-owner-lifecycle" data-id="${bike.id}" data-action="submit" title="Submit for Admin Verification"><i class="bi bi-send"></i></button>`
+                : ''}
+               ${(bike.verificationStatus === 'APPROVED' && bike.listingStatus !== 'ACTIVE')
+                ? `<button class="btn btn-sm btn-outline-success btn-owner-lifecycle" data-id="${bike.id}" data-action="activate" title="Activate Listing"><i class="bi bi-play-fill"></i></button>`
+                : ''}
+               ${(bike.listingStatus === 'ACTIVE')
+                ? `<button class="btn btn-sm btn-outline-warning btn-owner-lifecycle" data-id="${bike.id}" data-action="deactivate" title="Pause / Deactivate"><i class="bi bi-pause-fill"></i></button>`
+                : ''}
+               <button class="btn btn-sm btn-outline-dark btn-open-ops-modal" data-id="${bike.id}" data-name="${bike.name}" title="Photos, Docs, Availability, Maintenance &amp; Damage"><i class="bi bi-sliders"></i></button>
+               ${(bike.listingStatus !== 'ARCHIVED')
+                ? `<button class="btn btn-sm btn-outline-danger btn-owner-lifecycle" data-id="${bike.id}" data-action="archive" title="Archive Listing"><i class="bi bi-archive"></i></button>`
+                : ''}`
+            : `<button class="btn-host-action-delete btn-delete-bike" data-id="${bike.id}" title="Remove Listing"><i class="bi bi-trash"></i></button>`;
 
           $tbody.append(`
             <tr id="bike-row-${bike.id}">
               <td>
                 <div class="d-flex align-items-center gap-3">
                   <div class="position-relative">
-                    <img src="${imgPrefix + bike.image}" alt="${bike.name}" width="70" height="52" class="rounded-3 shadow-xs" style="object-fit: cover;">
+                    <img src="${imgSrc}" alt="${bike.name}" width="70" height="52" class="rounded-3 shadow-xs" style="object-fit: cover;">
                   </div>
                   <div>
                     <div class="fw-bold text-dark fs-6 mb-0">${bike.name}</div>
@@ -208,25 +338,13 @@ const Owner = (function () {
                   <span class="text-muted small">(${bike.reviewCount})</span>
                 </div>
               </td>
+              <td>${statusHtml}</td>
               <td>
-                <div class="d-flex align-items-center gap-2">
-                  <label class="switch-custom mb-0">
-                    <input type="checkbox" class="bike-avail-toggle" data-id="${bike.id}" ${isAvail ? 'checked' : ''}>
-                    <span class="slider-custom"></span>
-                  </label>
-                  <span class="small fw-semibold ${isAvail ? 'text-success' : 'text-muted'}" id="avail-status-${bike.id}">
-                    ${isAvail ? 'Live' : 'Paused'}
-                  </span>
-                </div>
-              </td>
-              <td>
-                <div class="d-flex gap-2">
+                <div class="d-flex gap-2 flex-wrap">
                   <a href="add-bike.html?editId=${bike.id}" class="btn-host-action-edit" title="Edit Vehicle Details">
                     <i class="bi bi-pencil"></i>
                   </a>
-                  <button class="btn-host-action-delete btn-delete-bike" data-id="${bike.id}" title="Remove Listing">
-                    <i class="bi bi-trash"></i>
-                  </button>
+                  ${backendActions}
                 </div>
               </td>
             </tr>
@@ -249,7 +367,7 @@ const Owner = (function () {
             (bike.registrationNumber && bike.registrationNumber.toLowerCase().includes(query)) ||
             (bike.location && bike.location.toLowerCase().includes(query));
 
-          const matchCat = cat === 'all' || bike.category.toLowerCase() === cat.toLowerCase();
+          const matchCat = cat === 'all' || String(bike.category || '').toLowerCase().includes(cat.toLowerCase());
           const matchStatus = status === 'all' ||
             (status === 'live' && bike.isAvailable) ||
             (status === 'paused' && !bike.isAvailable);
@@ -269,31 +387,268 @@ const Owner = (function () {
         renderBikesList(myBikes);
       });
 
-      // Toggle availability switch (pending Spring Boot Vehicle Service)
-      $(document).off('change', '.bike-avail-toggle').on('change', '.bike-avail-toggle', function () {
-        $(this).prop('checked', !$(this).prop('checked'));
-        PedalPalNotifications.showToast('Vehicle availability updates will connect to Spring Boot Vehicle Service once ready.', 'info');
+      // Lifecycle buttons (submit / activate / deactivate / archive)
+      $(document).off('click', '.btn-owner-lifecycle').on('click', '.btn-owner-lifecycle', async function () {
+        const id = $(this).data('id');
+        const action = $(this).data('action');
+        if (action === 'archive' && !confirm('Archive this vehicle listing permanently?')) return;
+
+        const res = await PedalPalApi.vehicleRequest(`/owner/vehicles/${id}/${action}`, { method: 'POST' });
+        if (!res.ok) {
+          PedalPalNotifications.showToast(res.message, 'error');
+          return;
+        }
+        PedalPalNotifications.showToast(`Vehicle #${id}: ${action} succeeded!`, 'success');
+        await loadFleetFromBackend();
+        renderBikesList(myBikes);
       });
 
-      // Delete bike action (pending Spring Boot Vehicle Service)
+      // Operations Modal state & loaders
+      let activeOpsVehicleId = null;
+
+      async function refreshOpsModal(vehicleId) {
+        const [photosRes, docsRes, blocksRes, maintRes, dmgRes] = await Promise.all([
+          PedalPalApi.vehicleRequest(`/owner/vehicles/${vehicleId}/photos`),
+          PedalPalApi.vehicleRequest(`/owner/vehicles/${vehicleId}/documents`),
+          PedalPalApi.vehicleRequest(`/owner/vehicles/${vehicleId}/availability-blocks`),
+          PedalPalApi.vehicleRequest(`/owner/vehicles/${vehicleId}/maintenance`),
+          PedalPalApi.vehicleRequest(`/owner/vehicles/${vehicleId}/damage-records`)
+        ]);
+
+        // Photos
+        const $photos = $('#opsPhotosList').empty();
+        (photosRes.ok && Array.isArray(photosRes.data) ? photosRes.data : []).forEach(p => {
+          $photos.append(`
+            <div class="col-md-4">
+              <div class="border rounded-3 p-2 bg-white">
+                <div class="small fw-bold mb-1">${p.photoType} ${p.primaryPhoto ? '<span class="badge bg-success ms-1">Primary</span>' : ''}</div>
+                <div class="small text-muted text-truncate mb-2">${p.fileName || ('Photo #' + p.id)}</div>
+                <div class="d-flex gap-2">
+                  ${!p.primaryPhoto ? `<button class="btn btn-xs btn-outline-primary btn-sm btn-ops-primary-photo" data-pid="${p.id}">Set Primary</button>` : ''}
+                  <button class="btn btn-xs btn-outline-danger btn-sm btn-ops-del-photo" data-pid="${p.id}">Delete</button>
+                </div>
+              </div>
+            </div>
+          `);
+        });
+
+        // Docs
+        const $docs = $('#opsDocsList').empty();
+        (docsRes.ok && Array.isArray(docsRes.data) ? docsRes.data : []).forEach(d => {
+          $docs.append(`
+            <div class="list-group-item d-flex justify-content-between align-items-center">
+              <div>
+                <div class="fw-semibold small">${d.documentType} <span class="badge bg-light text-dark border ms-1">${d.status}</span></div>
+                <div class="text-muted" style="font-size:0.75rem;">${d.fileName || ''} ${d.documentNumber ? '• ' + d.documentNumber : ''} ${d.expiryDate ? '• Exp: ' + d.expiryDate : ''}</div>
+              </div>
+              <button class="btn btn-sm btn-outline-danger btn-ops-del-doc" data-did="${d.id}"><i class="bi bi-trash"></i></button>
+            </div>
+          `);
+        });
+
+        // Blocks
+        const $blocks = $('#opsBlocksList').empty();
+        (blocksRes.ok && Array.isArray(blocksRes.data) ? blocksRes.data : []).forEach(b => {
+          $blocks.append(`
+            <div class="list-group-item d-flex justify-content-between align-items-center">
+              <div class="small"><strong>${b.reason}</strong>: ${b.startTime} → ${b.endTime} ${b.notes ? '(' + b.notes + ')' : ''}</div>
+              <button class="btn btn-sm btn-outline-danger btn-ops-del-block" data-bid="${b.id}"><i class="bi bi-trash"></i></button>
+            </div>
+          `);
+        });
+
+        // Maintenance
+        const $maint = $('#opsMaintList').empty();
+        (maintRes.ok && Array.isArray(maintRes.data) ? maintRes.data : []).forEach(m => {
+          $maint.append(`
+            <div class="list-group-item d-flex justify-content-between align-items-center">
+              <div class="small"><strong>${m.maintenanceType}</strong> (${m.status}) — ${m.description || ''}</div>
+              ${m.status !== 'COMPLETED' ? `<button class="btn btn-sm btn-outline-success btn-ops-complete-maint" data-mid="${m.id}">Complete</button>` : ''}
+            </div>
+          `);
+        });
+
+        // Damage
+        const $dmg = $('#opsDamageList').empty();
+        (dmgRes.ok && Array.isArray(dmgRes.data) ? dmgRes.data : []).forEach(r => {
+          $dmg.append(`
+            <div class="list-group-item d-flex justify-content-between align-items-center">
+              <div class="small"><strong>${r.title}</strong> [${r.severity} • ${r.status}] — ${r.description || ''}</div>
+              ${r.status === 'OPEN' ? `<button class="btn btn-sm btn-outline-success btn-ops-repair-dmg" data-rid="${r.id}">Mark Repaired</button>` : ''}
+            </div>
+          `);
+        });
+      }
+
+      $(document).off('click', '.btn-open-ops-modal').on('click', '.btn-open-ops-modal', async function () {
+        activeOpsVehicleId = $(this).data('id');
+        $('#opsModalVehicleTitle').text($(this).data('name') || 'Manage Vehicle');
+        $('#opsModalVehicleMeta').text(`Vehicle ID #${activeOpsVehicleId}`);
+        await refreshOpsModal(activeOpsVehicleId);
+        new bootstrap.Modal(document.getElementById('ownerVehicleOpsModal')).show();
+      });
+
+      $(document).off('click', '#btnOpsUploadPhoto').on('click', '#btnOpsUploadPhoto', async function () {
+        const file = $('#opsPhotoFile')[0].files[0];
+        if (!file) return PedalPalNotifications.showToast('Choose a photo first.', 'warning');
+        const fd = new FormData();
+        fd.append('file', file);
+        const type = $('#opsPhotoType').val();
+        const primary = $('#opsPhotoPrimary').is(':checked');
+        const res = await PedalPalApi.vehicleUpload(`/owner/vehicles/${activeOpsVehicleId}/photos?photoType=${type}&primaryPhoto=${primary}`, fd);
+        if (!res.ok) return PedalPalNotifications.showToast(res.message, 'error');
+        PedalPalNotifications.showToast('Photo uploaded!', 'success');
+        $('#opsPhotoFile').val('');
+        await refreshOpsModal(activeOpsVehicleId);
+      });
+
+      $(document).off('click', '.btn-ops-primary-photo').on('click', '.btn-ops-primary-photo', async function () {
+        const pid = $(this).data('pid');
+        const res = await PedalPalApi.vehicleRequest(`/owner/vehicles/${activeOpsVehicleId}/photos/${pid}/primary`, { method: 'PATCH' });
+        if (!res.ok) return PedalPalNotifications.showToast(res.message, 'error');
+        await refreshOpsModal(activeOpsVehicleId);
+      });
+
+      $(document).off('click', '.btn-ops-del-photo').on('click', '.btn-ops-del-photo', async function () {
+        const pid = $(this).data('pid');
+        const res = await PedalPalApi.vehicleRequest(`/owner/vehicles/${activeOpsVehicleId}/photos/${pid}`, { method: 'DELETE' });
+        if (!res.ok) return PedalPalNotifications.showToast(res.message, 'error');
+        await refreshOpsModal(activeOpsVehicleId);
+      });
+
+      $(document).off('click', '#btnOpsUploadDoc').on('click', '#btnOpsUploadDoc', async function () {
+        const file = $('#opsDocFile')[0].files[0];
+        if (!file) return PedalPalNotifications.showToast('Choose a document file first.', 'warning');
+        const fd = new FormData();
+        fd.append('file', file);
+        const params = new URLSearchParams({ documentType: $('#opsDocType').val() });
+        if ($('#opsDocNumber').val().trim()) params.append('documentNumber', $('#opsDocNumber').val().trim());
+        if ($('#opsDocExpiry').val()) params.append('expiryDate', $('#opsDocExpiry').val());
+        const res = await PedalPalApi.vehicleUpload(`/owner/vehicles/${activeOpsVehicleId}/documents?${params.toString()}`, fd);
+        if (!res.ok) return PedalPalNotifications.showToast(res.message, 'error');
+        PedalPalNotifications.showToast('Document uploaded!', 'success');
+        $('#opsDocFile').val('');
+        await refreshOpsModal(activeOpsVehicleId);
+      });
+
+      $(document).off('click', '.btn-ops-del-doc').on('click', '.btn-ops-del-doc', async function () {
+        const did = $(this).data('did');
+        const res = await PedalPalApi.vehicleRequest(`/owner/vehicles/${activeOpsVehicleId}/documents/${did}`, { method: 'DELETE' });
+        if (!res.ok) return PedalPalNotifications.showToast(res.message, 'error');
+        await refreshOpsModal(activeOpsVehicleId);
+      });
+
+      $(document).off('click', '#btnOpsAddBlock').on('click', '#btnOpsAddBlock', async function () {
+        const startVal = $('#opsBlockStart').val();
+        const endVal = $('#opsBlockEnd').val();
+        if (!startVal || !endVal) return PedalPalNotifications.showToast('Select start and end time.', 'warning');
+        const res = await PedalPalApi.vehicleRequest(`/owner/vehicles/${activeOpsVehicleId}/availability-blocks`, {
+          method: 'POST',
+          body: {
+            startTime: new Date(startVal).toISOString(),
+            endTime: new Date(endVal).toISOString(),
+            reason: $('#opsBlockReason').val(),
+            notes: $('#opsBlockNotes').val().trim() || undefined
+          }
+        });
+        if (!res.ok) return PedalPalNotifications.showToast(res.message, 'error');
+        PedalPalNotifications.showToast('Availability block added!', 'success');
+        await refreshOpsModal(activeOpsVehicleId);
+      });
+
+      $(document).off('click', '.btn-ops-del-block').on('click', '.btn-ops-del-block', async function () {
+        const bid = $(this).data('bid');
+        const res = await PedalPalApi.vehicleRequest(`/owner/vehicles/${activeOpsVehicleId}/availability-blocks/${bid}`, { method: 'DELETE' });
+        if (!res.ok) return PedalPalNotifications.showToast(res.message, 'error');
+        await refreshOpsModal(activeOpsVehicleId);
+      });
+
+      $(document).off('click', '#btnOpsAddMaint').on('click', '#btnOpsAddMaint', async function () {
+        const desc = $('#opsMaintDesc').val().trim();
+        if (!desc) return PedalPalNotifications.showToast('Enter maintenance description.', 'warning');
+        const res = await PedalPalApi.vehicleRequest(`/owner/vehicles/${activeOpsVehicleId}/maintenance`, {
+          method: 'POST',
+          body: {
+            maintenanceType: $('#opsMaintType').val(),
+            description: desc,
+            scheduledDate: $('#opsMaintDate').val() || undefined
+          }
+        });
+        if (!res.ok) return PedalPalNotifications.showToast(res.message, 'error');
+        PedalPalNotifications.showToast('Maintenance logged!', 'success');
+        $('#opsMaintDesc').val('');
+        await refreshOpsModal(activeOpsVehicleId);
+      });
+
+      $(document).off('click', '.btn-ops-complete-maint').on('click', '.btn-ops-complete-maint', async function () {
+        const mid = $(this).data('mid');
+        const res = await PedalPalApi.vehicleRequest(`/owner/vehicles/${activeOpsVehicleId}/maintenance/${mid}/complete`, { method: 'POST' });
+        if (!res.ok) return PedalPalNotifications.showToast(res.message, 'error');
+        await refreshOpsModal(activeOpsVehicleId);
+      });
+
+      $(document).off('click', '#btnOpsAddDamage').on('click', '#btnOpsAddDamage', async function () {
+        const title = $('#opsDamageTitle').val().trim();
+        const description = $('#opsDamageDesc').val().trim();
+        if (!title || !description) return PedalPalNotifications.showToast('Enter damage title and description.', 'warning');
+        const res = await PedalPalApi.vehicleRequest(`/owner/vehicles/${activeOpsVehicleId}/damage-records`, {
+          method: 'POST',
+          body: { title, severity: $('#opsDamageSeverity').val(), description }
+        });
+        if (!res.ok) return PedalPalNotifications.showToast(res.message, 'error');
+        PedalPalNotifications.showToast('Damage record added!', 'success');
+        $('#opsDamageTitle').val('');
+        $('#opsDamageDesc').val('');
+        await refreshOpsModal(activeOpsVehicleId);
+      });
+
+      $(document).off('click', '.btn-ops-repair-dmg').on('click', '.btn-ops-repair-dmg', async function () {
+        const rid = $(this).data('rid');
+        const res = await PedalPalApi.vehicleRequest(`/owner/vehicles/${activeOpsVehicleId}/damage-records/${rid}`, {
+          method: 'PATCH',
+          body: { status: 'REPAIRED' }
+        });
+        if (!res.ok) return PedalPalNotifications.showToast(res.message, 'error');
+        await refreshOpsModal(activeOpsVehicleId);
+      });
+
+      // Fallback demo toggle / delete when not connected to backend
+      $(document).off('change', '.bike-avail-toggle').on('change', '.bike-avail-toggle', function () {
+        $(this).prop('checked', !$(this).prop('checked'));
+        PedalPalNotifications.showToast('Sign in with a live Owner account and start vehicle-service (8082) to manage availability.', 'info');
+      });
+
       $(document).off('click', '.btn-delete-bike').on('click', '.btn-delete-bike', function () {
-        PedalPalNotifications.showToast('Deleting vehicles will connect to Spring Boot Vehicle Service once ready.', 'info');
+        PedalPalNotifications.showToast('Sign in with a live Owner account and start vehicle-service (8082) to archive vehicles.', 'info');
       });
     },
 
-    initAddBike() {
+    async initAddBike() {
       const user = PedalPalStorage.getCurrentUser();
       if (!user) return;
 
       const urlParams = new URLSearchParams(window.location.search);
       const editId = urlParams.get('editId');
-      const imgPrefix = getImgPrefix();
+      const isNumericEdit = editId && /^\d+$/.test(String(editId));
 
-      // Multi-image state: up to 3 images
+      // Multi-image state: up to 3 images (preview + File)
       const uploadedPhotos = [null, null, null];
+      const uploadedFiles = [null, null, null];
 
-      function updateSlotUI(slotNum, dataUrl) {
+      function toggleEvSection() {
+        const cat = $('#bikeCategory').val() || '';
+        const fuel = $('#bikeFuel').val() || '';
+        const isEv = fuel === 'ELECTRIC' || cat.startsWith('ELECTRIC_');
+        $('#evSpecsSection').toggleClass('d-none', !isEv);
+      }
+      $(document).off('change', '#bikeCategory, #bikeFuel').on('change', '#bikeCategory, #bikeFuel', toggleEvSection);
+      toggleEvSection();
+
+      function updateSlotUI(slotNum, dataUrl, fileObj) {
         uploadedPhotos[slotNum - 1] = dataUrl;
+        if (fileObj !== undefined) {
+          uploadedFiles[slotNum - 1] = fileObj;
+        }
         const $slot = $(`#slotCard${slotNum}`);
         const $empty = $(`#slotEmpty${slotNum}`);
         const $filled = $(`#slotFilled${slotNum}`);
@@ -310,6 +665,7 @@ const Owner = (function () {
           $filled.addClass('d-none');
           $slot.css('border-style', 'dashed').css('border-color', '#e2d9cc');
           $(`#bikePhotoInput${slotNum}`).val('');
+          uploadedFiles[slotNum - 1] = null;
         }
 
         const count = uploadedPhotos.filter(Boolean).length;
@@ -329,40 +685,30 @@ const Owner = (function () {
 
         const reader = new FileReader();
         reader.onload = function (event) {
-          updateSlotUI(slotNum, event.target.result);
+          updateSlotUI(slotNum, event.target.result, file);
         };
         reader.readAsDataURL(file);
       }
 
-      // Slot click & change handlers
-      $(document).off('click', '.btn-choose-slot').on('click', '.btn-choose-slot', function (e) {
-        e.stopPropagation();
-        const slot = $(this).data('slot');
-        $(`#bikePhotoInput${slot}`).click();
-      });
-
       $(document).off('click', '.bike-photo-upload-slot').on('click', '.bike-photo-upload-slot', function (e) {
-        if ($(e.target).closest('.btn-slot-remove, .btn-slot-replace').length) return;
+        if ($(e.target).closest('label, input, .btn-slot-remove, .btn-slot-replace').length) return;
         const slot = $(this).data('slot');
         if (!uploadedPhotos[slot - 1]) {
-          $(`#bikePhotoInput${slot}`).click();
+          const inputEl = document.getElementById(`bikePhotoInput${slot}`);
+          if (inputEl) inputEl.click();
         }
       });
 
       $(document).off('click', '.btn-slot-remove').on('click', '.btn-slot-remove', function (e) {
         e.stopPropagation();
-        const slot = $(this).data('slot');
-        updateSlotUI(slot, null);
+        updateSlotUI($(this).data('slot'), null, null);
       });
 
-      // Bind file inputs
       [1, 2, 3].forEach(slotNum => {
         $(`#bikePhotoInput${slotNum}`).on('change', function (e) {
-          const file = e.target.files[0];
-          handleFileSelected(file, slotNum);
+          handleFileSelected(e.target.files[0], slotNum);
         });
 
-        // Drag & drop support
         const $slotCard = $(`#slotCard${slotNum}`);
         $slotCard.on('dragover dragenter', function (e) {
           e.preventDefault();
@@ -382,107 +728,201 @@ const Owner = (function () {
         });
       });
 
-      if (editId) {
-        const bike = PedalPalStorage.getBikeById(editId);
-        if (bike) {
+      if (isNumericEdit && typeof PedalPalApi !== 'undefined' && PedalPalApi.getToken()) {
+        const res = await PedalPalApi.vehicleRequest(`/owner/vehicles/${editId}`);
+        if (res.ok && res.data) {
+          const v = res.data;
           $('#addBikePageTitle').text('Edit Bike Listing');
           $('#addBikeSubmitBtnText').text('Save Changes');
-          $('#bikeName').val(bike.name);
-          $('#bikeBrand').val(bike.brand);
-          $('#bikeModel').val(bike.model);
-          $('#bikeRegNum').val(bike.registrationNumber);
-          $('#bikeCategory').val(bike.category);
-          $('#bikeFuel').val(bike.fuelType);
-          $('#bikeTransmission').val(bike.transmission);
-          $('#bikeYear').val(bike.manufacturingYear);
-          $('#bikeMileage').val(bike.mileageOrRange);
-          $('#bikeSeating').val(bike.seatingCapacity);
-          $('#bikeLocation').val(bike.location);
-          $('#bikePriceHour').val(bike.pricePerHour);
-          $('#bikePriceDay').val(bike.pricePerDay);
-          $('#bikePriceWeek').val(bike.pricePerWeek);
-          $('#bikeDeposit').val(bike.securityDeposit);
-          $('#bikeDesc').val(bike.description);
-
-          // Populate existing photos
-          const existingImages = Array.isArray(bike.images) && bike.images.length > 0
-            ? bike.images
-            : (bike.image ? [bike.image] : []);
-
-          existingImages.forEach((img, idx) => {
-            if (idx < 3) {
-              const src = (img.startsWith('data:') || img.startsWith('http://') || img.startsWith('https://'))
-                ? img
-                : (imgPrefix + img);
-              updateSlotUI(idx + 1, src);
-            }
-          });
+          $('#bikeName').val(v.name || '');
+          $('#bikeBrand').val(v.brand || '');
+          $('#bikeModel').val(v.model || '');
+          $('#bikeVariant').val(v.variant || '');
+          $('#bikeRegNum').val(v.registrationNumber || '');
+          $('#bikeCategory').val(v.category || 'SCOOTER');
+          $('#bikeFuel').val(v.fuelType || 'PETROL');
+          $('#bikeTransmission').val(v.transmission || 'AUTOMATIC');
+          $('#bikeYear').val(v.manufacturingYear || 2023);
+          $('#bikeColour').val(v.colour || '');
+          $('#bikeEngineCc').val(v.engineCapacityCc || '');
+          $('#bikeMileageKmpl').val(v.mileageKmpl || '');
+          $('#bikeSeating').val(v.seatingCapacity || 2);
+          $('#bikeCity').val(v.city || 'Pune');
+          $('#bikeArea').val(v.area || 'Kothrud');
+          $('#bikePickupAddress').val(v.pickupAddress || '');
+          $('#bikeDesc').val(v.description || '');
+          if (Array.isArray(v.features)) $('#bikeFeatures').val(v.features.join(', '));
+          if (v.pricing) {
+            $('#bikePriceHour').val(v.pricing.hourlyPrice ?? '');
+            $('#bikePriceDay').val(v.pricing.dailyPrice ?? '');
+            $('#bikePriceWeek').val(v.pricing.weeklyPrice ?? '');
+            $('#bikeDeposit').val(v.pricing.securityDeposit ?? '');
+            $('#bikeIncludedKm').val(v.pricing.includedKmPerDay ?? '');
+            $('#bikeExtraKmCharge').val(v.pricing.extraKmCharge ?? '');
+            $('#bikeLateFee').val(v.pricing.lateReturnChargePerHour ?? '');
+            $('#bikeCancellationPolicy').val(v.pricing.cancellationPolicy || 'MODERATE');
+            $('#bikeMinHours').val(v.pricing.minRentalHours ?? '');
+            $('#bikeMaxHours').val(v.pricing.maxRentalHours ?? '');
+            $('#bikeDeliveryAvailable').prop('checked', !!v.pricing.deliveryAvailable);
+            $('#bikeDeliveryCharge').val(v.pricing.deliveryCharge ?? 0);
+          }
+          if (v.rentalRules) {
+            $('#ruleHelmetIncluded').prop('checked', !!v.rentalRules.helmetIncluded);
+            $('#ruleHelmetCount').val(v.rentalRules.helmetCount ?? 1);
+            $('#ruleMinAge').val(v.rentalRules.minimumRenterAge ?? 18);
+            $('#ruleLicenceCategory').val(v.rentalRules.requiredLicenceCategory || 'MOTORCYCLE_WITH_GEAR');
+            $('#ruleOwnerInstructions').val(v.rentalRules.ownerInstructions || '');
+          }
+          if (v.evSpecification) {
+            $('#evBatteryKwh').val(v.evSpecification.batteryCapacityKwh ?? '');
+            $('#evBatteryHealth').val(v.evSpecification.batteryHealthPercent ?? '');
+            $('#evRangeKm').val(v.evSpecification.estimatedRangeKm ?? '');
+            $('#evChargeHours').val(v.evSpecification.chargingTimeHours ?? '');
+            $('#evConnectorType').val(v.evSpecification.chargingConnectorType || '');
+          }
+          toggleEvSection();
         }
       }
 
-      $('#addBikeForm').off('submit').on('submit', function (e) {
-        e.preventDefault();
+      async function saveVehicle(submitAfterSave) {
+        if (typeof PedalPalApi === 'undefined' || !PedalPalApi.getToken()) {
+          PedalPalNotifications.showToast('Please sign in with a live Owner account to save vehicles.', 'warning');
+          return;
+        }
 
         const name = $('#bikeName').val().trim();
         const brand = $('#bikeBrand').val().trim();
         const model = $('#bikeModel').val().trim();
         const reg = $('#bikeRegNum').val().trim();
-        const category = $('#bikeCategory').val();
-        const fuel = $('#bikeFuel').val();
-        const transmission = $('#bikeTransmission').val();
-        const year = parseInt($('#bikeYear').val()) || 2023;
-        const mileage = $('#bikeMileage').val().trim() || '45 km/l';
-        const seating = parseInt($('#bikeSeating').val()) || 2;
-        const location = $('#bikeLocation').val().trim() || `${user.area || 'Kothrud'}, Pune`;
-        const pHour = parseFloat($('#bikePriceHour').val()) || 40;
-        const pDay = parseFloat($('#bikePriceDay').val()) || 299;
-        const pWeek = parseFloat($('#bikePriceWeek').val()) || (pDay * 6);
-        const deposit = parseFloat($('#bikeDeposit').val()) || 500;
-        const desc = $('#bikeDesc').val().trim() || 'Clean, serviced two-wheeler ready for ride in Pune.';
+        const pickupAddress = $('#bikePickupAddress').val().trim();
+        const colour = $('#bikeColour').val().trim();
 
-        if (!name || !brand || !reg) {
-          alert('Please fill in the required fields (Name, Brand, Registration Number).');
+        if (!name || !brand || !model || !reg || !pickupAddress || !colour) {
+          PedalPalNotifications.showToast('Please fill all required fields (*).', 'warning');
           return;
         }
 
-        // Choose appropriate fallback vector image if no custom photos uploaded
-        let chosenFallbackImage = 'images/bikes/honda-activa-6g.svg';
-        if (category === 'Motorcycles') chosenFallbackImage = 'images/bikes/re-classic-350.svg';
-        else if (category === 'Electric Scooters') chosenFallbackImage = 'images/bikes/ather-450x.svg';
-        else if (category === 'Electric Bikes') chosenFallbackImage = 'images/bikes/revolt-rv400.svg';
+        const category = $('#bikeCategory').val();
+        const fuelType = $('#bikeFuel').val();
+        const isEv = fuelType === 'ELECTRIC' || category.startsWith('ELECTRIC_');
 
-        const validPhotos = uploadedPhotos.filter(Boolean);
-        const finalImages = validPhotos.length > 0 ? validPhotos : [chosenFallbackImage];
-        const primaryImage = finalImages[0];
+        const featuresList = ($('#bikeFeatures').val() || '')
+          .split(',')
+          .map(s => s.trim())
+          .filter(Boolean);
 
-        const bikeData = {
-          id: editId || 'bk-' + Date.now().toString().slice(-4),
-          ownerId: user.id,
-          name,
-          brand,
-          model,
-          registrationNumber: reg,
-          category,
-          fuelType: fuel,
-          transmission,
-          manufacturingYear: year,
-          mileageOrRange: mileage,
-          seatingCapacity: seating,
-          location,
-          pincode: "411038",
-          description: desc,
-          features: ["Sanitized Helmet Included", "Regularly Serviced", "Full Fuel / Charge Given"],
-          image: primaryImage,
-          images: finalImages,
-          pricePerHour: pHour,
-          pricePerDay: pDay,
-          pricePerWeek: pWeek,
-          securityDeposit: deposit,
-          isAvailable: true,
-          isApproved: true
+        const deliveryAvailable = $('#bikeDeliveryAvailable').is(':checked');
+
+        const pricingPayload = {
+          hourlyPrice: $('#bikePriceHour').val() ? Number($('#bikePriceHour').val()) : undefined,
+          dailyPrice: $('#bikePriceDay').val() ? Number($('#bikePriceDay').val()) : undefined,
+          weeklyPrice: $('#bikePriceWeek').val() ? Number($('#bikePriceWeek').val()) : undefined,
+          securityDeposit: $('#bikeDeposit').val() !== '' ? Number($('#bikeDeposit').val()) : 0,
+          includedKmPerDay: $('#bikeIncludedKm').val() ? Number($('#bikeIncludedKm').val()) : undefined,
+          extraKmCharge: $('#bikeExtraKmCharge').val() !== '' ? Number($('#bikeExtraKmCharge').val()) : undefined,
+          lateReturnChargePerHour: $('#bikeLateFee').val() !== '' ? Number($('#bikeLateFee').val()) : undefined,
+          minRentalHours: $('#bikeMinHours').val() ? Number($('#bikeMinHours').val()) : undefined,
+          maxRentalHours: $('#bikeMaxHours').val() ? Number($('#bikeMaxHours').val()) : undefined,
+          deliveryAvailable,
+          deliveryCharge: deliveryAvailable && $('#bikeDeliveryCharge').val() !== '' ? Number($('#bikeDeliveryCharge').val()) : undefined,
+          cancellationPolicy: $('#bikeCancellationPolicy').val()
         };
 
-        PedalPalNotifications.showToast('Adding/editing bikes will connect to Spring Boot Vehicle Service once ready.', 'info');
+        const basePayload = {
+          name,
+          category,
+          brand,
+          model,
+          variant: $('#bikeVariant').val().trim() || undefined,
+          manufacturingYear: parseInt($('#bikeYear').val(), 10) || 2023,
+          registrationNumber: reg,
+          fuelType,
+          transmission: $('#bikeTransmission').val(),
+          engineCapacityCc: $('#bikeEngineCc').val() ? parseInt($('#bikeEngineCc').val(), 10) : undefined,
+          seatingCapacity: parseInt($('#bikeSeating').val(), 10) || 2,
+          colour,
+          mileageKmpl: $('#bikeMileageKmpl').val() ? Number($('#bikeMileageKmpl').val()) : undefined,
+          description: $('#bikeDesc').val().trim() || undefined,
+          city: $('#bikeCity').val().trim() || 'Pune',
+          area: $('#bikeArea').val(),
+          pickupAddress,
+          features: featuresList,
+          rentalRules: {
+            helmetIncluded: $('#ruleHelmetIncluded').is(':checked'),
+            helmetCount: parseInt($('#ruleHelmetCount').val(), 10) || 1,
+            minimumRenterAge: parseInt($('#ruleMinAge').val(), 10) || 18,
+            requiredLicenceCategory: $('#ruleLicenceCategory').val(),
+            ownerInstructions: $('#ruleOwnerInstructions').val().trim() || undefined
+          }
+        };
+
+        if (isEv) {
+          basePayload.evSpecification = {
+            batteryCapacityKwh: $('#evBatteryKwh').val() ? Number($('#evBatteryKwh').val()) : undefined,
+            batteryHealthPercent: $('#evBatteryHealth').val() ? parseInt($('#evBatteryHealth').val(), 10) : undefined,
+            estimatedRangeKm: $('#evRangeKm').val() ? parseInt($('#evRangeKm').val(), 10) : undefined,
+            chargingTimeHours: $('#evChargeHours').val() ? Number($('#evChargeHours').val()) : undefined,
+            chargingConnectorType: $('#evConnectorType').val().trim() || undefined
+          };
+        }
+
+        let vehicleId = isNumericEdit ? editId : null;
+        if (isNumericEdit) {
+          const upd = await PedalPalApi.vehicleRequest(`/owner/vehicles/${editId}`, { method: 'PUT', body: basePayload });
+          if (!upd.ok) return PedalPalNotifications.showToast(upd.message, 'error');
+          const pr = await PedalPalApi.vehicleRequest(`/owner/vehicles/${editId}/pricing`, { method: 'PUT', body: pricingPayload });
+          if (!pr.ok) return PedalPalNotifications.showToast(pr.message, 'error');
+        } else {
+          basePayload.pricing = pricingPayload;
+          const crt = await PedalPalApi.vehicleRequest('/owner/vehicles', { method: 'POST', body: basePayload });
+          if (!crt.ok || !crt.data) return PedalPalNotifications.showToast(crt.message, 'error');
+          vehicleId = crt.data.id;
+        }
+
+        // Upload selected photos
+        for (let i = 0; i < uploadedFiles.length; i++) {
+          const f = uploadedFiles[i];
+          if (!f) continue;
+          const fd = new FormData();
+          fd.append('file', f);
+          await PedalPalApi.vehicleUpload(`/owner/vehicles/${vehicleId}/photos?photoType=EXTERIOR&primaryPhoto=${i === 0}`, fd);
+        }
+
+        // Upload selected legal documents
+        const docUploads = [
+          { el: '#docRcFile', type: 'REGISTRATION_CERTIFICATE' },
+          { el: '#docInsuranceFile', type: 'INSURANCE' },
+          { el: '#docPucFile', type: 'POLLUTION_CERTIFICATE' }
+        ];
+        for (const d of docUploads) {
+          const file = $(d.el)[0] && $(d.el)[0].files[0];
+          if (!file) continue;
+          const fd = new FormData();
+          fd.append('file', file);
+          await PedalPalApi.vehicleUpload(`/owner/vehicles/${vehicleId}/documents?documentType=${d.type}`, fd);
+        }
+
+        if (submitAfterSave) {
+          const sub = await PedalPalApi.vehicleRequest(`/owner/vehicles/${vehicleId}/submit`, { method: 'POST' });
+          if (!sub.ok) {
+            PedalPalNotifications.showToast(`Saved vehicle #${vehicleId}, but submit failed: ${sub.message}`, 'warning');
+            return;
+          }
+          PedalPalNotifications.showToast('Vehicle created and submitted for Admin approval!', 'success');
+        } else {
+          PedalPalNotifications.showToast('Vehicle saved as draft!', 'success');
+        }
+
+        setTimeout(() => { window.location.href = 'owner-bikes.html'; }, 800);
+      }
+
+      $('#addBikeForm').off('submit').on('submit', function (e) {
+        e.preventDefault();
+        saveVehicle(false);
+      });
+
+      $(document).off('click', '#btnCreateAndSubmitVehicle').on('click', '#btnCreateAndSubmitVehicle', function () {
+        saveVehicle(true);
       });
     },
 
@@ -530,7 +970,7 @@ const Owner = (function () {
       }
 
       function renderList() {
-        const allBookings = PedalPalStorage.getBookings({ ownerId });
+        const allBookings = [];
         updateMetricCounters(allBookings);
 
         const query = ($('#bookingSearchInput').val() || '').toLowerCase().trim();
@@ -707,14 +1147,15 @@ const Owner = (function () {
     initEarnings() {
       const user = PedalPalStorage.getCurrentUser();
       if (!user) return;
+      syncOwnerNavbar(user);
 
       const ownerId = user.id;
-      const myBookings = PedalPalStorage.getBookings({ ownerId });
+      const myBookings = [];
       const completed = myBookings.filter(b => b.bookingStatus === 'Completed');
 
-      let earnedThisMonth = 42500;
-      let pendingPayout = 3450;
-      const totalRides = completed.length + 14;
+      let earnedThisMonth = completed.reduce((sum, b) => sum + (b.rentAmount || 0), 0);
+      let pendingPayout = 0;
+      const totalRides = completed.length;
 
       function updateEarningsDisplay() {
         $('#earnMonthVal').text(`₹${earnedThisMonth.toLocaleString('en-IN')}`);
@@ -735,54 +1176,12 @@ const Owner = (function () {
         modal.show();
       });
 
-      // Confirm payout submission
+      // Payout submission (pending Spring Boot Payment Service)
       $(document).off('click', '#btnConfirmPayout').on('click', '#btnConfirmPayout', function () {
-        const $btn = $(this);
-        $btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-1"></span> Processing IMPS...');
-
-        setTimeout(() => {
-          const withdrawn = pendingPayout;
-          const netTransfer = Math.round(withdrawn * 0.99); // after 1% TDS
-          pendingPayout = 0;
-          updateEarningsDisplay();
-
-          const now = new Date();
-          const dateStr = now.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) +
-            ', ' + now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
-          const newId = 'PO-2026-092';
-          const randomUtr = 'UTR' + Math.floor(1000000000 + Math.random() * 9000000000);
-
-          $('#settlementHistoryTbody').prepend(`
-            <tr class="table-success table-opacity-10">
-              <td>
-                <span class="fw-bold text-dark font-monospace">${newId}</span>
-                <span class="badge bg-amber-subtle text-amber ms-1" style="font-size: 0.65rem;">INSTANT</span>
-              </td>
-              <td>${dateStr}</td>
-              <td>
-                <div class="d-flex align-items-center gap-1.5">
-                  <i class="bi bi-lightning-charge-fill text-warning"></i>
-                  <span>IMPS Fast Transfer to HDFC</span>
-                </div>
-              </td>
-              <td class="fw-bold text-success fs-6">₹${netTransfer.toLocaleString('en-IN')}</td>
-              <td><span class="badge bg-success-subtle text-success border"><i class="bi bi-check-circle-fill me-1"></i>Success</span></td>
-              <td class="font-monospace text-secondary small">${randomUtr}</td>
-              <td>
-                <button type="button" class="btn btn-sm btn-outline-secondary btn-download-receipt rounded-3 py-1 px-2" title="Download Receipt">
-                  <i class="bi bi-download"></i>
-                </button>
-              </td>
-            </tr>
-          `);
-
-          const modalEl = document.getElementById('instantPayoutModal');
-          const modalInstance = bootstrap.Modal.getInstance(modalEl);
-          if (modalInstance) modalInstance.hide();
-
-          $btn.prop('disabled', false).html('<i class="bi bi-check-lg me-1"></i> Confirm &amp; Transfer');
-          PedalPalNotifications.showToast(`₹${netTransfer.toLocaleString('en-IN')} transferred via IMPS to HDFC Bank!`, 'success');
-        }, 800);
+        const modalEl = document.getElementById('instantPayoutModal');
+        const modalInstance = modalEl ? bootstrap.Modal.getInstance(modalEl) : null;
+        if (modalInstance) modalInstance.hide();
+        PedalPalNotifications.showToast('Payout withdrawals will connect to Spring Boot Payment Service once ready.', 'info');
       });
 
       // Filter settlement table
@@ -816,32 +1215,44 @@ const Owner = (function () {
         return imgPrefix + avatarPath;
       }
 
+      function getHostExtras(u) {
+        try {
+          if (u && u.id) {
+            return JSON.parse(localStorage.getItem(`pedalpal_owner_meta_${u.id}`) || '{}');
+          }
+        } catch (e) {}
+        return {};
+      }
+
       function populateFields() {
         const u = PedalPalStorage.getCurrentUser() || user;
-        const avSrc = resolveAvatar(u.avatar);
+        const meta = getHostExtras(u);
+        const avSrc = resolveAvatar(getStoredAvatar(u));
         $('#hostAvatarImg').attr('src', avSrc);
         $('#navTopAvatar').attr('src', avSrc);
 
-        const firstName = (u.name || 'Host').trim().split(/\s+/)[0];
-        $('#profHostNameDisplay').text(u.name || 'Host Partner');
-        $('#profHostTradeDisplay').text(u.businessName || `${firstName} Two-Wheeler Rentals Pune`);
-        $('#profHostAreaDisplay').text(`${u.area || 'Kothrud'}, Pune, Maharashtra`);
+        $('#profHostNameDisplay').text(u.name || 'Host');
+        $('#profHostTradeDisplay').text(meta.businessName || 'Pune Fleet Host');
         $('#navUserName').text(u.name ? (u.name.split(' ')[0] + (u.name.split(' ')[1] ? ' ' + u.name.split(' ')[1][0] + '.' : '')) : 'Host');
 
+        // View Profile fields
+        $('#viewHostName').text(u.name || '--');
+        $('#viewHostEmail').text(u.email || '--');
+        $('#viewHostPhone').text(u.phone || '--');
+        $('#viewHostBusiness').text(meta.businessName || 'Not set');
+        $('#viewHostArea').text(meta.area || 'Not set');
+        $('#viewHostAddress').text(meta.workshopAddress || 'Not set');
+        if (u.accountStatus) {
+          $('#profHostStatusBadge').html(`<i class="bi bi-patch-check-fill me-1"></i>${u.accountStatus}`);
+        }
+
+        // Edit Profile inputs
         $('#hostLegalName').val(u.name || '');
-        $('#hostBusinessName').val(u.businessName || `${firstName} Two-Wheeler Rentals`);
-        $('#hostPhone').val(u.phone || '9822012345');
-        $('#hostSecondaryPhone').val(u.secondaryPhone || '+91 9876543210');
-        $('#hostEmail').val(u.email || 'suresh.bikes@gmail.com');
-        $('#hostArea').val(u.area || 'Kothrud');
-        $('#hostWorkshopAddress').val(u.workshopAddress || 'Shop 4, Gandhi Bhavan Chowk, Near City Pride, Kothrud, Pune - 411038');
-        $('#hostLandmark').val(u.landmark || 'Opposite City Pride Multiplex, 200m from Kothrud Bus Depot');
-        $('#hostPanNumber').val(u.panNumber || 'ABCDE1234F');
-        $('#hostGstin').val(u.gstin || '');
-        $('#hostOperatingHours').val(u.operatingHours || '08:00 AM – 09:30 PM');
-        $('#hostAdvanceNotice').val(u.advanceNotice || '1 hour');
-        $('#hostInstantBooking').prop('checked', u.instantBooking !== false);
-        $('#hostDeliveryAvailable').prop('checked', u.deliveryAvailable === true);
+        $('#hostBusinessName').val(meta.businessName || '');
+        $('#hostPhone').val(u.phone || '');
+        $('#hostEmail').val(u.email || '');
+        $('#hostArea').val(meta.area || '');
+        $('#hostWorkshopAddress').val(meta.workshopAddress || '');
       }
 
       populateFields();
@@ -885,6 +1296,7 @@ const Owner = (function () {
           const cur = PedalPalStorage.getCurrentUser();
           if (cur) {
             cur.avatar = base64;
+            try { localStorage.setItem(`pedalpal_avatar_${cur.id}`, base64); } catch (err) {}
             PedalPalStorage.setCurrentUser(cur);
             if (PedalPalStorage.saveUser) PedalPalStorage.saveUser(cur);
           }
@@ -903,6 +1315,7 @@ const Owner = (function () {
         const cur = PedalPalStorage.getCurrentUser();
         if (cur) {
           cur.avatar = 'images/avatars/default-user.svg';
+          try { localStorage.removeItem(`pedalpal_avatar_${cur.id}`); } catch (err) {}
           PedalPalStorage.setCurrentUser(cur);
           if (PedalPalStorage.saveUser) PedalPalStorage.saveUser(cur);
         }
@@ -922,23 +1335,29 @@ const Owner = (function () {
 
         const cur = Object.assign({}, PedalPalStorage.getCurrentUser() || user, apiRes.user);
         cur.name = apiRes.user.name;
-        cur.businessName = $('#hostBusinessName').val().trim();
-        cur.phone = $('#hostPhone').val().trim();
-        cur.secondaryPhone = $('#hostSecondaryPhone').val().trim();
-        cur.area = $('#hostArea').val();
-        cur.workshopAddress = $('#hostWorkshopAddress').val().trim();
-        cur.landmark = $('#hostLandmark').val().trim();
-        cur.panNumber = $('#hostPanNumber').val().trim().toUpperCase();
-        cur.gstin = $('#hostGstin').val().trim().toUpperCase();
-        cur.operatingHours = $('#hostOperatingHours').val().trim();
-        cur.advanceNotice = $('#hostAdvanceNotice').val();
-        cur.instantBooking = $('#hostInstantBooking').is(':checked');
-        cur.deliveryAvailable = $('#hostDeliveryAvailable').is(':checked');
+        const meta = {
+          businessName: $('#hostBusinessName').val().trim(),
+          area: $('#hostArea').val(),
+          workshopAddress: $('#hostWorkshopAddress').val().trim()
+        };
+        try {
+          if (cur.id) localStorage.setItem(`pedalpal_owner_meta_${cur.id}`, JSON.stringify(meta));
+        } catch (err) {}
 
         PedalPalStorage.setCurrentUser(cur);
 
         populateFields();
-        PedalPalNotifications.showToast('Host Profile updated in backend!', 'success');
+        PedalPalNotifications.showToast('Host Profile updated!', 'success');
+        setTimeout(() => { window.location.href = 'owner-profile.html'; }, 700);
+      });
+
+      // Eye toggle for Owner Security page
+      $(document).off('click', '.btn-toggle-owner-pwd').on('click', '.btn-toggle-owner-pwd', function () {
+        const $input = $($(this).data('target'));
+        if (!$input.length) return;
+        const isPwd = $input.attr('type') === 'password';
+        $input.attr('type', isPwd ? 'text' : 'password');
+        $(this).find('i').toggleClass('bi-eye bi-eye-slash');
       });
 
       // Owner Change Password -> PUT /api/users/me/password

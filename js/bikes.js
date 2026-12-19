@@ -215,22 +215,122 @@ const Bikes = (function () {
     `;
   }
 
+  function mapCategoryToBackend(cat) {
+    if (!cat || cat === 'all') return undefined;
+    const map = {
+      'Scooters': 'SCOOTER',
+      'Petrol Scooters': 'SCOOTER',
+      'Motorcycles': 'MOTORCYCLE',
+      'Electric Scooters': 'ELECTRIC_SCOOTER',
+      'Electric Bikes': 'ELECTRIC_BIKE'
+    };
+    return map[cat] || cat.toUpperCase().replace(/\s+/g, '_');
+  }
+
+  function mapBackendSummaryToCard(v) {
+    const imgUrl = v.primaryPhotoUrl
+      ? `http://localhost:8082${v.primaryPhotoUrl}`
+      : 'images/bikes/honda-activa-6g.svg';
+    return {
+      id: v.id,
+      name: v.name || `${v.brand || ''} ${v.model || ''}`.trim(),
+      category: v.category,
+      fuelType: v.fuelType === 'ELECTRIC' ? 'Electric' : (v.fuelType || 'Petrol'),
+      transmission: v.transmission || 'Automatic',
+      location: [v.area, v.city].filter(Boolean).join(', ') || 'Pune',
+      pricePerHour: v.hourlyPrice != null ? v.hourlyPrice : 45,
+      pricePerDay: v.dailyPrice != null ? v.dailyPrice : 349,
+      securityDeposit: v.securityDeposit != null ? v.securityDeposit : 500,
+      mileageOrRange: v.estimatedRangeKm ? `${v.estimatedRangeKm} km range` : 'Pune Verified',
+      image: imgUrl,
+      images: [imgUrl],
+      rating: '4.9',
+      reviewCount: 0,
+      totalTrips: 0,
+      isAvailable: true,
+      isApproved: !!v.verifiedBadge
+    };
+  }
+
   return {
-    renderGrid(containerId, filters = {}, sortOption = 'default') {
+    async renderGrid(containerId, filters = {}, sortOption = 'default') {
       const $container = $(containerId);
       if (!$container.length) return;
 
-      let bikes = PedalPalStorage.getBikes(filters);
+      const currentUser = (typeof PedalPalAuth !== 'undefined' && PedalPalAuth.getCurrentUser)
+        ? PedalPalAuth.getCurrentUser()
+        : null;
+      const isCustomerLoggedIn = !!(
+        currentUser &&
+        currentUser.role === 'customer' &&
+        typeof PedalPalApi !== 'undefined' &&
+        PedalPalApi.getToken()
+      );
 
-      // Sorting
-      if (sortOption === 'price_asc') {
-        bikes.sort((a, b) => a.pricePerDay - b.pricePerDay);
-      } else if (sortOption === 'price_desc') {
-        bikes.sort((a, b) => b.pricePerDay - a.pricePerDay);
-      } else if (sortOption === 'rating') {
-        bikes.sort((a, b) => b.rating - a.rating);
-      } else if (sortOption === 'trips') {
-        bikes.sort((a, b) => b.totalTrips - a.totalTrips);
+      let backendBikes = null;
+
+      if (typeof PedalPalApi !== 'undefined' && PedalPalApi.vehicleRequest) {
+        const params = new URLSearchParams({ size: '50' });
+        if (filters.location && filters.location !== 'all') params.append('area', filters.location);
+        const mappedCat = mapCategoryToBackend(filters.category);
+        if (mappedCat) params.append('category', mappedCat);
+        if (filters.fuel && filters.fuel !== 'all') params.append('fuelType', String(filters.fuel).toUpperCase());
+        if (filters.transmission && filters.transmission !== 'all') params.append('transmission', String(filters.transmission).toUpperCase());
+        if (filters.maxPrice) params.append('maxDailyPrice', String(filters.maxPrice));
+        if (filters.minRangeKm) params.append('minRangeKm', String(filters.minRangeKm));
+        if (sortOption === 'price_asc') {
+          params.append('sortBy', 'dailyPrice');
+          params.append('direction', 'asc');
+        } else if (sortOption === 'price_desc') {
+          params.append('sortBy', 'dailyPrice');
+          params.append('direction', 'desc');
+        }
+
+        const res = await PedalPalApi.vehicleRequest(`/vehicles?${params.toString()}`);
+        if (res.ok && res.data && Array.isArray(res.data.content)) {
+          backendBikes = await Promise.all(
+            res.data.content.map(async (summary) => {
+              const card = mapBackendSummaryToCard(summary);
+              const detRes = await PedalPalApi.vehicleRequest(`/vehicles/${summary.id}`);
+              if (detRes.ok && detRes.data && Array.isArray(detRes.data.photos) && detRes.data.photos.length > 0) {
+                const allUrls = detRes.data.photos.map(
+                  p => `http://localhost:8082/api/vehicles/${summary.id}/photos/${p.id}/file`
+                );
+                card.images = allUrls;
+                card.image = allUrls[0];
+              }
+              return card;
+            })
+          );
+          if (filters.search) {
+            const q = filters.search.toLowerCase();
+            backendBikes = backendBikes.filter(b =>
+              b.name.toLowerCase().includes(q) ||
+              (b.location && b.location.toLowerCase().includes(q))
+            );
+          }
+        }
+      }
+
+      let bikes = [];
+      if (isCustomerLoggedIn) {
+        bikes = backendBikes || [];
+      } else {
+        const demoBikes = PedalPalStorage.getBikes(filters);
+        bikes = (backendBikes && backendBikes.length > 0)
+          ? [...backendBikes, ...demoBikes]
+          : demoBikes;
+
+        // Sorting
+        if (sortOption === 'price_asc') {
+          bikes.sort((a, b) => a.pricePerDay - b.pricePerDay);
+        } else if (sortOption === 'price_desc') {
+          bikes.sort((a, b) => b.pricePerDay - a.pricePerDay);
+        } else if (sortOption === 'rating') {
+          bikes.sort((a, b) => b.rating - a.rating);
+        } else if (sortOption === 'trips') {
+          bikes.sort((a, b) => b.totalTrips - a.totalTrips);
+        }
       }
 
       $container.empty();
@@ -266,8 +366,88 @@ const Bikes = (function () {
       }
     },
 
-    loadBikeDetails(bikeId) {
-      const bike = PedalPalStorage.getBikeById(bikeId);
+    async loadBikeDetails(bikeId) {
+      let bike = null;
+      const isNumericId = /^\d+$/.test(String(bikeId || ''));
+
+      if (isNumericId && typeof PedalPalApi !== 'undefined' && PedalPalApi.vehicleRequest) {
+        const res = await PedalPalApi.vehicleRequest(`/vehicles/${bikeId}`);
+        if (res.ok && res.data) {
+          const v = res.data;
+          const photoUrls = Array.isArray(v.photos) && v.photos.length
+            ? v.photos.map(p => `http://localhost:8082/api/vehicles/${v.id}/photos/${p.id}/file`)
+            : ['images/bikes/honda-activa-6g.svg'];
+          bike = {
+            id: v.id,
+            ownerId: v.ownerId,
+            name: v.name || `${v.brand || ''} ${v.model || ''}`.trim(),
+            brand: v.brand || '',
+            model: v.variant ? `${v.model || ''} (${v.variant})`.trim() : (v.model || ''),
+            category: v.category,
+            fuelType: v.fuelType === 'ELECTRIC' ? 'Electric' : (v.fuelType || 'Petrol'),
+            transmission: v.transmission || 'Automatic',
+            manufacturingYear: v.manufacturingYear,
+            colour: v.colour || '--',
+            engineCapacityCc: v.engineCapacityCc,
+            evSpecification: v.evSpecification || null,
+            rentalRules: v.rentalRules || null,
+            registrationNumber: v.registrationNumber || 'MH12 Verified',
+            seatingCapacity: v.seatingCapacity || 2,
+            mileageOrRange: v.evSpecification && v.evSpecification.estimatedRangeKm
+              ? `${v.evSpecification.estimatedRangeKm} km range`
+              : (v.mileageKmpl ? `${v.mileageKmpl} km/l` : 'Pune Verified'),
+            location: [v.area, v.city].filter(Boolean).join(', ') || 'Pune',
+            description: v.description || 'Verified two-wheeler ready for ride in Pune.',
+            features: Array.isArray(v.features) && v.features.length ? v.features : ['Verified Host Vehicle'],
+            pricePerHour: v.pricing && v.pricing.hourlyPrice != null ? v.pricing.hourlyPrice : 45,
+            pricePerDay: v.pricing && v.pricing.dailyPrice != null ? v.pricing.dailyPrice : 349,
+            pricePerWeek: v.pricing && v.pricing.weeklyPrice != null ? v.pricing.weeklyPrice : 2099,
+            securityDeposit: v.pricing && v.pricing.securityDeposit != null ? v.pricing.securityDeposit : 500,
+            includedKmPerDay: v.pricing && v.pricing.includedKmPerDay != null ? v.pricing.includedKmPerDay : null,
+            extraKmCharge: v.pricing && v.pricing.extraKmCharge != null ? v.pricing.extraKmCharge : null,
+            cancellationPolicy: v.pricing && v.pricing.cancellationPolicy ? v.pricing.cancellationPolicy : 'MODERATE',
+            image: photoUrls[0],
+            images: photoUrls,
+            rating: '4.9',
+            reviewCount: 0,
+            isAvailable: true
+          };
+        }
+      }
+
+      if (!bike) {
+        bike = PedalPalStorage.getBikeById(bikeId);
+      }
+
+      // Wire Live Availability Checker
+      $(document).off('click', '#btnCheckAvailability').on('click', '#btnCheckAvailability', async function () {
+        const startVal = $('#availStartTime').val();
+        const endVal = $('#availEndTime').val();
+        const $out = $('#availCheckResult');
+        if (!startVal || !endVal) {
+          $out.html('<span class="text-warning">Select both pickup and return date/time.</span>');
+          return;
+        }
+        if (!isNumericId || typeof PedalPalApi === 'undefined' || !PedalPalApi.vehicleRequest) {
+          $out.html('<span class="text-info">Live availability check works for vehicles loaded from vehicle-service (8082).</span>');
+          return;
+        }
+        const qs = new URLSearchParams({
+          startTime: new Date(startVal).toISOString(),
+          endTime: new Date(endVal).toISOString()
+        });
+        const r = await PedalPalApi.vehicleRequest(`/vehicles/${bikeId}/availability?${qs.toString()}`);
+        if (!r.ok || !r.data) {
+          $out.html(`<span class="text-danger">${r.message || 'Could not check availability.'}</span>`);
+          return;
+        }
+        if (r.data.available) {
+          $out.html('<span class="text-success"><i class="bi bi-check-circle-fill me-1"></i>Available for your selected dates!</span>');
+        } else {
+          $out.html(`<span class="text-danger"><i class="bi bi-x-circle-fill me-1"></i>Unavailable: ${r.data.reason || 'Blocked or under maintenance'}</span>`);
+        }
+      });
+
       if (!bike) {
         $('#bikeDetailsContent').html(`
           <div class="empty-state-card my-5">
@@ -282,11 +462,17 @@ const Bikes = (function () {
 
       const imgPrefix = getImgPrefix();
       const prefix = getPathPrefix();
-      const owner = PedalPalStorage.getUserById(bike.ownerId) || { name: "Suresh Deshmukh", isVerified: true, badge: "Verified Owner", phone: "9822012345" };
-      const reviews = PedalPalStorage.getReviews(bike.id);
+      const storedOwner = !isNumericId ? PedalPalStorage.getUserById(bike.ownerId) : null;
+      const owner = storedOwner || {
+        name: bike.ownerId ? `Verified Pune Host (#${bike.ownerId})` : 'Verified Pune Host',
+        badge: 'Identity & RC Verified',
+        phone: 'Contact shared upon booking'
+      };
+      const reviews = isNumericId ? [] : PedalPalStorage.getReviews(bike.id);
 
       // Populate details page DOM elements
       $('#detailBikeName').text(bike.name);
+      $('#detailBikeNameHeading').text(bike.name);
       $('#detailBikeCategory').text(bike.category);
       $('#detailBikeRating').html(`★ ${bike.rating} <span class="text-muted">(${bike.reviewCount} customer reviews)</span>`);
       $('#detailBikeLocation').html(`<i class="bi bi-geo-alt text-teal me-1"></i>${bike.location}`);
@@ -325,14 +511,30 @@ const Bikes = (function () {
       }
 
       // Specs
-      $('#specBrand').text(bike.brand);
-      $('#specModel').text(bike.model);
-      $('#specRegNumber').text(bike.registrationNumber);
-      $('#specFuel').text(bike.fuelType);
-      $('#specTransmission').text(bike.transmission);
-      $('#specYear').text(bike.manufacturingYear);
-      $('#specMileage').text(bike.mileageOrRange);
-      $('#specSeating').text(`${bike.seatingCapacity} Persons`);
+      $('#specBrand').text(bike.brand || '--');
+      $('#specModel').text(bike.model || '--');
+      $('#specRegNumber').text(bike.registrationNumber || '--');
+      $('#specFuel').text(bike.fuelType || '--');
+      $('#specTransmission').text(bike.transmission || '--');
+      $('#specYear').text(bike.manufacturingYear || '--');
+      $('#specMileage').text(bike.mileageOrRange || '--');
+      $('#specSeating').text(`${bike.seatingCapacity || 2} Persons`);
+      $('#specColour').text(bike.colour || '--');
+
+      if (bike.evSpecification && bike.evSpecification.batteryCapacityKwh) {
+        $('#specPowerLabel').text('Battery Capacity');
+        $('#specPowerValue').text(`${bike.evSpecification.batteryCapacityKwh} kWh`);
+      } else {
+        $('#specPowerLabel').text('Engine Capacity');
+        $('#specPowerValue').text(bike.engineCapacityCc ? `${bike.engineCapacityCc} cc` : '--');
+      }
+
+      $('#specIncludedKm').text(
+        bike.includedKmPerDay
+          ? `${bike.includedKmPerDay} km/day${bike.extraKmCharge != null ? ` (₹${bike.extraKmCharge}/km extra)` : ''}`
+          : 'Unlimited / Standard'
+      );
+      $('#specCancellation').text(bike.cancellationPolicy || 'MODERATE');
 
       // Prices
       $('#detailPriceDay').text(`₹${bike.pricePerDay}`);
@@ -346,14 +548,41 @@ const Bikes = (function () {
       $featuresList.empty();
       if (bike.features) {
         bike.features.forEach(f => {
-          $featuresList.append(`<li class="mb-2 d-flex align-items-center gap-2"><i class="bi bi-check-circle-fill text-success"></i> <span class="fw-bold">${f}</span></li>`);
+          $featuresList.append(
+            `<span class="badge rounded-pill px-3 py-2 fw-semibold" style="background: rgba(13, 148, 136, 0.1); color: #0f766e; border: 1px solid rgba(13, 148, 136, 0.25); font-size: 0.85rem;">
+              <i class="bi bi-check-circle-fill text-success me-1"></i>${f}
+            </span>`
+          );
         });
+      }
+
+      // Rental Rules
+      const $rules = $('#detailRulesContainer').empty();
+      const rules = bike.rentalRules;
+      if (rules) {
+        const ruleItems = [
+          { label: 'Helmet', val: rules.helmetIncluded ? `Included (${rules.helmetCount || 1})` : 'Bring your own' },
+          { label: 'Min Rider Age', val: rules.minimumRenterAge ? `${rules.minimumRenterAge}+ Years` : '18+ Years' },
+          { label: 'Required Licence', val: rules.requiredLicenceCategory ? rules.requiredLicenceCategory.replace(/_/g, ' ') : 'Valid Indian DL' }
+        ];
+        ruleItems.forEach(item => {
+          $rules.append(`
+            <div class="col-12 col-md-4">
+              <div class="p-3 rounded-3 bg-light border h-100">
+                <small class="text-muted d-block mb-1">${item.label}</small>
+                <strong class="text-dark small">${item.val}</strong>
+              </div>
+            </div>
+          `);
+        });
+      } else {
+        $rules.html('<div class="col-12 small text-muted">Standard Pune two-wheeler rental terms &amp; valid Driving Licence required.</div>');
       }
 
       // Owner Info
       $('#detailOwnerName').text(owner.name);
-      $('#detailOwnerBadge').text(owner.badge || "Verified Owner");
-      $('#detailOwnerPhone').text("+91 " + owner.phone);
+      $('#detailOwnerBadge').text(owner.badge || 'Verified Owner');
+      $('#detailOwnerPhone').text(owner.phone && /^\d/.test(owner.phone) ? `+91 ${owner.phone}` : (owner.phone || 'Contact shared upon booking'));
 
       // Action buttons
       $('#detailBookBtn').attr('href', `${prefix}booking.html?id=${bike.id}`);
@@ -362,6 +591,7 @@ const Bikes = (function () {
       }
 
       $('#detailCompareBtn').attr('data-id', bike.id);
+      $('#detailWishlistBtn').attr('data-id', bike.id);
 
       // Render Reviews
       const $revContainer = $('#detailReviewsContainer');
@@ -384,12 +614,17 @@ const Bikes = (function () {
       }
 
       // Similar bikes in same category
-      const similar = PedalPalStorage.getBikes({ category: bike.category }).filter(b => b.id !== bike.id).slice(0, 3);
+      const similar = isNumericId ? [] : PedalPalStorage.getBikes({ category: bike.category }).filter(b => b.id !== bike.id).slice(0, 3);
       const $similarContainer = $('#similarBikesGrid');
       $similarContainer.empty();
-      similar.forEach(b => {
-        $similarContainer.append(renderBikeCard(b));
-      });
+      if (similar.length === 0) {
+        $similarContainer.closest('section').addClass('d-none');
+      } else {
+        $similarContainer.closest('section').removeClass('d-none');
+        similar.forEach(b => {
+          $similarContainer.append(renderBikeCard(b));
+        });
+      }
     }
   };
 })();

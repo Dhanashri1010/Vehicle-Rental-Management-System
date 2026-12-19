@@ -12,13 +12,48 @@ const Comparison = (function () {
     return window.location.pathname.includes('/pages/') ? '../' : '';
   }
 
+  async function resolveCompareBike(id) {
+    if (/^\d+$/.test(String(id || '')) && typeof PedalPalApi !== 'undefined' && PedalPalApi.vehicleRequest) {
+      const res = await PedalPalApi.vehicleRequest(`/vehicles/${id}`);
+      if (res.ok && res.data) {
+        const v = res.data;
+        const photos = Array.isArray(v.photos) ? v.photos : [];
+        const primary = photos.find(p => p.primaryPhoto) || photos[0];
+        const photoUrl = (primary && primary.id)
+          ? `http://localhost:8082/api/vehicles/${v.id}/photos/${primary.id}/file`
+          : 'images/bikes/honda-activa-6g-1.jpg';
+        return {
+          id: v.id,
+          name: v.name || `${v.brand || ''} ${v.model || ''}`.trim(),
+          category: v.category,
+          fuelType: v.fuelType === 'ELECTRIC' ? 'Electric' : (v.fuelType || 'Petrol'),
+          transmission: v.transmission || 'Automatic',
+          mileageOrRange: v.evSpecification && v.evSpecification.estimatedRangeKm
+            ? `${v.evSpecification.estimatedRangeKm} km range`
+            : (v.mileageKmpl ? `${v.mileageKmpl} km/l` : 'Pune Verified'),
+          location: [v.area, v.city].filter(Boolean).join(', ') || 'Pune',
+          pricePerHour: v.pricing && v.pricing.hourlyPrice != null ? v.pricing.hourlyPrice : 45,
+          pricePerDay: v.pricing && v.pricing.dailyPrice != null ? v.pricing.dailyPrice : 349,
+          pricePerWeek: v.pricing && v.pricing.weeklyPrice != null ? v.pricing.weeklyPrice : 2099,
+          securityDeposit: v.pricing && v.pricing.securityDeposit != null ? v.pricing.securityDeposit : 500,
+          rating: '4.9',
+          reviewCount: 0,
+          features: Array.isArray(v.features) ? v.features : [],
+          image: photoUrl
+        };
+      }
+    }
+    return PedalPalStorage.getBikeById(id);
+  }
+
   return {
-    renderComparisonMatrix(containerId) {
+    async renderComparisonMatrix(containerId) {
       const $container = $(containerId);
       if (!$container.length) return;
 
       const compareIds = PedalPalStorage.getCompareList();
-      const bikes = compareIds.map(id => PedalPalStorage.getBikeById(id)).filter(b => b !== null);
+      const resolved = await Promise.all(compareIds.map(id => resolveCompareBike(id)));
+      const bikes = resolved.filter(b => b !== null);
       const prefix = getPathPrefix();
       const imgPrefix = getImgPrefix();
 
@@ -32,22 +67,9 @@ const Comparison = (function () {
               <a href="${prefix}bikes.html" class="btn btn-pedal-accent px-4 py-2">
                 <i class="bi bi-search me-1"></i> Explore Bikes Catalog
               </a>
-              <button type="button" class="btn btn-pedal-outline px-4 py-2" id="btnLoadSampleCompare">
-                <i class="bi bi-magic me-1"></i> Sample Compare: Activa vs Classic 350 vs Ather
-              </button>
             </div>
           </div>
         `);
-
-        $('#btnLoadSampleCompare').off('click').on('click', function () {
-          PedalPalStorage.addToCompare('bk-01');
-          PedalPalStorage.addToCompare('bk-02');
-          PedalPalStorage.addToCompare('bk-03');
-          PedalPalComparison.renderComparisonMatrix(containerId);
-          if (window.PedalPalNotifications) {
-            PedalPalNotifications.showToast('Sample comparison loaded (Activa 6G, Classic 350, Ather 450X)', 'success');
-          }
-        });
         return;
       }
 
@@ -70,7 +92,7 @@ const Comparison = (function () {
                 <i class="bi bi-x"></i>
               </button>
               <div class="compare-bike-thumb-box">
-                <img src="${imgPrefix + bike.image}" alt="${bike.name}" class="compare-bike-thumb-img">
+                <img src="${(bike.image && (bike.image.startsWith('http') || bike.image.startsWith('data:'))) ? bike.image : (imgPrefix + bike.image)}" alt="${bike.name}" class="compare-bike-thumb-img">
               </div>
               <div class="fw-bold text-dark fs-6 text-truncate mb-0" title="${bike.name}">${bike.name}</div>
               <div class="text-muted small text-truncate mb-2">${bike.brand} ${bike.model}</div>

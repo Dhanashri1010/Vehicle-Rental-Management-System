@@ -926,3 +926,24 @@ input:checked + .slider-custom:before {
   transform: translateX(22px);
 }
 
+
+/* Clean Warm Amber-themed User Dropdown Menu */
+.owner-portal-body .dropdown-menu {
+  min-width: 230px;
+  border: 1px solid #f0e4d2 !important;
+  box-shadow: 0 14px 34px -8px rgba(120, 53, 15, 0.14) !important;
+}
+.owner-portal-body .dropdown-menu .dropdown-item {
+  color: #334155;
+  font-size: 0.9rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.owner-portal-body .dropdown-menu .dropdown-item:hover {
+  background-color: #fffbeb;
+  color: #b45309;
+}
+.owner-portal-body .dropdown-menu .dropdown-item.active,
+.owner-portal-body .dropdown-menu .dropdown-item:active {
+  background-color: #fef3c7 !important;
+  color: #92400e !important;
+}

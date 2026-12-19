@@ -388,9 +388,9 @@ const Storage = (function () {
         setLocal(KEYS.NOTIFICATIONS, notifications);
       }
 
-      // 7. WISHLIST & COMPARE defaults
-      if (!getLocal(KEYS.WISHLIST)) setLocal(KEYS.WISHLIST, ["bk-01", "bk-03"]);
-      if (!getLocal(KEYS.COMPARE)) setLocal(KEYS.COMPARE, ["bk-01", "bk-07"]);
+      // 7. WISHLIST & COMPARE defaults (start empty; no hardcoded wishlist bikes)
+      if (!getLocal(KEYS.WISHLIST)) setLocal(KEYS.WISHLIST, []);
+      if (!getLocal(KEYS.COMPARE)) setLocal(KEYS.COMPARE, []);
 
       console.log('PedalPal Storage ready. Total bikes:', bikes.length, 'Total bookings:', bookings.length);
       return true;
@@ -624,12 +624,16 @@ const Storage = (function () {
       return null;
     },
 
-    // WISHLIST API
+    // WISHLIST API (scoped per logged-in user)
     getWishlist() {
-      return getLocal(KEYS.WISHLIST, []);
+      const user = this.getCurrentUser();
+      const key = user && user.id ? `${KEYS.WISHLIST}_${user.id}` : KEYS.WISHLIST;
+      return getLocal(key, []);
     },
 
     toggleWishlist(bikeId) {
+      const user = this.getCurrentUser();
+      const key = user && user.id ? `${KEYS.WISHLIST}_${user.id}` : KEYS.WISHLIST;
       let list = this.getWishlist();
       const idx = list.indexOf(bikeId);
       let isSaved = false;
@@ -640,7 +644,7 @@ const Storage = (function () {
         list.push(bikeId);
         isSaved = true;
       }
-      setLocal(KEYS.WISHLIST, list);
+      setLocal(key, list);
       return isSaved;
     },
 

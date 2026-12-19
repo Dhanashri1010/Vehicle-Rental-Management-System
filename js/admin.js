@@ -14,22 +14,63 @@ const Admin = (function () {
     return window.location.pathname.includes('/pages/') ? '../' : '';
   }
 
-  return {
-    initDashboard() {
-      const users = PedalPalStorage.getUsers();
-      const bikes = PedalPalStorage.getBikes();
-      const bookings = PedalPalStorage.getBookings();
+  async function fetchAdminPhotoUrl(vehicleId, photoId) {
+    try {
+      const token = PedalPalApi.getToken();
+      const resp = await fetch(`${PedalPalApi.VEHICLE_BASE_URL}/admin/vehicles/${vehicleId}/photos/${photoId}/file`, {
+        headers: token ? { 'Authorization': `Bearer ${token}` } : {}
+      });
+      if (!resp.ok) return null;
+      const blob = await resp.blob();
+      return URL.createObjectURL(blob);
+    } catch (e) {
+      return null;
+    }
+  }
 
-      const totalCustomers = users.filter(u => u.role === 'customer').length;
-      const totalOwners = users.filter(u => u.role === 'owner').length;
+  return {
+    async initDashboard() {
+      let bikes = [];
+      if (typeof PedalPalApi !== 'undefined' && PedalPalApi.getToken() && PedalPalApi.vehicleRequest) {
+        const res = await PedalPalApi.vehicleRequest('/admin/vehicles?size=50');
+        if (res.ok && res.data && Array.isArray(res.data.content)) {
+          bikes = await Promise.all(
+            res.data.content.map(async (s) => {
+              const det = await PedalPalApi.vehicleRequest(`/admin/vehicles/${s.id}`);
+              const v = (det.ok && det.data) ? det.data : s;
+              const photos = Array.isArray(v.photos) ? v.photos : [];
+              const primary = photos.find(p => p.primaryPhoto) || photos[0];
+              let imgUrl = 'images/bikes/honda-activa-6g-1.jpg';
+              if (primary && primary.id) {
+                const blobUrl = await fetchAdminPhotoUrl(v.id, primary.id);
+                if (blobUrl) imgUrl = blobUrl;
+              }
+              return {
+                id: v.id,
+                name: v.name || `${v.brand || ''} ${v.model || ''}`.trim(),
+                registrationNumber: v.registrationNumber,
+                category: v.category,
+                fuelType: v.fuelType || 'PETROL',
+                location: [v.area, v.city].filter(Boolean).join(', ') || 'Pune',
+                pricePerDay: v.pricing && v.pricing.dailyPrice != null ? v.pricing.dailyPrice : 0,
+                isApproved: v.verificationStatus === 'APPROVED',
+                image: imgUrl
+              };
+            })
+          );
+        }
+      }
+
+      const totalCustomers = 0;
+      const totalOwners = 0;
       const totalBikes = bikes.length;
       const pendingBikes = bikes.filter(b => !b.isApproved);
       const pendingApprovals = pendingBikes.length;
-      const totalBookings = bookings.length;
-      const activeTripsCount = bookings.filter(b => b.bookingStatus === 'Confirmed' || b.bookingStatus === 'Active').length || 14;
-      const grossRevenue = bookings.filter(b => b.paymentStatus === 'Paid').reduce((sum, b) => sum + (b.totalAmount || 0), 0) + 74500;
-      const platformCommission = Math.round(grossRevenue * 0.10);
-      const escrowTotal = 32500;
+      const totalBookings = 0;
+      const activeTripsCount = 0;
+      const grossRevenue = 0;
+      const platformCommission = 0;
+      const escrowTotal = 0;
 
       // Stats DOM
       $('#adminTotalCust').text(totalCustomers);
@@ -44,7 +85,7 @@ const Admin = (function () {
 
       // 1. Render Immediate Approvals Desk
       function renderApprovalsDesk() {
-        const currentPending = PedalPalStorage.getBikes().filter(b => !b.isApproved);
+        const currentPending = bikes.filter(b => !b.isApproved);
         const $desk = $('#adminApprovalsDeskContainer');
         $('#adminPendingBadgeCount').text(currentPending.length);
         $('#adminPendingApprovals').text(currentPending.length);
@@ -67,10 +108,13 @@ const Admin = (function () {
 
         const imgPrefix = getImgPrefix();
         currentPending.forEach(b => {
+          const thumbSrc = (b.image && (b.image.startsWith('http') || b.image.startsWith('data:') || b.image.startsWith('blob:')))
+            ? b.image
+            : (imgPrefix + (b.image || 'images/bikes/honda-activa-6g-1.jpg'));
           $desk.append(`
             <div class="approvals-desk-row" id="desk-bike-${b.id}">
               <div class="d-flex align-items-center gap-3">
-                <img src="${imgPrefix + b.image}" alt="${b.name}" class="approval-thumb">
+                <img src="${thumbSrc}" alt="${b.name}" class="approval-thumb">
                 <div class="approval-info-main">
                   <div class="d-flex align-items-center gap-2 flex-wrap">
                     <span class="approval-title">${b.name}</span>
@@ -120,63 +164,13 @@ const Admin = (function () {
         }
       });
 
-      // 2. Render Recent Bookings Table with Filters
+      // 2. Render Recent Bookings Table with Filters (empty until Booking Service is connected)
       function renderRecentBookings(statusFilter = 'all') {
-        const allBookings = PedalPalStorage.getBookings();
         const $tbody = $('#adminRecentBookingsTbody');
         if (!$tbody.length) return;
         $tbody.empty();
 
-        let filtered = allBookings;
-        if (statusFilter !== 'all') {
-          filtered = allBookings.filter(b => b.bookingStatus.toLowerCase() === statusFilter.toLowerCase());
-        }
-
-        if (filtered.length === 0) {
-          $tbody.html('<tr><td colspan="6" class="text-center py-4 text-muted">No booking records found for this filter.</td></tr>');
-          return;
-        }
-
-        filtered.slice(0, 7).forEach(b => {
-          const rawStatus = (b.bookingStatus || 'Confirmed');
-          const sLower = rawStatus.toLowerCase();
-          let statusStyle = 'status-confirmed';
-          if (sLower.includes('request') || sLower.includes('pending')) statusStyle = 'status-requested';
-          else if (sLower.includes('complete')) statusStyle = 'status-completed';
-          else if (sLower.includes('cancel') || sLower.includes('reject')) statusStyle = 'status-rejected';
-
-          $tbody.append(`
-            <tr>
-              <td>
-                <span class="fw-bold font-monospace" style="color: var(--admin-primary); font-size: 0.84rem;">${b.bookingReference}</span>
-                <div class="text-muted" style="font-size: 0.72rem;">${b.pickupDate ? b.pickupDate.split('T')[0] : 'Today'}</div>
-              </td>
-              <td>
-                <div class="fw-bold text-dark" style="font-size: 0.86rem;">${b.customerName}</div>
-                <div class="text-muted" style="font-size: 0.74rem;">${b.customerPhone || '9876543210'}</div>
-              </td>
-              <td>
-                <div class="fw-semibold text-dark" style="font-size: 0.86rem;">${b.bikeName}</div>
-                <div class="text-muted" style="font-size: 0.72rem;"><i class="bi bi-shield-check text-success me-1"></i>MH RTO Verified</div>
-              </td>
-              <td>
-                <div class="fw-bold text-dark" style="font-size: 0.86rem;">₹${b.totalAmount}</div>
-                <div class="text-muted" style="font-size: 0.72rem;">Comm: ₹${Math.round(b.totalAmount * 0.10)}</div>
-              </td>
-              <td>
-                <span class="admin-status-badge ${statusStyle}">
-                  <span class="pulse-dot" style="width: 5px; height: 5px; border-radius: 50%; background: currentColor;"></span>
-                  ${rawStatus}
-                </span>
-              </td>
-              <td class="text-end">
-                <a href="admin-bookings.html?ref=${b.bookingReference}" class="btn btn-sm btn-admin-outline" style="font-size: 0.75rem; height: 28px; padding: 2px 10px;">
-                  <i class="bi bi-file-earmark-text me-1"></i>Audit
-                </a>
-              </td>
-            </tr>
-          `);
-        });
+        $tbody.html('<tr><td colspan="6" class="text-center py-4 text-muted">No live booking records yet. Records will appear once Booking Service is connected.</td></tr>');
       }
 
       renderRecentBookings('all');
@@ -376,8 +370,8 @@ const Admin = (function () {
       }
 
       function renderTable(searchTerm = '') {
-        const users = PedalPalStorage.getUsers().filter(u => u.role === 'customer');
-        const bookings = PedalPalStorage.getBookings();
+        const users = [];
+        const bookings = [];
         const $tbody = $('#adminCustomersTbody');
         $tbody.empty();
 
@@ -610,8 +604,8 @@ const Admin = (function () {
       }
 
       function renderTable(searchTerm = '') {
-        const owners = PedalPalStorage.getUsers().filter(u => u.role === 'owner');
-        const bikes = PedalPalStorage.getBikes();
+        const owners = [];
+        const bikes = [];
         const $tbody = $('#adminOwnersTbody');
         $tbody.empty();
 
@@ -827,10 +821,49 @@ const Admin = (function () {
       });
     },
 
-    initBikes() {
+    async initBikes() {
       let currentCategory = 'all';
       let currentApprovalFilter = 'all';
       let currentLocationFilter = 'all';
+      let backendBikes = null;
+
+      async function loadAdminVehiclesIfAvailable() {
+        const hasToken = typeof PedalPalApi !== 'undefined' && !!PedalPalApi.getToken();
+        if (!hasToken || !PedalPalApi.vehicleRequest) return;
+        const res = await PedalPalApi.vehicleRequest('/admin/vehicles?size=50');
+        if (res.ok && res.data && Array.isArray(res.data.content)) {
+          backendBikes = await Promise.all(
+            res.data.content.map(async (summary) => {
+              const detRes = await PedalPalApi.vehicleRequest(`/admin/vehicles/${summary.id}`);
+              const v = (detRes.ok && detRes.data) ? detRes.data : summary;
+              const photos = Array.isArray(v.photos) ? v.photos : [];
+              const primary = photos.find(p => p.primaryPhoto) || photos[0];
+              const isApp = v.verificationStatus === 'APPROVED';
+              let photoUrl = 'images/bikes/honda-activa-6g-1.jpg';
+              if (primary && primary.id) {
+                const blobUrl = await fetchAdminPhotoUrl(v.id, primary.id);
+                if (blobUrl) photoUrl = blobUrl;
+              }
+
+              return {
+                id: v.id,
+                name: v.name || `${v.brand || ''} ${v.model || ''}`.trim(),
+                registrationNumber: v.registrationNumber,
+                category: v.category,
+                fuelType: v.fuelType === 'ELECTRIC' ? 'Electric' : (v.fuelType || 'Petrol'),
+                location: [v.area, v.city].filter(Boolean).join(', ') || 'Pune',
+                pricePerDay: v.pricing && v.pricing.dailyPrice != null ? v.pricing.dailyPrice : 0,
+                isApproved: isApp,
+                verificationStatus: v.verificationStatus,
+                listingStatus: v.listingStatus,
+                image: photoUrl
+              };
+            })
+          );
+        }
+      }
+
+      await loadAdminVehiclesIfAvailable();
 
       function updateBikeStats(bikes) {
         const total = bikes.length;
@@ -847,7 +880,7 @@ const Admin = (function () {
       }
 
       function renderTable(searchTerm = '') {
-        let bikes = PedalPalStorage.getBikes();
+        let bikes = backendBikes !== null ? backendBikes : [];
         const $tbody = $('#adminBikesTbody');
         const imgPrefix = getImgPrefix();
         $tbody.empty();
@@ -892,12 +925,15 @@ const Admin = (function () {
         filtered.forEach(b => {
           const isApp = !!b.isApproved;
           const isElectric = b.fuelType === 'Electric' || (b.category && b.category.toLowerCase().includes('electric'));
+          const imgSrc = (b.image && (b.image.startsWith('http') || b.image.startsWith('data:') || b.image.startsWith('blob:')))
+            ? b.image
+            : (imgPrefix + (b.image || 'images/bikes/honda-activa-6g.svg'));
 
           $tbody.append(`
             <tr id="admin-bike-row-${b.id}">
               <td>
                 <div class="d-flex align-items-center gap-3">
-                  <img src="${imgPrefix + b.image}" alt="${b.name}" class="rounded border" width="54" height="38" style="object-fit: cover;" onerror="this.src='${imgPrefix}images/bikes/honda-activa.jpg'">
+                  <img src="${imgSrc}" alt="${b.name}" class="rounded border" width="54" height="38" style="object-fit: cover;" onerror="this.src='${imgPrefix}images/bikes/honda-activa-6g.svg'">
                   <div>
                     <div class="fw-bold text-dark" style="font-size: 0.88rem;">${b.name}</div>
                     <span class="badge" style="background-color: var(--admin-wash); color: var(--admin-primary); border: 1px solid var(--admin-wash-border); font-size: 0.72rem; font-family: monospace;">
@@ -930,6 +966,9 @@ const Admin = (function () {
                 <div class="d-inline-flex gap-1">
                   <button class="btn btn-sm ${isApp ? 'btn-outline-warning' : 'btn-success'} btn-admin-toggle-approve" data-id="${b.id}" style="font-size: 0.76rem; height: 30px; padding: 2px 9px;" title="${isApp ? 'Unpublish / Revoke Approval' : 'Approve & Publish Live'}">
                     <i class="bi ${isApp ? 'bi-x-circle me-1' : 'bi-check-circle me-1'}"></i>${isApp ? 'Revoke' : 'Approve'}
+                  </button>
+                  <button class="btn btn-sm btn-outline-primary btn-admin-verify-modal" data-id="${b.id}" data-name="${b.name}" style="font-size: 0.76rem; height: 30px; padding: 2px 8px;" title="Verification Decisions, Docs &amp; History">
+                    <i class="bi bi-shield-check"></i>
                   </button>
                   <button class="btn btn-sm btn-admin-outline btn-view-bike-modal" data-id="${b.id}" style="font-size: 0.76rem; height: 30px; padding: 2px 8px;" title="View Vehicle Specs & RC">
                     <i class="bi bi-eye"></i>
@@ -969,13 +1008,120 @@ const Admin = (function () {
       renderTable();
 
       // Toggle Approval Action
-      $(document).off('click', '.btn-admin-toggle-approve').on('click', '.btn-admin-toggle-approve', function (e) {
+      $(document).off('click', '.btn-admin-toggle-approve').on('click', '.btn-admin-toggle-approve', async function (e) {
         e.preventDefault();
         const id = $(this).closest('.btn-admin-toggle-approve').data('id') || $(this).data('id');
         if (!id || id === 'undefined') return;
+
+        if (/^\d+$/.test(String(id)) && backendBikes !== null && PedalPalApi.vehicleRequest) {
+          const bike = backendBikes.find(b => String(b.id) === String(id));
+          const action = bike && bike.isApproved ? 'suspend' : 'approve';
+          const body = action === 'suspend' ? { reason: 'Suspended by Admin' } : undefined;
+          const res = await PedalPalApi.vehicleRequest(`/admin/vehicles/${id}/${action}`, { method: 'POST', body });
+          if (!res.ok) return PedalPalNotifications.showToast(res.message, 'error');
+          PedalPalNotifications.showToast(`Vehicle #${id}: ${action} succeeded`, 'success');
+          await loadAdminVehiclesIfAvailable();
+          renderTable($('#adminBikeSearchInput').val().trim());
+          return;
+        }
+
         const isApp = PedalPalStorage.toggleBikeApproval(id);
         PedalPalNotifications.showToast(`Listing #${id} approval status set to ${isApp ? 'APPROVED & LIVE' : 'PENDING'}`, isApp ? 'success' : 'info');
         renderTable($('#adminBikeSearchInput').val().trim());
+      });
+
+      // Open Admin Verification, Documents & History Modal
+      let activeAdminVehicleId = null;
+
+      async function refreshAdminVerifyModal(vehicleId) {
+        const $docs = $('#adminVerifyDocsList').empty();
+        const $hist = $('#adminVerifyHistoryList').empty();
+
+        if (!/^\d+$/.test(String(vehicleId)) || typeof PedalPalApi === 'undefined' || !PedalPalApi.vehicleRequest || !PedalPalApi.getToken()) {
+          $docs.html('<div class="list-group-item small text-muted">Connect to vehicle-service (8082) with an Admin JWT to inspect uploaded RC/Insurance/PUC documents.</div>');
+          $hist.html('<div class="list-group-item small text-muted">Status history loads from vehicle-service (8082).</div>');
+          return;
+        }
+
+        const [docsRes, histRes] = await Promise.all([
+          PedalPalApi.vehicleRequest(`/admin/vehicles/${vehicleId}/documents`),
+          PedalPalApi.vehicleRequest(`/admin/vehicles/${vehicleId}/history`)
+        ]);
+
+        const docs = docsRes.ok && Array.isArray(docsRes.data) ? docsRes.data : [];
+        if (docs.length === 0) {
+          $docs.html('<div class="list-group-item small text-muted">No documents uploaded for this vehicle yet.</div>');
+        } else {
+          docs.forEach(d => {
+            $docs.append(`
+              <div class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div>
+                  <div class="fw-semibold small">${d.documentType} <span class="badge bg-light text-dark border ms-1">${d.status}</span></div>
+                  <div class="text-muted" style="font-size:0.75rem;">${d.fileName || ''} ${d.documentNumber ? '• ' + d.documentNumber : ''} ${d.expiryDate ? '• Exp: ' + d.expiryDate : ''}</div>
+                </div>
+                <div class="d-flex gap-1">
+                  <button class="btn btn-sm btn-outline-success btn-admin-doc-action" data-did="${d.id}" data-action="verify">Verify</button>
+                  <button class="btn btn-sm btn-outline-danger btn-admin-doc-action" data-did="${d.id}" data-action="reject">Reject</button>
+                </div>
+              </div>
+            `);
+          });
+        }
+
+        const hist = histRes.ok && Array.isArray(histRes.data) ? histRes.data : [];
+        if (hist.length === 0) {
+          $hist.html('<div class="list-group-item small text-muted">No status history recorded yet.</div>');
+        } else {
+          hist.forEach(h => {
+            $hist.append(`
+              <div class="list-group-item small">
+                <strong>${h.eventType}</strong> (${h.actorRole || 'SYSTEM'}) ${h.notes ? '— ' + h.notes : ''}
+                <span class="text-muted float-end">${h.createdAt || ''}</span>
+              </div>
+            `);
+          });
+        }
+      }
+
+      $(document).off('click', '.btn-admin-verify-modal').on('click', '.btn-admin-verify-modal', async function () {
+        activeAdminVehicleId = $(this).data('id');
+        $('#adminVerifyVehicleTitle').text($(this).data('name') || 'Vehicle Verification');
+        $('#adminVerifyVehicleMeta').text(`Vehicle ID #${activeAdminVehicleId}`);
+        $('#adminDecisionReasonInput').val('');
+        await refreshAdminVerifyModal(activeAdminVehicleId);
+        new bootstrap.Modal(document.getElementById('adminVehicleVerifyModal')).show();
+      });
+
+      $(document).off('click', '.btn-admin-vehicle-decision').on('click', '.btn-admin-vehicle-decision', async function () {
+        const action = $(this).data('action');
+        const reason = $('#adminDecisionReasonInput').val().trim();
+        if (['reject', 'request-correction', 'suspend'].includes(action) && !reason) {
+          return PedalPalNotifications.showToast('Please enter a reason for this decision.', 'warning');
+        }
+        if (!/^\d+$/.test(String(activeAdminVehicleId)) || !PedalPalApi.getToken()) {
+          return PedalPalNotifications.showToast('Sign in as Admin and run vehicle-service (8082) to submit decisions.', 'info');
+        }
+        const body = reason ? { reason } : undefined;
+        const res = await PedalPalApi.vehicleRequest(`/admin/vehicles/${activeAdminVehicleId}/${action}`, { method: 'POST', body });
+        if (!res.ok) return PedalPalNotifications.showToast(res.message, 'error');
+        PedalPalNotifications.showToast(`Vehicle #${activeAdminVehicleId}: ${action} completed!`, 'success');
+        await loadAdminVehiclesIfAvailable();
+        renderTable($('#adminBikeSearchInput').val().trim());
+        await refreshAdminVerifyModal(activeAdminVehicleId);
+      });
+
+      $(document).off('click', '.btn-admin-doc-action').on('click', '.btn-admin-doc-action', async function () {
+        const did = $(this).data('did');
+        const action = $(this).data('action');
+        const reason = $('#adminDecisionReasonInput').val().trim();
+        if (action === 'reject' && !reason) {
+          return PedalPalNotifications.showToast('Enter a rejection reason above before rejecting a document.', 'warning');
+        }
+        const body = action === 'reject' ? { reason } : undefined;
+        const res = await PedalPalApi.vehicleRequest(`/admin/vehicles/${activeAdminVehicleId}/documents/${did}/${action}`, { method: 'PATCH', body });
+        if (!res.ok) return PedalPalNotifications.showToast(res.message, 'error');
+        PedalPalNotifications.showToast(`Document #${did}: ${action}ed!`, 'success');
+        await refreshAdminVerifyModal(activeAdminVehicleId);
       });
 
       // Delete Action
@@ -1046,7 +1192,7 @@ const Admin = (function () {
       }
 
       function renderTable(searchTerm = '') {
-        let bookings = PedalPalStorage.getBookings();
+        let bookings = [];
         const $tbody = $('#adminBookingsTbody');
         $tbody.empty();
 

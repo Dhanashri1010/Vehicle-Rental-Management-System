@@ -381,18 +381,7 @@
   <script src="../js/app.js"></script>
   <script>
     $(document).ready(function () {
-      // Auto-set demo SuperAdmin session if not already in admin session for seamless preview
-      const currentUser = PedalPalAuth.getCurrentUser();
-      if (!currentUser || currentUser.role !== 'admin') {
-        const adminUser = PedalPalStorage.getUsers().find(u => u.role === 'admin') || {
-          id: 'usr-admin-01',
-          name: 'Priya Deshmukh',
-          email: 'admin@pedalpal.in',
-          role: 'admin',
-          avatar: 'images/avatars/default-user.svg'
-        };
-        PedalPalStorage.setCurrentUser(adminUser);
-      }
+      if (!PedalPalAuth.requireAuth(['admin'])) return;
       PedalPalAdmin.initCustomers();
     });
   </script>

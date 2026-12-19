@@ -47,9 +47,9 @@
         </div>
         <div class="dropdown" id="navUserDropdownArea">
           <button class="nav-user-btn dropdown-toggle border" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-            <img src="../images/avatars/default-user.svg" alt="Suresh D." class="nav-user-avatar-img" id="navTopAvatar">
+            <img src="../images/avatars/default-user.svg" alt="Host" class="nav-user-avatar-img" id="navTopAvatar">
             <div class="nav-user-info-stack d-none d-sm-flex">
-              <span class="nav-user-name-title" id="navUserName">Suresh D.</span>
+              <span class="nav-user-name-title" id="navUserName">Host</span>
               <span class="nav-user-subtext"><span class="role-dot dot-owner"></span>Fleet Host</span>
             </div>
             <i class="bi bi-chevron-down nav-user-chevron"></i>
@@ -119,64 +119,98 @@
             </div>
 
             <div class="row g-3 mb-4">
-              <div class="col-12 col-md-6">
+              <div class="col-12 col-md-4">
                 <label class="form-label fw-semibold text-dark">Display Title / Name *</label>
-                <input type="text" class="form-control fleet-filter-input" id="bikeName" placeholder="e.g. Honda Activa 6G Premium" required>
+                <input type="text" class="form-control fleet-filter-input" id="bikeName" required>
               </div>
               <div class="col-12 col-md-3">
                 <label class="form-label fw-semibold text-dark">Brand / Manufacturer *</label>
-                <input type="text" class="form-control fleet-filter-input" id="bikeBrand" placeholder="Honda, TVS, Yamaha..." required>
+                <input type="text" class="form-control fleet-filter-input" id="bikeBrand" required>
               </div>
               <div class="col-12 col-md-3">
                 <label class="form-label fw-semibold text-dark">Model Name *</label>
-                <input type="text" class="form-control fleet-filter-input" id="bikeModel" placeholder="Activa 6G, Classic 350..." required>
+                <input type="text" class="form-control fleet-filter-input" id="bikeModel" required>
               </div>
-              <div class="col-12 col-md-4">
-                <label class="form-label fw-semibold text-dark">Registration Number (MH RTO) *</label>
-                <input type="text" class="form-control fleet-filter-input text-uppercase font-monospace" id="bikeRegNum" placeholder="MH12 AB 1234" required>
+              <div class="col-12 col-md-2">
+                <label class="form-label fw-semibold text-dark">Variant</label>
+                <input type="text" class="form-control fleet-filter-input" id="bikeVariant">
               </div>
-              <div class="col-12 col-md-4">
+              <div class="col-12 col-md-3">
+                <label class="form-label fw-semibold text-dark">Registration Number *</label>
+                <input type="text" class="form-control fleet-filter-input text-uppercase font-monospace" id="bikeRegNum" required>
+              </div>
+              <div class="col-12 col-md-3">
                 <label class="form-label fw-semibold text-dark">Two-Wheeler Category *</label>
                 <select class="form-select fleet-filter-input" id="bikeCategory" required>
-                  <option value="Petrol Scooters">Petrol Scooters</option>
-                  <option value="Motorcycles">Motorcycles</option>
-                  <option value="Electric Scooters">Electric Scooters</option>
-                  <option value="Electric Bikes">Electric Bikes</option>
+                  <option value="SCOOTER">Petrol Scooter</option>
+                  <option value="MOTORCYCLE">Motorcycle</option>
+                  <option value="BIKE">Standard Bike</option>
+                  <option value="ELECTRIC_SCOOTER">Electric Scooter</option>
+                  <option value="ELECTRIC_BIKE">Electric Bike</option>
                 </select>
               </div>
-              <div class="col-12 col-md-4">
+              <div class="col-12 col-md-3">
                 <label class="form-label fw-semibold text-dark">Fuel / Energy Type *</label>
                 <select class="form-select fleet-filter-input" id="bikeFuel" required>
-                  <option value="Petrol">Petrol</option>
-                  <option value="Electric">Electric</option>
+                  <option value="PETROL">Petrol</option>
+                  <option value="ELECTRIC">Electric</option>
+                  <option value="HYBRID">Hybrid</option>
+                  <option value="DIESEL">Diesel</option>
                 </select>
               </div>
-              <div class="col-12 col-md-4">
-                <label class="form-label fw-semibold text-dark">Transmission</label>
-                <select class="form-select fleet-filter-input" id="bikeTransmission">
-                  <option value="Automatic">Automatic (CVT / Electric)</option>
-                  <option value="Manual">Manual Geared</option>
+              <div class="col-12 col-md-3">
+                <label class="form-label fw-semibold text-dark">Transmission *</label>
+                <select class="form-select fleet-filter-input" id="bikeTransmission" required>
+                  <option value="AUTOMATIC">Automatic (CVT / Electric)</option>
+                  <option value="MANUAL">Manual Geared</option>
                 </select>
               </div>
-              <div class="col-12 col-md-4">
-                <label class="form-label fw-semibold text-dark">Manufacturing Year</label>
-                <input type="number" class="form-control fleet-filter-input" id="bikeYear" value="2023" min="2015" max="2026">
+              <div class="col-6 col-md-2">
+                <label class="form-label fw-semibold text-dark">Mfg. Year *</label>
+                <input type="number" class="form-control fleet-filter-input" id="bikeYear" min="1980" max="2026" required>
               </div>
-              <div class="col-12 col-md-4">
-                <label class="form-label fw-semibold text-dark">Mileage or Range</label>
-                <input type="text" class="form-control fleet-filter-input" id="bikeMileage" placeholder="e.g. 50 km/l or 110 km/charge">
+              <div class="col-6 col-md-2">
+                <label class="form-label fw-semibold text-dark">Colour *</label>
+                <input type="text" class="form-control fleet-filter-input" id="bikeColour" required>
               </div>
-              <div class="col-12 col-md-4">
-                <label class="form-label fw-semibold text-dark">Seating Capacity</label>
-                <input type="number" class="form-control fleet-filter-input" id="bikeSeating" value="2" min="1" max="2">
+              <div class="col-6 col-md-2">
+                <label class="form-label fw-semibold text-dark">Engine (cc)</label>
+                <input type="number" class="form-control fleet-filter-input" id="bikeEngineCc" min="1" max="10000">
               </div>
-              <div class="col-12 col-md-8">
-                <label class="form-label fw-semibold text-dark">Pickup Location in Pune *</label>
+              <div class="col-6 col-md-3">
+                <label class="form-label fw-semibold text-dark">Mileage (km/l)</label>
+                <input type="number" step="0.1" class="form-control fleet-filter-input" id="bikeMileageKmpl" min="0.1">
+              </div>
+              <div class="col-6 col-md-3">
+                <label class="form-label fw-semibold text-dark">Seating Capacity *</label>
+                <input type="number" class="form-control fleet-filter-input" id="bikeSeating" min="1" max="12" required>
+              </div>
+              <div class="col-12 col-md-3">
+                <label class="form-label fw-semibold text-dark">City *</label>
+                <input type="text" class="form-control fleet-filter-input" id="bikeCity" required>
+              </div>
+              <div class="col-12 col-md-3">
+                <label class="form-label fw-semibold text-dark">Area / Locality *</label>
+                <select class="form-select fleet-filter-input" id="bikeArea" required>
+                  <option value="Kothrud">Kothrud</option>
+                  <option value="Baner">Baner</option>
+                  <option value="Hinjewadi">Hinjewadi</option>
+                  <option value="Viman Nagar">Viman Nagar</option>
+                  <option value="Wakad">Wakad</option>
+                  <option value="Shivajinagar">Shivajinagar</option>
+                  <option value="Aundh">Aundh</option>
+                  <option value="Kharadi">Kharadi</option>
+                  <option value="Hadapsar">Hadapsar</option>
+                  <option value="Deccan">Deccan</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold text-dark">Exact Pickup Address (Private) *</label>
                 <div class="input-group">
                   <span class="input-group-text bg-white border-end-0 text-teal">
                     <i class="bi bi-geo-alt"></i>
                   </span>
-                  <input type="text" class="form-control fleet-filter-input border-start-0" id="bikeLocation" placeholder="e.g. Kothrud, Pune" required>
+                  <input type="text" class="form-control fleet-filter-input border-start-0" id="bikePickupAddress" required>
                 </div>
               </div>
             </div>
@@ -197,29 +231,141 @@
                 <label class="form-label fw-semibold text-dark">Hourly Rate (&#8377;)</label>
                 <div class="input-group">
                   <span class="input-group-text bg-light text-muted">&#8377;</span>
-                  <input type="number" class="form-control fleet-filter-input" id="bikePriceHour" value="45" min="10" required>
+                  <input type="number" step="0.01" class="form-control fleet-filter-input" id="bikePriceHour" value="45" min="1">
                 </div>
               </div>
               <div class="col-6 col-md-3">
                 <label class="form-label fw-semibold text-dark">Daily Rate (&#8377;) *</label>
                 <div class="input-group">
                   <span class="input-group-text bg-light text-muted">&#8377;</span>
-                  <input type="number" class="form-control fleet-filter-input" id="bikePriceDay" value="349" min="99" required>
+                  <input type="number" step="0.01" class="form-control fleet-filter-input" id="bikePriceDay" value="349" min="1" required>
                 </div>
               </div>
               <div class="col-6 col-md-3">
                 <label class="form-label fw-semibold text-dark">Weekly Rate (&#8377;)</label>
                 <div class="input-group">
                   <span class="input-group-text bg-light text-muted">&#8377;</span>
-                  <input type="number" class="form-control fleet-filter-input" id="bikePriceWeek" value="2099" min="499" required>
+                  <input type="number" step="0.01" class="form-control fleet-filter-input" id="bikePriceWeek" value="2099" min="1">
                 </div>
               </div>
               <div class="col-6 col-md-3">
-                <label class="form-label fw-semibold text-dark">Safety Money (Deposit) *</label>
+                <label class="form-label fw-semibold text-dark">Security Deposit (&#8377;)</label>
                 <div class="input-group">
                   <span class="input-group-text bg-light text-muted">&#8377;</span>
-                  <input type="number" class="form-control fleet-filter-input" id="bikeDeposit" value="500" min="0" required>
+                  <input type="number" step="0.01" class="form-control fleet-filter-input" id="bikeDeposit" value="500" min="0">
                 </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <label class="form-label fw-semibold text-dark">Included Km / Day</label>
+                <input type="number" class="form-control fleet-filter-input" id="bikeIncludedKm" value="120" min="1" max="2000">
+              </div>
+              <div class="col-6 col-md-3">
+                <label class="form-label fw-semibold text-dark">Extra Km Charge (&#8377;)</label>
+                <input type="number" step="0.01" class="form-control fleet-filter-input" id="bikeExtraKmCharge" value="4" min="0">
+              </div>
+              <div class="col-6 col-md-3">
+                <label class="form-label fw-semibold text-dark">Late Return / Hr (&#8377;)</label>
+                <input type="number" step="0.01" class="form-control fleet-filter-input" id="bikeLateFee" value="60" min="0">
+              </div>
+              <div class="col-6 col-md-3">
+                <label class="form-label fw-semibold text-dark">Cancellation Policy</label>
+                <select class="form-select fleet-filter-input" id="bikeCancellationPolicy">
+                  <option value="FLEXIBLE">Flexible</option>
+                  <option value="MODERATE" selected>Moderate</option>
+                  <option value="STRICT">Strict</option>
+                </select>
+              </div>
+              <div class="col-6 col-md-3">
+                <label class="form-label fw-semibold text-dark">Min Rental Hours</label>
+                <input type="number" class="form-control fleet-filter-input" id="bikeMinHours" value="2" min="1" max="8760">
+              </div>
+              <div class="col-6 col-md-3">
+                <label class="form-label fw-semibold text-dark">Max Rental Hours</label>
+                <input type="number" class="form-control fleet-filter-input" id="bikeMaxHours" value="720" min="1" max="8760">
+              </div>
+              <div class="col-6 col-md-3 d-flex align-items-end">
+                <div class="form-check form-switch mb-2">
+                  <input class="form-check-input" type="checkbox" id="bikeDeliveryAvailable">
+                  <label class="form-check-label fw-semibold text-dark" for="bikeDeliveryAvailable">Doorstep Delivery</label>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <label class="form-label fw-semibold text-dark">Delivery Charge (&#8377;)</label>
+                <input type="number" step="0.01" class="form-control fleet-filter-input" id="bikeDeliveryCharge" value="0" min="0">
+              </div>
+            </div>
+
+            <!-- EV SPECIFICATION SECTION (SHOWN FOR ELECTRIC VEHICLES) -->
+            <div id="evSpecsSection" class="d-none mb-4 p-3 rounded-4 border" style="background: #f0fdf4; border-color: #bbf7d0 !important;">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <h6 class="fw-bold text-success mb-0"><i class="bi bi-lightning-charge-fill me-1"></i> Electric Vehicle (EV) Specifications</h6>
+                <span class="badge bg-success-subtle text-success border">EV Only</span>
+              </div>
+              <div class="row g-3">
+                <div class="col-6 col-md-3">
+                  <label class="form-label small fw-semibold text-dark">Battery (kWh)</label>
+                  <input type="number" step="0.1" class="form-control fleet-filter-input" id="evBatteryKwh" min="0.1">
+                </div>
+                <div class="col-6 col-md-2">
+                  <label class="form-label small fw-semibold text-dark">Health (%)</label>
+                  <input type="number" class="form-control fleet-filter-input" id="evBatteryHealth" min="1" max="100">
+                </div>
+                <div class="col-6 col-md-2">
+                  <label class="form-label small fw-semibold text-dark">Range (km)</label>
+                  <input type="number" class="form-control fleet-filter-input" id="evRangeKm" min="1" max="1000">
+                </div>
+                <div class="col-6 col-md-2">
+                  <label class="form-label small fw-semibold text-dark">Charge (hrs)</label>
+                  <input type="number" step="0.1" class="form-control fleet-filter-input" id="evChargeHours" min="0.1">
+                </div>
+                <div class="col-12 col-md-3">
+                  <label class="form-label small fw-semibold text-dark">Connector Type</label>
+                  <input type="text" class="form-control fleet-filter-input" id="evConnectorType">
+                </div>
+              </div>
+            </div>
+
+            <!-- RENTAL RULES & FEATURES -->
+            <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3 mt-4">
+              <h5 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
+                <span class="d-inline-flex align-items-center justify-content-center rounded-circle" style="width: 28px; height: 28px; background: #fffbeb; color: #d97706; font-size: 0.9rem;">
+                  <i class="bi bi-shield-check"></i>
+                </span>
+                <span>2B. Rental Rules, Features &amp; Accessories</span>
+              </h5>
+              <span class="badge bg-light text-secondary border small">Rider Guidelines</span>
+            </div>
+
+            <div class="row g-3 mb-4">
+              <div class="col-6 col-md-3 d-flex align-items-center">
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="ruleHelmetIncluded" checked>
+                  <label class="form-check-label fw-semibold text-dark" for="ruleHelmetIncluded">Helmet Included</label>
+                </div>
+              </div>
+              <div class="col-6 col-md-2">
+                <label class="form-label small fw-semibold text-dark">Helmets</label>
+                <input type="number" class="form-control fleet-filter-input" id="ruleHelmetCount" value="1" min="1" max="4">
+              </div>
+              <div class="col-6 col-md-3">
+                <label class="form-label small fw-semibold text-dark">Min Rider Age</label>
+                <input type="number" class="form-control fleet-filter-input" id="ruleMinAge" value="18" min="16" max="75">
+              </div>
+              <div class="col-6 col-md-4">
+                <label class="form-label small fw-semibold text-dark">Required Licence</label>
+                <select class="form-select fleet-filter-input" id="ruleLicenceCategory">
+                  <option value="MOTORCYCLE_WITHOUT_GEAR">Motorcycle Without Gear (MCWOG)</option>
+                  <option value="MOTORCYCLE_WITH_GEAR" selected>Motorcycle With Gear (MCWG)</option>
+                  <option value="LIGHT_MOTOR_VEHICLE">Light Motor Vehicle (LMV)</option>
+                </select>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label small fw-semibold text-dark">Features (comma-separated)</label>
+                <input type="text" class="form-control fleet-filter-input" id="bikeFeatures">
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label small fw-semibold text-dark">Private Owner Instructions</label>
+                <input type="text" class="form-control fleet-filter-input" id="ruleOwnerInstructions">
               </div>
             </div>
 
@@ -247,16 +393,16 @@
                 <!-- Slot 1: Front / Primary -->
                 <div class="col-12 col-md-4">
                   <div class="bike-photo-upload-slot" id="slotCard1" data-slot="1">
-                    <input type="file" class="bike-photo-file-input" id="bikePhotoInput1" accept="image/*" hidden>
+                    <input type="file" class="bike-photo-file-input" id="bikePhotoInput1" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none;">
                     <div class="slot-empty-state" id="slotEmpty1">
                       <div class="slot-icon-bubble">
                         <i class="bi bi-camera-fill"></i>
                       </div>
                       <div class="slot-title">Photo 1 (Cover / Angle)</div>
                       <div class="slot-subtitle">Primary photo shown in search</div>
-                      <button type="button" class="btn btn-sm btn-outline-amber mt-2 btn-choose-slot" data-slot="1">
+                      <label for="bikePhotoInput1" class="btn btn-sm btn-outline-amber mt-2 mb-0" style="cursor:pointer;">
                         <i class="bi bi-upload me-1"></i> Choose Photo
-                      </button>
+                      </label>
                     </div>
                     <div class="slot-filled-state d-none" id="slotFilled1">
                       <img src="" alt="Photo 1" class="slot-preview-img" id="slotPreview1">
@@ -265,9 +411,9 @@
                         <i class="bi bi-x"></i>
                       </button>
                       <div class="slot-actions-overlay">
-                        <button type="button" class="btn-slot-replace btn-choose-slot" data-slot="1">
+                        <label for="bikePhotoInput1" class="btn-slot-replace mb-0" style="cursor:pointer;">
                           <i class="bi bi-arrow-repeat me-1"></i> Change
-                        </button>
+                        </label>
                       </div>
                     </div>
                   </div>
@@ -276,16 +422,16 @@
                 <!-- Slot 2: Side Profile -->
                 <div class="col-12 col-md-4">
                   <div class="bike-photo-upload-slot" id="slotCard2" data-slot="2">
-                    <input type="file" class="bike-photo-file-input" id="bikePhotoInput2" accept="image/*" hidden>
+                    <input type="file" class="bike-photo-file-input" id="bikePhotoInput2" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none;">
                     <div class="slot-empty-state" id="slotEmpty2">
                       <div class="slot-icon-bubble">
                         <i class="bi bi-plus-lg"></i>
                       </div>
                       <div class="slot-title">Photo 2 (Side Profile)</div>
                       <div class="slot-subtitle">Shows full side body &amp; tyres</div>
-                      <button type="button" class="btn btn-sm btn-outline-amber mt-2 btn-choose-slot" data-slot="2">
+                      <label for="bikePhotoInput2" class="btn btn-sm btn-outline-amber mt-2 mb-0" style="cursor:pointer;">
                         <i class="bi bi-upload me-1"></i> Choose Photo
-                      </button>
+                      </label>
                     </div>
                     <div class="slot-filled-state d-none" id="slotFilled2">
                       <img src="" alt="Photo 2" class="slot-preview-img" id="slotPreview2">
@@ -293,9 +439,9 @@
                         <i class="bi bi-x"></i>
                       </button>
                       <div class="slot-actions-overlay">
-                        <button type="button" class="btn-slot-replace btn-choose-slot" data-slot="2">
+                        <label for="bikePhotoInput2" class="btn-slot-replace mb-0" style="cursor:pointer;">
                           <i class="bi bi-arrow-repeat me-1"></i> Change
-                        </button>
+                        </label>
                       </div>
                     </div>
                   </div>
@@ -304,16 +450,16 @@
                 <!-- Slot 3: Dashboard / Rear -->
                 <div class="col-12 col-md-4">
                   <div class="bike-photo-upload-slot" id="slotCard3" data-slot="3">
-                    <input type="file" class="bike-photo-file-input" id="bikePhotoInput3" accept="image/*" hidden>
+                    <input type="file" class="bike-photo-file-input" id="bikePhotoInput3" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none;">
                     <div class="slot-empty-state" id="slotEmpty3">
                       <div class="slot-icon-bubble">
                         <i class="bi bi-plus-lg"></i>
                       </div>
                       <div class="slot-title">Photo 3 (Meter / Rear)</div>
                       <div class="slot-subtitle">Odometer or rear safety view</div>
-                      <button type="button" class="btn btn-sm btn-outline-amber mt-2 btn-choose-slot" data-slot="3">
+                      <label for="bikePhotoInput3" class="btn btn-sm btn-outline-amber mt-2 mb-0" style="cursor:pointer;">
                         <i class="bi bi-upload me-1"></i> Choose Photo
-                      </button>
+                      </label>
                     </div>
                     <div class="slot-filled-state d-none" id="slotFilled3">
                       <img src="" alt="Photo 3" class="slot-preview-img" id="slotPreview3">
@@ -321,9 +467,9 @@
                         <i class="bi bi-x"></i>
                       </button>
                       <div class="slot-actions-overlay">
-                        <button type="button" class="btn-slot-replace btn-choose-slot" data-slot="3">
+                        <label for="bikePhotoInput3" class="btn-slot-replace mb-0" style="cursor:pointer;">
                           <i class="bi bi-arrow-repeat me-1"></i> Change
-                        </button>
+                        </label>
                       </div>
                     </div>
                   </div>
@@ -338,18 +484,47 @@
             <!-- DESCRIPTION -->
             <div class="mb-4">
               <label class="form-label fw-semibold text-dark">Description &amp; Rider Guidelines</label>
-              <textarea class="form-control fleet-filter-input" id="bikeDesc" rows="3" placeholder="Mention key vehicle highlights: regularly serviced, helmet included, good brake pads, pristine tyres, full fuel/charge provided."></textarea>
+              <textarea class="form-control fleet-filter-input" id="bikeDesc" rows="3"></textarea>
+            </div>
+
+            <!-- SECTION 4: LEGAL DOCUMENTS (OPTIONAL ON DRAFT, REQUIRED FOR VERIFICATION) -->
+            <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3 mt-4">
+              <h5 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
+                <span class="d-inline-flex align-items-center justify-content-center rounded-circle" style="width: 28px; height: 28px; background: #fffbeb; color: #d97706; font-size: 0.9rem;">
+                  <i class="bi bi-file-earmark-check-fill"></i>
+                </span>
+                <span>4. Vehicle Legal Documents (RC / Insurance / PUC)</span>
+              </h5>
+              <span class="badge bg-light text-secondary border small">Admin Verification</span>
+            </div>
+
+            <div class="row g-3 mb-4">
+              <div class="col-12 col-md-4">
+                <label class="form-label small fw-semibold text-dark">RC Book / Smart Card</label>
+                <input type="file" class="form-control form-control-sm fleet-filter-input" id="docRcFile" accept=".pdf,image/*">
+              </div>
+              <div class="col-12 col-md-4">
+                <label class="form-label small fw-semibold text-dark">Insurance Policy</label>
+                <input type="file" class="form-control form-control-sm fleet-filter-input" id="docInsuranceFile" accept=".pdf,image/*">
+              </div>
+              <div class="col-12 col-md-4">
+                <label class="form-label small fw-semibold text-dark">PUC Certificate</label>
+                <input type="file" class="form-control form-control-sm fleet-filter-input" id="docPucFile" accept=".pdf,image/*">
+              </div>
             </div>
 
             <hr class="my-4" style="border-color: var(--host-warm-border);">
 
             <!-- ACTION BUTTONS -->
-            <div class="d-flex justify-content-end align-items-center gap-3">
+            <div class="d-flex justify-content-end align-items-center gap-3 flex-wrap">
               <a href="owner-bikes.html" class="btn btn-host-outline px-4 py-2">
                 Cancel
               </a>
-              <button type="submit" class="btn btn-host-accent px-4 py-2 fs-6">
-                <i class="bi bi-check-lg me-1"></i> <span id="addBikeSubmitBtnText">List Two-Wheeler Now</span>
+              <button type="submit" id="btnSaveDraftVehicle" class="btn btn-host-outline px-4 py-2">
+                <i class="bi bi-save me-1"></i> <span id="addBikeSubmitBtnText">Save as Draft</span>
+              </button>
+              <button type="button" id="btnCreateAndSubmitVehicle" class="btn btn-host-accent px-4 py-2 fs-6">
+                <i class="bi bi-send-check me-1"></i> Create &amp; Submit for Approval
               </button>
             </div>
           </form>
@@ -360,72 +535,28 @@
   </main>
 
   <!-- UPGRADED HOST PORTAL FOOTER -->
-  <footer class="site-footer">
-    <div class="container-fluid px-lg-4">
-      <div class="row g-4 justify-content-between">
-        <div class="col-12 col-md-4">
-          <div class="d-flex align-items-center gap-2 mb-3">
-            <div class="brand-logo-circle" style="width: 34px; height: 34px;">
-              <img src="../images/icons/brand-logo.png" alt="PedalPal Logo" width="28" height="28">
-            </div>
-            <span class="fs-4 fw-bold text-white"><span class="brand-pedal text-white">Pedal</span><span class="brand-pal">Pal</span></span>
-            <span class="badge bg-amber-subtle text-amber fw-bold ms-2" style="font-size: 0.7rem;">HOST HUB</span>
-          </div>
-          <p class="text-light mb-3" style="font-size: 0.92rem; line-height: 1.6;">
-            PedalPal Pune Host Partner Network. Empowering vehicle owners to earn safely with pre-verified Pune riders and automated payouts.
-          </p>
-          <div class="footer-loc-line small" style="color: #cbd5e1;">
-            <i class="bi bi-geo-alt text-teal me-1"></i> Pune Municipal Corporation (PMC) &amp; PCMC Limits
-          </div>
-        </div>
-
-        <div class="col-6 col-md-2">
-          <h5 class="footer-heading">Host Navigation</h5>
-          <a href="owner-dashboard.html" class="footer-link">Dashboard Home</a>
-          <a href="owner-bikes.html" class="footer-link">My Fleet</a>
-          <a href="add-bike.html" class="footer-link">Add Two-Wheeler</a>
-          <a href="owner-bookings.html" class="footer-link">Rental Requests</a>
-          <a href="owner-earnings.html" class="footer-link">Payout Ledger</a>
-        </div>
-
-        <div class="col-6 col-md-3">
-          <h5 class="footer-heading">Host Safety &amp; Shield</h5>
-          <a href="javascript:void(0)" class="footer-link">&#8377;50,000 Asset Protection</a>
-          <a href="javascript:void(0)" class="footer-link">Digital KYC &amp; Verification</a>
-          <a href="javascript:void(0)" class="footer-link">Doorstep Handover Rules</a>
-          <a href="javascript:void(0)" class="footer-link">Pune Traffic Challan Policy</a>
-          <a href="javascript:void(0)" class="footer-link">Emergency Breakdown SOS</a>
-        </div>
-
-        <div class="col-12 col-md-3">
-          <h5 class="footer-heading">Pune Fleet Support</h5>
-          <div class="p-3 rounded-3 border border-secondary" style="background: rgba(255, 255, 255, 0.04);">
-            <div class="d-flex align-items-center gap-2 mb-2 text-warning fw-bold">
-              <i class="bi bi-telephone-fill"></i>
-              <span>1800-200-PEDAL (Ext. 2)</span>
-            </div>
-            <small class="text-white-50 d-block mb-2">Dedicated Host Support: 8 AM &ndash; 10 PM, 7 Days a Week</small>
-            <div class="small text-white-50">
-              <i class="bi bi-envelope text-teal me-1"></i> hosts@pedalpal.in
-            </div>
-          </div>
-        </div>
+  <footer class="site-footer mt-auto py-3">
+    <div class="container-fluid px-lg-4 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2 small text-white-50">
+      <div class="d-flex align-items-center gap-2">
+        <span class="fw-bold text-white">PedalPal</span>
+        <span class="badge bg-warning text-dark fw-bold" style="font-size: 0.65rem;">HOST HUB</span>
+        <span>&bull; Pune Region</span>
       </div>
-
-      <div class="footer-bottom text-center mt-4 pt-3 border-top border-secondary border-opacity-25 d-flex flex-column flex-md-row align-items-center justify-content-between text-muted small">
-        <span>&copy; 2026 PedalPal Host Network. Academic College Demonstration Project.</span>
-        <div class="d-flex gap-3 mt-2 mt-md-0">
-          <a href="../index.html" class="text-decoration-none text-white-50">Customer Site</a>
-          <span class="text-white-25">&bull;</span>
-          <span class="text-white-50">Pune Hubs: Kothrud &bull; Baner &bull; Hinjewadi &bull; Viman Nagar</span>
-        </div>
+      <div class="d-flex flex-wrap gap-3">
+        <a href="owner-dashboard.html" class="text-decoration-none text-white-50">Dashboard</a>
+        <a href="owner-bikes.html" class="text-decoration-none text-white-50">My Fleet</a>
+        <a href="add-bike.html" class="text-decoration-none text-white-50">Add Bike</a>
+        <a href="owner-bookings.html" class="text-decoration-none text-white-50">Requests</a>
+        <a href="owner-earnings.html" class="text-decoration-none text-white-50">Earnings</a>
       </div>
+      <div>&copy; 2026 PedalPal Host Network</div>
     </div>
   </footer>
 
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/storage.js"></script>
+  <script src="../js/api.js"></script>
   <script src="../js/auth.js"></script>
   <script src="../js/i18n.js"></script>
   <script src="../js/notifications.js"></script>

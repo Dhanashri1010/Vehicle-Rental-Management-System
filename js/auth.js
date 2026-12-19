@@ -281,7 +281,8 @@ const Auth = (function () {
       if (!user || !hasToken) {
         const currentFile = window.location.pathname.split('/').pop() || 'index.html';
         const redirectParam = encodeURIComponent(currentFile + window.location.search);
-        window.location.href = `${prefix}login.html?redirect=${redirectParam}`;
+        const loginPage = (allowedRoles.length === 1 && allowedRoles[0] === 'admin') ? 'admin-login.html' : 'login.html';
+        window.location.href = `${prefix}${loginPage}?redirect=${redirectParam}`;
         return false;
       }
 

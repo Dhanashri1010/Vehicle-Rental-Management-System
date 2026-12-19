@@ -187,8 +187,33 @@ const BookingFlow = (function () {
   }
 
   return {
-    initBooking(bikeId) {
-      selectedBike = PedalPalStorage.getBikeById(bikeId);
+    async initBooking(bikeId) {
+      selectedBike = null;
+      if (/^\d+$/.test(String(bikeId || '')) && typeof PedalPalApi !== 'undefined' && PedalPalApi.vehicleRequest) {
+        const res = await PedalPalApi.vehicleRequest(`/vehicles/${bikeId}`);
+        if (res.ok && res.data) {
+          const v = res.data;
+          const photos = Array.isArray(v.photos) ? v.photos : [];
+          const primary = photos.find(p => p.primaryPhoto) || photos[0];
+          const photoUrl = (primary && primary.id)
+            ? `http://localhost:8082/api/vehicles/${v.id}/photos/${primary.id}/file`
+            : 'images/bikes/honda-activa-6g-1.jpg';
+          selectedBike = {
+            id: v.id,
+            name: v.name || `${v.brand || ''} ${v.model || ''}`.trim(),
+            category: v.category,
+            location: [v.area, v.city].filter(Boolean).join(', ') || 'Pune',
+            pricePerDay: v.pricing && v.pricing.dailyPrice != null ? v.pricing.dailyPrice : 349,
+            securityDeposit: v.pricing && v.pricing.securityDeposit != null ? v.pricing.securityDeposit : 500,
+            image: photoUrl
+          };
+        }
+      }
+
+      if (!selectedBike) {
+        selectedBike = PedalPalStorage.getBikeById(bikeId);
+      }
+
       if (!selectedBike) {
         $('#bookingMainContainer').html(`
           <div class="empty-state-card my-5">
@@ -202,7 +227,10 @@ const BookingFlow = (function () {
       }
 
       const imgPrefix = window.location.pathname.includes('/pages/') ? '../' : '';
-      $('#bookingBikeImg').attr('src', imgPrefix + selectedBike.image);
+      const bookingImgSrc = (selectedBike.image && (selectedBike.image.startsWith('http') || selectedBike.image.startsWith('data:')))
+        ? selectedBike.image
+        : (imgPrefix + selectedBike.image);
+      $('#bookingBikeImg').attr('src', bookingImgSrc);
       $('#bookingBikeName').text(selectedBike.name);
       $('#bookingBikeCategory').text(selectedBike.category);
       $('#bookingBikeLocation').text(selectedBike.location);

@@ -5,6 +5,7 @@
 
 const PedalPalApi = (function () {
   const IDENTITY_BASE_URL = '/api';
+  const VEHICLE_BASE_URL = 'http://localhost:8082/api';
   const TOKEN_KEY = 'pedalpal_jwt_token';
 
   function getToken() {
@@ -67,21 +68,75 @@ const PedalPalApi = (function () {
 
       return { ok: true, status: response.status, data };
     } catch (err) {
+      const serverLabel = baseUrl.includes('8082')
+        ? 'vehicle-service (http://localhost:8082)'
+        : 'authentication server (http://localhost:8081)';
       return {
         ok: false,
         status: 0,
         data: null,
-        message: 'Cannot reach authentication server (http://localhost:8081). Make sure identity-service is running and CORS is enabled.'
+        message: `Cannot reach ${serverLabel}. Make sure the service is running and CORS is enabled.`
+      };
+    }
+  }
+
+  async function vehicleRequest(path, options = {}) {
+    return request(path, Object.assign({}, options, { baseUrl: VEHICLE_BASE_URL }));
+  }
+
+  async function vehicleUpload(path, formData, method = 'POST') {
+    const headers = {};
+    const token = getToken();
+    if (token) {
+      headers['Authorization'] = `Bearer ${token}`;
+    }
+
+    try {
+      const response = await fetch(`${VEHICLE_BASE_URL}${path}`, {
+        method,
+        headers,
+        body: formData
+      });
+
+      let data = null;
+      const text = await response.text();
+      if (text) {
+        try {
+          data = JSON.parse(text);
+        } catch (e) {
+          data = { message: text };
+        }
+      }
+
+      if (!response.ok) {
+        let errMsg = (data && data.message) ? data.message : `Upload failed (${response.status})`;
+        if (data && data.errors && typeof data.errors === 'object') {
+          const firstErr = Object.values(data.errors)[0];
+          if (firstErr) errMsg = firstErr;
+        }
+        return { ok: false, status: response.status, data, message: errMsg };
+      }
+
+      return { ok: true, status: response.status, data };
+    } catch (err) {
+      return {
+        ok: false,
+        status: 0,
+        data: null,
+        message: 'Cannot reach vehicle-service (http://localhost:8082). Make sure the service is running and CORS is enabled.'
       };
     }
   }
 
   return {
     IDENTITY_BASE_URL,
+    VEHICLE_BASE_URL,
     getToken,
     setToken,
     clearToken,
-    request
+    request,
+    vehicleRequest,
+    vehicleUpload
   };
 })();
 

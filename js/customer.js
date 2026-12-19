@@ -17,13 +17,27 @@ const Customer = (function () {
     return `<span class="badge-status status-${s}">${status}</span>`;
   }
 
+  function getStoredAvatar(user) {
+    try {
+      if (user && user.id) {
+        const saved = localStorage.getItem(`pedalpal_avatar_${user.id}`);
+        if (saved) return saved;
+      }
+    } catch (e) {}
+    return (user && user.avatar) || 'images/avatars/default-user.svg';
+  }
+
   return {
     initDashboard() {
       const user = PedalPalStorage.getCurrentUser();
       if (!user) return;
+      const av = getStoredAvatar(user);
+      if (av.startsWith('data:image/') || av.startsWith('http')) {
+        $('.nav-user-avatar-img, .nav-user-header-avatar').attr('src', av);
+      }
 
       const customerId = user.id;
-      const bookings = PedalPalStorage.getBookings({ customerId });
+      const bookings = [];
 
       const ongoing = bookings.filter(b => b.bookingStatus === 'Ongoing').length;
       const upcoming = bookings.filter(b => ['Accepted', 'Confirmed', 'Requested'].includes(b.bookingStatus)).length;
@@ -135,7 +149,7 @@ const Customer = (function () {
       const customerId = user.id;
 
       function renderList(statusFilter = 'all') {
-        const bookings = PedalPalStorage.getBookings({ customerId, status: statusFilter });
+        const bookings = [];
         const $container = $('#myBookingsList');
         const imgPrefix = getImgPrefix();
         $container.empty();
@@ -243,39 +257,65 @@ const Customer = (function () {
       let user = PedalPalStorage.getCurrentUser();
       if (!user) return;
 
-      if (PedalPalAuth.fetchProfile) {
-        PedalPalAuth.fetchProfile().then(res => {
-          if (res.success && res.user) {
-            $('#profFullName').val(res.user.name);
-            $('#profNameDisplay').text(res.user.name);
+      function getCustMeta(u) {
+        try {
+          if (u && u.id) {
+            return JSON.parse(localStorage.getItem(`pedalpal_cust_meta_${u.id}`) || '{}');
           }
-        });
+        } catch (e) {}
+        return {};
       }
-
-      $('#profFullName').val(user.name);
-      $('#profNameDisplay').text(user.name);
-      $('#profEmail').val(user.email);
-      $('#profPhone').val(user.phone);
-      $('#profCity').val(user.city || 'Pune');
-      $('#profArea').val(user.area || 'Kothrud');
-      $('#profAreaCityText').text(`${user.area || 'Kothrud'}, ${user.city || 'Pune'}, Maharashtra`);
-      $('#profLicence').val(user.licenceNumber || '');
-      $('#profRoleBadge').text(user.role.toUpperCase());
 
       // Resolve Avatar (no AI cartoon - fallback to clean neutral vector silhouette)
       function getResolvedAvatar(av) {
         if (!av) return getImgPrefix() + 'images/avatars/default-user.svg';
-        if (av.startsWith('data:image/')) return av;
+        if (av.startsWith('data:image/') || av.startsWith('http')) return av;
         if (av.endsWith('.svg') || av.endsWith('user-rahul.jpg') || av.endsWith('user-suresh.jpg') || av.endsWith('user-priya.jpg')) return getImgPrefix() + 'images/avatars/default-user.svg';
         return getImgPrefix() + av;
       }
 
-      $('#profAvatar').attr('src', getResolvedAvatar(user.avatar));
+      function populateCustomerFields(u) {
+        const meta = getCustMeta(u);
+        const avSrc = getResolvedAvatar(getStoredAvatar(u));
+        $('#profAvatar').attr('src', avSrc);
+        $('.nav-user-avatar-img, .nav-user-header-avatar').attr('src', avSrc);
 
-      // Trigger file upload from button
-      $('#btnTriggerPhotoUpload').off('click').on('click', function () {
-        $('#avatarFileInput').trigger('click');
-      });
+        $('#profNameDisplay').text(u.name || 'Rider');
+        $('#profAreaCityText').text(
+          [meta.area || u.area, meta.city || u.city].filter(Boolean).join(', ') || 'Pune, Maharashtra'
+        );
+        $('#navUserNameText').text(u.name ? u.name.split(' ')[0] : 'Rider');
+        $('#profRoleBadge').text((u.role || 'RENTER').toUpperCase());
+        if (u.accountStatus) {
+          $('#profStatusBadge').html(`<i class="bi bi-patch-check-fill me-1"></i>${u.accountStatus}`);
+        }
+
+        // View Profile fields
+        $('#viewCustName').text(u.name || '--');
+        $('#viewCustEmail').text(u.email || '--');
+        $('#viewCustPhone').text(u.phone || '--');
+        $('#viewCustLicence').text(meta.licenceNumber || u.licenceNumber || 'Not set');
+        $('#viewCustCity').text(meta.city || u.city || 'Not set');
+        $('#viewCustArea').text(meta.area || u.area || 'Not set');
+
+        // Edit Profile inputs
+        $('#profFullName').val(u.name || '');
+        $('#profEmail').val(u.email || '');
+        $('#profPhone').val(u.phone || '');
+        $('#profCity').val(meta.city || u.city || '');
+        $('#profArea').val(meta.area || u.area || '');
+        $('#profLicence').val(meta.licenceNumber || u.licenceNumber || '');
+      }
+
+      populateCustomerFields(user);
+
+      if (PedalPalAuth.fetchProfile) {
+        PedalPalAuth.fetchProfile().then(res => {
+          if (res.success && res.user) {
+            populateCustomerFields(res.user);
+          }
+        });
+      }
 
       // Handle Avatar File Upload via FileReader
       $('#avatarFileInput').off('change').on('change', function (e) {
@@ -300,6 +340,7 @@ const Customer = (function () {
           const curUser = PedalPalStorage.getCurrentUser();
           if (curUser) {
             curUser.avatar = dataUrl;
+            try { localStorage.setItem(`pedalpal_avatar_${curUser.id}`, dataUrl); } catch (err) {}
             PedalPalStorage.saveUser(curUser);
             PedalPalStorage.setCurrentUser(curUser);
             $('.nav-user-avatar-img, .nav-user-header-avatar').attr('src', dataUrl);
@@ -318,6 +359,7 @@ const Customer = (function () {
         const curUser = PedalPalStorage.getCurrentUser();
         if (curUser) {
           curUser.avatar = defaultAvatar;
+          try { localStorage.removeItem(`pedalpal_avatar_${curUser.id}`); } catch (err) {}
           PedalPalStorage.saveUser(curUser);
           PedalPalStorage.setCurrentUser(curUser);
           $('.nav-user-avatar-img, .nav-user-header-avatar').attr('src', fullDefaultSrc);
@@ -338,23 +380,35 @@ const Customer = (function () {
           return;
         }
 
-        const updated = {
-          ...apiRes.user,
-          phone: $('#profPhone').val().trim(),
+        const meta = {
           city: $('#profCity').val().trim(),
           area: $('#profArea').val().trim(),
           licenceNumber: $('#profLicence').val().trim()
         };
+        try {
+          if (curUser.id) localStorage.setItem(`pedalpal_cust_meta_${curUser.id}`, JSON.stringify(meta));
+        } catch (err) {}
+
+        const updated = {
+          ...apiRes.user,
+          city: meta.city,
+          area: meta.area,
+          licenceNumber: meta.licenceNumber
+        };
 
         PedalPalStorage.setCurrentUser(updated);
+        populateCustomerFields(updated);
+        PedalPalNotifications.showToast('Profile information updated!', 'success');
+        setTimeout(() => { window.location.href = 'profile.html'; }, 700);
+      });
 
-        $('#profNameDisplay').text(updated.name);
-        $('#profAreaCityText').text(`${updated.area}, ${updated.city}, Maharashtra`);
-        $('.nav-user-fullname').text(updated.name);
-        $('#navUserNameText, .nav-user-name-title').text(updated.name);
-        $('.nav-user-pill .fw-bold').text(updated.name.split(' ')[0]);
-
-        PedalPalNotifications.showToast('Profile information updated in backend!', 'success');
+      // Eye toggle for Customer Security page
+      $(document).off('click', '.btn-toggle-cust-pwd').on('click', '.btn-toggle-cust-pwd', function () {
+        const $input = $($(this).data('target'));
+        if (!$input.length) return;
+        const isPwd = $input.attr('type') === 'password';
+        $input.attr('type', isPwd ? 'text' : 'password');
+        $(this).find('i').toggleClass('bi-eye bi-eye-slash');
       });
 
       // Handle Change Password -> PUT /api/users/me/password

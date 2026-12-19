@@ -11,13 +11,38 @@ const Wishlist = (function () {
     return window.location.pathname.includes('/pages/') ? '../' : '';
   }
 
+  async function resolveWishlistBike(id) {
+    if (/^\d+$/.test(String(id || '')) && typeof PedalPalApi !== 'undefined' && PedalPalApi.vehicleRequest) {
+      const res = await PedalPalApi.vehicleRequest(`/vehicles/${id}`);
+      if (res.ok && res.data) {
+        const v = res.data;
+        const photos = Array.isArray(v.photos) ? v.photos : [];
+        const primary = photos.find(p => p.primaryPhoto) || photos[0];
+        const photoUrl = (primary && primary.id)
+          ? `http://localhost:8082/api/vehicles/${v.id}/photos/${primary.id}/file`
+          : 'images/bikes/honda-activa-6g-1.jpg';
+        return {
+          id: v.id,
+          name: v.name || `${v.brand || ''} ${v.model || ''}`.trim(),
+          category: v.category,
+          location: [v.area, v.city].filter(Boolean).join(', ') || 'Pune',
+          pricePerDay: v.pricing && v.pricing.dailyPrice != null ? v.pricing.dailyPrice : 349,
+          rating: '4.9',
+          image: photoUrl
+        };
+      }
+    }
+    return PedalPalStorage.getBikeById(id);
+  }
+
   return {
-    renderWishlistGrid(containerId) {
+    async renderWishlistGrid(containerId) {
       const $container = $(containerId);
       if (!$container.length) return;
 
       const wishlistIds = PedalPalStorage.getWishlist();
-      const bikes = wishlistIds.map(id => PedalPalStorage.getBikeById(id)).filter(b => b !== null);
+      const resolved = await Promise.all(wishlistIds.map(id => resolveWishlistBike(id)));
+      const bikes = resolved.filter(b => b !== null);
       const prefix = getPathPrefix();
       const imgPrefix = getImgPrefix();
 
@@ -48,7 +73,7 @@ const Wishlist = (function () {
                 <button type="button" class="btn btn-sm btn-light rounded-circle shadow-sm position-absolute top-0 end-0 m-3 btn-remove-wishlist" data-id="${bike.id}" title="Remove from wishlist" style="width: 34px; height: 34px; z-index: 2; color: #ef4444; border: 1px solid #fee2e2;">
                   <i class="bi bi-heart-fill"></i>
                 </button>
-                <img src="${imgPrefix + bike.image}" alt="${bike.name}" class="img-fluid p-3" style="max-height: 100%; object-fit: contain;" loading="lazy">
+                <img src="${(bike.image && (bike.image.startsWith('http') || bike.image.startsWith('data:'))) ? bike.image : (imgPrefix + bike.image)}" alt="${bike.name}" class="img-fluid p-3" style="max-height: 100%; object-fit: contain;" loading="lazy">
               </div>
               <div class="bike-card-body p-4 d-flex flex-column flex-grow-1 justify-content-between">
                 <div>

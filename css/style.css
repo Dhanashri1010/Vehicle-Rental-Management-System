@@ -572,9 +572,10 @@ a:hover {
 .pedal-footer {
   background-color: var(--dark-navy) !important;
   color: #f1f5f9;
-  padding: 60px 0 30px;
-  margin-top: 60px;
+  padding: 20px 0 14px;
+  margin-top: 28px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.85rem;
 }
 
 .site-footer .text-muted,
@@ -587,18 +588,18 @@ a:hover {
 
 .footer-heading {
   color: #ffffff;
-  font-size: 1.05rem;
+  font-size: 0.92rem;
   font-weight: 800;
-  margin-bottom: 18px;
+  margin-bottom: 8px;
   letter-spacing: -0.01em;
 }
 
 .footer-link {
   color: var(--slate-light);
   text-decoration: none;
-  font-size: 0.95rem;
+  font-size: 0.84rem;
   display: block;
-  margin-bottom: 10px;
+  margin-bottom: 4px;
   font-weight: 500;
   transition: var(--transition);
 }

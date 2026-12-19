@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Sign In - PedalPal Operations Center</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+  <link href="../css/admin.css" rel="stylesheet">
+  <style>
+    html, body {
+      min-height: 100vh;
+    }
+    body.admin-auth-page {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(140, 94, 60, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 88% 82%, rgba(74, 46, 27, 0.10) 0%, transparent 45%),
+        var(--admin-warm-bg);
+      display: flex;
+      flex-direction: column;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .admin-auth-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 2.5rem;
+    }
+    .admin-auth-split {
+      width: 100%;
+      max-width: 1380px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+    .admin-auth-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.48rem 1rem;
+      border-radius: 999px;
+      background: var(--admin-wash);
+      border: 1px solid var(--admin-wash-border);
+      color: var(--admin-primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .admin-hero-title {
+      font-size: 3.15rem;
+      font-weight: 800;
+      line-height: 1.14;
+      color: var(--admin-text-main);
+      margin-bottom: 1.2rem;
+    }
+    .admin-hero-title span {
+      color: var(--admin-accent);
+    }
+    .admin-hero-sub {
+      font-size: 1.08rem;
+      color: var(--admin-text-muted);
+      line-height: 1.68;
+      margin-bottom: 2.1rem;
+      max-width: 580px;
+    }
+    .admin-feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.05rem;
+      margin-bottom: 1.85rem;
+    }
+    .admin-feature-box {
+      background: var(--admin-surface);
+      border: 1px solid var(--admin-border);
+      border-radius: 14px;
+      padding: 1.35rem 1.15rem;
+      box-shadow: var(--admin-card-shadow);
+    }
+    .admin-feature-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--admin-wash);
+      color: var(--admin-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.75rem;
+      font-size: 1.05rem;
+    }
+    .admin-feature-box h6 {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--admin-text-main);
+      margin-bottom: 0.35rem;
+    }
+    .admin-feature-box p {
+      font-size: 0.82rem;
+      color: var(--admin-text-muted);
+      margin: 0;
+      line-height: 1.48;
+    }
+    .admin-stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.1rem;
+      background: var(--admin-wash-subtle);
+      border: 1px solid var(--admin-wash-border);
+      border-radius: 14px;
+      padding: 1.2rem 1.4rem;
+    }
+    .admin-stats-strip strong {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--admin-primary);
+      margin-bottom: 0.15rem;
+    }
+    .admin-stats-strip span {
+      font-size: 0.82rem;
+      color: var(--admin-text-muted);
+    }
+    .admin-login-card {
+      background: var(--admin-surface);
+      border: 1px solid var(--admin-border);
+      border-radius: 22px;
+      padding: 2.25rem 2.1rem;
+      box-shadow: 0 18px 40px -12px rgba(74, 46, 27, 0.12);
+    }
+    .admin-input-group {
+      border: 1.5px solid var(--admin-border-strong);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .admin-input-group:focus-within {
+      border-color: var(--admin-primary);
+      box-shadow: 0 0 0 0.2rem rgba(74, 46, 27, 0.14);
+    }
+    .admin-input-group .input-group-text {
+      background: #ffffff;
+      border: none;
+      color: var(--admin-accent);
+      padding: 0 0.45rem 0 0.9rem;
+      display: flex;
+      align-items: center;
+    }
+    .admin-input-group .form-control {
+      border: none;
+      box-shadow: none !important;
+      padding: 0.72rem 0.85rem 0.72rem 0.35rem;
+      color: var(--admin-text-main);
+      background: #ffffff;
+    }
+    .admin-input-group .btn-eye-toggle {
+      border: none;
+      background: #ffffff;
+      color: var(--admin-accent);
+      padding: 0 0.9rem;
+      display: flex;
+      align-items: center;
+    }
+    .btn-admin-signin {
+      background: var(--admin-primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 0.78rem 1.2rem;
+      font-weight: 700;
+      width: 100%;
+    }
+    .btn-admin-signin:hover {
+      background: var(--admin-primary-dark);
+      color: #ffffff;
+    }
+    @media (max-width: 991px) {
+      .admin-auth-split {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .admin-feature-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="admin-auth-page">
+
+  <main class="admin-auth-wrapper">
+    <div class="admin-auth-split">
+      <!-- Left Branding & Operations Info (Same clean split structure, Admin Palette) -->
+      <div>
+        <div class="d-flex align-items-center gap-2 mb-4">
+          <div class="brand-logo-circle" style="width: 42px; height: 42px;">
+            <img src="../images/icons/brand-logo.png" alt="PedalPal Logo" width="32" height="32">
+          </div>
+          <span class="fs-3 fw-bold" style="color: var(--admin-primary);">PedalPal</span>
+          <span class="badge rounded-pill" style="background: var(--admin-wash); color: var(--admin-primary); border: 1px solid var(--admin-wash-border);">ADMIN CONSOLE</span>
+        </div>
+
+        <div class="admin-auth-pill">
+          <i class="bi bi-shield-lock-fill"></i> Restricted Operations Access
+        </div>
+
+        <h1 class="admin-hero-title">
+          Control Fleet<br><span>Quality &amp; Safety</span>.
+        </h1>
+        <p class="admin-hero-sub">
+          Sign in with your administrator credentials to review pending two-wheeler listings, verify RC &amp; insurance documents, and manage platform accounts.
+        </p>
+
+        <div class="admin-feature-grid">
+          <div class="admin-feature-box">
+            <div class="admin-feature-icon"><i class="bi bi-file-earmark-check"></i></div>
+            <h6>KYC &amp; Doc Review</h6>
+            <p>Inspect RC, insurance, and PUC uploads before approval.</p>
+          </div>
+          <div class="admin-feature-box">
+            <div class="admin-feature-icon"><i class="bi bi-patch-check"></i></div>
+            <h6>Fleet Moderation</h6>
+            <p>Approve, request corrections, or suspend listings.</p>
+          </div>
+          <div class="admin-feature-box">
+            <div class="admin-feature-icon"><i class="bi bi-person-gear"></i></div>
+            <h6>Account Control</h6>
+            <p>Enforce active, suspended, or blocked account states.</p>
+          </div>
+        </div>
+
+        <div class="admin-stats-strip">
+          <div>
+            <strong>JWT + RBAC</strong>
+            <span>Role-Verified Session</span>
+          </div>
+          <div>
+            <strong>2 Services</strong>
+            <span>Identity &amp; Vehicle Sync</span>
+          </div>
+          <div>
+            <strong>Audit Trail</strong>
+            <span>Full Status History</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Admin Login Card -->
+      <div>
+        <div class="admin-login-card">
+          <div class="text-center mb-4">
+            <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-2"
+                 style="width: 48px; height: 48px; background: var(--admin-wash); color: var(--admin-primary); border: 1px solid var(--admin-wash-border);">
+              <i class="bi bi-shield-lock-fill fs-4"></i>
+            </div>
+            <h3 class="fw-bold mb-1" style="color: var(--admin-text-main);">Administrator Sign In</h3>
+            <p class="small mb-0" style="color: var(--admin-text-muted);">Authorized PedalPal operations personnel only</p>
+          </div>
+
+          <div id="adminLoginAlert" class="alert d-none small py-2 px-3 rounded-3 mb-3" role="alert"></div>
+
+          <form id="adminLoginForm" novalidate>
+            <div class="mb-3">
+              <label for="adminIdentifier" class="form-label small fw-bold" style="color: var(--admin-text-dark);">
+                <i class="bi bi-envelope-fill me-1" style="color: var(--admin-accent);"></i> Admin Email or Mobile Number
+              </label>
+              <div class="input-group admin-input-group">
+                <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+                <input type="text" class="form-control" id="adminIdentifier" autocomplete="username" required>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label for="adminPassword" class="form-label small fw-bold" style="color: var(--admin-text-dark);">
+                <i class="bi bi-shield-lock-fill me-1" style="color: var(--admin-accent);"></i> Password
+              </label>
+              <div class="input-group admin-input-group">
+                <span class="input-group-text"><i class="bi bi-key-fill"></i></span>
+                <input type="password" class="form-control" id="adminPassword" autocomplete="current-password" required>
+                <button class="btn btn-eye-toggle" type="button" id="toggleAdminPassword" aria-label="Show or hide password">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" id="adminSignInBtn" class="btn btn-admin-signin">
+              <i class="bi bi-box-arrow-in-right me-2"></i> Sign In to Admin Console
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/notifications.js"></script>
+  <script>
+    $(document).ready(function () {
+      // If already signed in as admin with valid JWT, go straight to dashboard
+      const existing = PedalPalAuth.getCurrentUser();
+      if (existing && existing.role === 'admin' && PedalPalApi.getToken()) {
+        window.location.href = 'admin-dashboard.html';
+        return;
+      }
+
+      $('#toggleAdminPassword').on('click', function () {
+        const $pwd = $('#adminPassword');
+        const isPassword = $pwd.attr('type') === 'password';
+        $pwd.attr('type', isPassword ? 'text' : 'password');
+        $(this).find('i').toggleClass('bi-eye bi-eye-slash');
+      });
+
+      function showAlert(msg, type = 'danger') {
+        $('#adminLoginAlert')
+          .removeClass('d-none alert-danger alert-success alert-warning')
+          .addClass(`alert-${type}`)
+          .text(msg);
+      }
+
+      $('#adminLoginForm').on('submit', async function (e) {
+        e.preventDefault();
+        const identifier = $('#adminIdentifier').val().trim();
+        const password = $('#adminPassword').val();
+
+        if (!identifier || !password) {
+          showAlert('Please enter your admin email/mobile and password.', 'warning');
+          return;
+        }
+
+        const $btn = $('#adminSignInBtn');
+        $btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-2"></span>Signing in...');
+
+        const result = await PedalPalAuth.login(identifier, password);
+        $btn.prop('disabled', false).html('<i class="bi bi-box-arrow-in-right me-2"></i> Sign In to Admin Console');
+
+        if (!result.success) {
+          showAlert(result.message || 'Invalid admin credentials.', 'danger');
+          return;
+        }
+
+        if (!result.user || result.user.role !== 'admin') {
+          PedalPalApi.clearToken();
+          PedalPalStorage.setCurrentUser(null);
+          showAlert('Access denied: This account does not have Administrator privileges.', 'danger');
+          return;
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        const redirectTarget = params.get('redirect');
+        if (redirectTarget && !redirectTarget.includes('://')) {
+          window.location.href = decodeURIComponent(redirectTarget);
+        } else {
+          window.location.href = 'admin-dashboard.html';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
