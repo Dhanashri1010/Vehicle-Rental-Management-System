@@ -14,6 +14,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 
 @Service
@@ -93,6 +95,14 @@ public class UserService {
 
         user.getRoles().removeIf(role -> role.getName().equals(roleName));
         return UserResponse.from(userRepository.save(user));
+    }
+
+    @Transactional(readOnly = true)
+    public List<UserResponse> listUsers(String roleName) {
+        List<User> users = (roleName != null && !roleName.isBlank())
+                ? userRepository.findByRoles_NameOrderByIdDesc(roleName.trim().toUpperCase(Locale.ROOT))
+                : userRepository.findAllByOrderByIdDesc();
+        return users.stream().map(UserResponse::from).toList();
     }
 
     /** Used by the ADMIN endpoint only. */

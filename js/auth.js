@@ -262,6 +262,8 @@ const Auth = (function () {
     },
 
     logout() {
+      const currentUser = this.getCurrentUser();
+      const isAdminSession = window.location.pathname.includes('admin-') || (currentUser && currentUser.role === 'admin');
       if (typeof PedalPalApi !== 'undefined') {
         PedalPalApi.clearToken();
       } else {
@@ -269,6 +271,10 @@ const Auth = (function () {
       }
       PedalPalStorage.setCurrentUser(null);
       const isPages = window.location.pathname.includes('/pages/');
+      if (isAdminSession) {
+        window.location.href = isPages ? 'admin-login.html' : 'pages/admin-login.html';
+        return;
+      }
       window.location.href = isPages ? '../index.html' : 'index.html';
     },
 

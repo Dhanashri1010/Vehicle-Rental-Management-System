@@ -377,15 +377,16 @@ const Admin = (function () {
       });
     },
 
-    initCustomers() {
+    async initCustomers() {
       let currentStatusFilter = 'all';
       let currentAreaFilter = 'all';
+      let backendCustomers = [];
 
       function updateCustStats(customers) {
         const total = customers.length;
         const active = customers.filter(c => (c.status || 'active') === 'active').length;
         const suspended = customers.filter(c => c.status === 'suspended').length;
-        const kycVerified = customers.filter(c => c.licenceNumber && c.licenceNumber.length > 5).length || total;
+        const kycVerified = customers.filter(c => c.emailVerified && c.mobileVerified).length;
 
         $('#statCustTotal').text(total);
         $('#statCustActive').text(active);
@@ -393,8 +394,31 @@ const Admin = (function () {
         $('#statCustKyc').text(kycVerified);
       }
 
+      async function loadCustomers() {
+        try {
+          const res = await PedalPalApi.request('/admin/users?role=RENTER');
+          const list = res && res.ok ? res.data : null;
+          if (Array.isArray(list)) {
+            backendCustomers = list.map(u => ({
+              id: u.id,
+              name: u.fullName || 'Customer',
+              email: u.email || '—',
+              phone: u.mobile || '—',
+              city: 'Pune',
+              area: 'Pune',
+              status: u.accountStatus === 'SUSPENDED' || u.accountStatus === 'BLOCKED' ? 'suspended' : 'active',
+              accountStatus: u.accountStatus,
+              emailVerified: !!u.emailVerified,
+              mobileVerified: !!u.mobileVerified
+            }));
+          }
+        } catch (err) {
+          console.warn('Could not load customers from identity-service:', err);
+        }
+      }
+
       function renderTable(searchTerm = '') {
-        const users = [];
+        const users = backendCustomers;
         const bookings = [];
         const $tbody = $('#adminCustomersTbody');
         $tbody.empty();
@@ -416,7 +440,7 @@ const Admin = (function () {
           return (u.name || '').toLowerCase().includes(q) || 
                  (u.email || '').toLowerCase().includes(q) || 
                  (u.phone || '').includes(q) ||
-                 (u.id || '').toLowerCase().includes(q) ||
+                 String(u.id || '').toLowerCase().includes(q) ||
                  (u.licenceNumber || '').toLowerCase().includes(q);
         });
 
@@ -514,13 +538,14 @@ const Admin = (function () {
         renderTable($('#adminCustSearchInput').val().trim());
       });
 
+      await loadCustomers();
       renderTable();
 
       // Toggle Suspend / Activate
       $(document).off('click', '.btn-toggle-user-status').on('click', '.btn-toggle-user-status', async function () {
         const $btn = $(this);
         const id = $btn.data('id');
-        const user = PedalPalStorage.getUsers().find(u => u.id === id);
+        const user = backendCustomers.find(u => String(u.id) === String(id)) || PedalPalStorage.getUsers().find(u => u.id === id);
         const isSuspended = !!(user && user.status === 'suspended');
         const actionLabel = isSuspended ? 'reactivate' : 'suspend';
         const nextBackendStatus = isSuspended ? 'ACTIVE' : 'SUSPENDED';
@@ -611,15 +636,16 @@ const Admin = (function () {
       });
     },
 
-    initOwners() {
+    async initOwners() {
       let currentStatusFilter = 'all';
       let currentAreaFilter = 'all';
+      let backendOwners = [];
 
       function updateOwnerStats(owners) {
         const total = owners.length;
         const verified = owners.filter(o => o.isVerified).length;
         const pending = owners.filter(o => !o.isVerified).length;
-        const totalEarnings = owners.reduce((sum, o) => sum + (o.totalEarnings || 35000), 0);
+        const totalEarnings = owners.reduce((sum, o) => sum + (o.totalEarnings || 0), 0);
 
         $('#statOwnerTotal').text(total);
         $('#statOwnerVerified').text(verified);
@@ -627,8 +653,30 @@ const Admin = (function () {
         $('#statOwnerEarnings').text(`₹${totalEarnings.toLocaleString('en-IN')}`);
       }
 
+      async function loadOwners() {
+        try {
+          const res = await PedalPalApi.request('/admin/users?role=OWNER');
+          const list = res && res.ok ? res.data : null;
+          if (Array.isArray(list)) {
+            backendOwners = list.map(u => ({
+              id: u.id,
+              name: u.fullName || 'Host Partner',
+              email: u.email || '—',
+              phone: u.mobile || '—',
+              city: 'Pune',
+              area: 'Pune',
+              isVerified: !!(u.emailVerified && u.mobileVerified && u.accountStatus === 'ACTIVE'),
+              accountStatus: u.accountStatus,
+              totalEarnings: 0
+            }));
+          }
+        } catch (err) {
+          console.warn('Could not load hosts from identity-service:', err);
+        }
+      }
+
       function renderTable(searchTerm = '') {
-        const owners = [];
+        const owners = backendOwners;
         const bikes = [];
         const $tbody = $('#adminOwnersTbody');
         $tbody.empty();
@@ -649,7 +697,7 @@ const Admin = (function () {
           return (o.name || '').toLowerCase().includes(q) || 
                  (o.email || '').toLowerCase().includes(q) || 
                  (o.phone || '').includes(q) ||
-                 (o.id || '').toLowerCase().includes(q) ||
+                 String(o.id || '').toLowerCase().includes(q) ||
                  (o.area || '').toLowerCase().includes(q);
         });
 
@@ -678,7 +726,7 @@ const Admin = (function () {
           }
 
           const isVer = !!o.isVerified;
-          const earnings = o.totalEarnings || 42500;
+          const earnings = o.totalEarnings || 0;
 
           $tbody.append(`
             <tr id="owner-row-${o.id}">
@@ -756,6 +804,7 @@ const Admin = (function () {
         renderTable($('#adminOwnerSearchInput').val().trim());
       });
 
+      await loadOwners();
       renderTable();
 
       // Toggle Verify Badge
@@ -1498,12 +1547,13 @@ const Admin = (function () {
       if ($topBikesList.length) {
         $topBikesList.html('<li class="list-group-item py-3 px-0 bg-transparent text-muted small">Loading live fleet from Vehicle Service...</li>');
         try {
-          const pageData = await PedalPalApi.request(`${PedalPalApi.VEHICLE_BASE_URL}/admin/vehicles?page=0&size=10&sortBy=createdAt&direction=desc`);
+          const res = await PedalPalApi.vehicleRequest('/admin/vehicles?page=0&size=10&sortBy=createdAt&direction=desc');
+          const pageData = res && res.ok ? res.data : null;
           const summaryList = (pageData && Array.isArray(pageData.content)) ? pageData.content : [];
           const detailedBikes = await Promise.all(summaryList.slice(0, 5).map(async (v) => {
             try {
-              const full = await PedalPalApi.request(`${PedalPalApi.VEHICLE_BASE_URL}/admin/vehicles/${v.id}`);
-              return full || v;
+              const fullRes = await PedalPalApi.vehicleRequest(`/admin/vehicles/${v.id}`);
+              return (fullRes && fullRes.ok && fullRes.data) ? fullRes.data : v;
             } catch (_) {
               return v;
             }
