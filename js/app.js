@@ -153,12 +153,21 @@ function setupNavbar() {
       }
     }
 
-    // 2.5 Update static portal navbar user pill (#navUserName / #navTopAvatar) if present
+    // 2.5 Update static portal navbar user pill (#navUserName / #navTopAvatar / #navDropdownName / #navDropdownEmail) if present
     const $staticNavName = $('#navUserName');
     if ($staticNavName.length && user.name) {
       const parts = user.name.trim().split(/\s+/);
       const shortName = parts[0] + (parts[1] ? ' ' + parts[1][0] + '.' : '');
       $staticNavName.text(shortName);
+    }
+    const $staticDropdownName = $('#navDropdownName');
+    if ($staticDropdownName.length && user.name) {
+      $staticDropdownName.text(user.name);
+    }
+    const $staticDropdownEmail = $('#navDropdownEmail');
+    if ($staticDropdownEmail.length) {
+      const roleTitle = user.role === 'admin' ? 'Operations Admin' : user.role === 'owner' ? 'Host Partner' : 'Verified Rider';
+      $staticDropdownEmail.text(user.email ? `${user.email} • ${roleTitle}` : roleTitle);
     }
     const $staticNavAvatar = $('#navTopAvatar');
     if ($staticNavAvatar.length) {
