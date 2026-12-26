@@ -147,21 +147,45 @@ const Admin = (function () {
 
       renderApprovalsDesk();
 
-      // Desk Event Handlers
-      $(document).off('click', '.btn-desk-approve').on('click', '.btn-desk-approve', function () {
+      // Desk Event Handlers (connected to Spring Boot vehicle-service)
+      $(document).off('click', '.btn-desk-approve').on('click', '.btn-desk-approve', async function () {
         const id = $(this).data('id');
+        if (/^\d+$/.test(String(id)) && typeof PedalPalApi !== 'undefined' && PedalPalApi.vehicleRequest) {
+          const res = await PedalPalApi.vehicleRequest(`/admin/vehicles/${id}/approve`, { method: 'POST' });
+          if (!res.ok) {
+            return PedalPalNotifications.showToast(res.message || 'Could not approve vehicle. Verify documents in Bikes tab first.', 'error');
+          }
+          bikes = bikes.filter(b => String(b.id) !== String(id));
+          PedalPalNotifications.showToast(`Vehicle #${id} approved successfully!`, 'success');
+          renderApprovalsDesk();
+          return;
+        }
         PedalPalStorage.toggleBikeApproval(id);
-        PedalPalNotifications.showToast(`Vehicle listing ${id} successfully approved and published live in Pune catalog!`, 'success');
+        PedalPalNotifications.showToast(`Vehicle listing ${id} approved.`, 'success');
         renderApprovalsDesk();
       });
 
-      $(document).off('click', '.btn-desk-reject').on('click', '.btn-desk-reject', function () {
+      $(document).off('click', '.btn-desk-reject').on('click', '.btn-desk-reject', async function () {
         const id = $(this).data('id');
-        if (confirm(`Reject vehicle listing #${id}? Host will be notified to re-upload clear RC documents.`)) {
-          PedalPalStorage.deleteBike(id);
-          PedalPalNotifications.showToast(`Listing #${id} rejected and returned to host for documentation update.`, 'warning');
+        const reason = prompt(`Enter rejection reason for vehicle #${id}:`, 'RC or vehicle details need correction.');
+        if (reason === null) return;
+        const cleanReason = reason.trim() || 'Rejected by Admin';
+        if (/^\d+$/.test(String(id)) && typeof PedalPalApi !== 'undefined' && PedalPalApi.vehicleRequest) {
+          const res = await PedalPalApi.vehicleRequest(`/admin/vehicles/${id}/reject`, {
+            method: 'POST',
+            body: { reason: cleanReason }
+          });
+          if (!res.ok) {
+            return PedalPalNotifications.showToast(res.message || 'Could not reject vehicle.', 'error');
+          }
+          bikes = bikes.filter(b => String(b.id) !== String(id));
+          PedalPalNotifications.showToast(`Vehicle #${id} rejected and returned to host.`, 'warning');
           renderApprovalsDesk();
+          return;
         }
+        PedalPalStorage.deleteBike(id);
+        PedalPalNotifications.showToast(`Listing #${id} rejected.`, 'warning');
+        renderApprovalsDesk();
       });
 
       // 2. Render Recent Bookings Table with Filters (empty until Booking Service is connected)
