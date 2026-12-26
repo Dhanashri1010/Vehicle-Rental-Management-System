@@ -1456,59 +1456,76 @@ const Admin = (function () {
       });
     },
 
-    initReports() {
-      const bikes = PedalPalStorage.getBikes();
-      const bookings = PedalPalStorage.getBookings();
+    async initReports() {
       const imgPrefix = getImgPrefix();
-
-      // Top bikes by trips
-      const sortedBikes = [...bikes].sort((a, b) => (b.totalTrips || 0) - (a.totalTrips || 0)).slice(0, 5);
       const $topBikesList = $('#topBikesReportList');
-      $topBikesList.empty();
 
-      const rankBadges = ['🥇', '🥈', '🥉', '#4', '#5'];
+      // Financials remain ₹0 until Booking Service is connected
+      const zeroMoney = '₹0';
+      if ($('#reportGmv').length) $('#reportGmv').text(zeroMoney);
+      if ($('#reportCommission').length) $('#reportCommission').text(zeroMoney);
+      if ($('#reportDisbursed').length) $('#reportDisbursed').text(zeroMoney);
+      if ($('#reportEscrow').length) $('#reportEscrow').text(zeroMoney);
+      if ($('#reportSummaryGmv').length) $('#reportSummaryGmv').text(zeroMoney);
+      if ($('#reportSummaryCommission').length) $('#reportSummaryCommission').text(zeroMoney);
+      if ($('#reportSummaryDisbursed').length) $('#reportSummaryDisbursed').text(zeroMoney);
+      if ($('#reportSummaryEscrow').length) $('#reportSummaryEscrow').text(zeroMoney);
 
-      sortedBikes.forEach((b, index) => {
-        $topBikesList.append(`
-          <li class="list-group-item d-flex justify-content-between align-items-center py-3 px-0 border-bottom bg-transparent">
-            <div class="d-flex align-items-center gap-3">
-              <span class="fw-bold" style="font-size: 1.1rem; width: 28px; text-align: center;">${rankBadges[index] || '#' + (index + 1)}</span>
-              <img src="${imgPrefix + b.image}" alt="${b.name}" class="rounded border" width="48" height="34" style="object-fit: cover;" onerror="this.src='${imgPrefix}images/bikes/honda-activa.jpg'">
-              <div>
-                <h6 class="fw-bold text-dark mb-0" style="font-size: 0.88rem;">${b.name}</h6>
-                <small class="text-muted" style="font-size: 0.74rem;">${b.category} • <i class="bi bi-geo-alt" style="color: var(--admin-accent);"></i>${b.location}</small>
-              </div>
-            </div>
-            <div class="text-end">
-              <span class="badge" style="background-color: var(--admin-wash); color: var(--admin-primary); border: 1px solid var(--admin-wash-border); font-size: 0.78rem; font-weight: 700; padding: 4px 10px;">
-                ${b.totalTrips || 18} Trips
-              </span>
-              <div class="text-muted small mt-1" style="font-size: 0.7rem;">₹${b.pricePerDay}/day</div>
-            </div>
-          </li>
-        `);
-      });
+      if ($topBikesList.length) {
+        $topBikesList.html('<li class="list-group-item py-3 px-0 bg-transparent text-muted small">Loading live fleet from Vehicle Service...</li>');
+        try {
+          const pageData = await PedalPalApi.request(`${PedalPalApi.VEHICLE_BASE_URL}/admin/vehicles?page=0&size=10&sortBy=createdAt&direction=desc`);
+          const summaryList = (pageData && Array.isArray(pageData.content)) ? pageData.content : [];
+          const detailedBikes = await Promise.all(summaryList.slice(0, 5).map(async (v) => {
+            try {
+              const full = await PedalPalApi.request(`${PedalPalApi.VEHICLE_BASE_URL}/admin/vehicles/${v.id}`);
+              return full || v;
+            } catch (_) {
+              return v;
+            }
+          }));
 
-      // Dynamic Financial calculations
-      const totalRevenue = bookings.reduce((sum, b) => sum + (b.totalAmount || 0), 0);
-      const platformCommission = Math.round(totalRevenue * 0.10);
-      const hostDisbursal = totalRevenue - platformCommission;
-      const totalEscrow = bookings
-        .filter(b => {
-          const s = (b.bookingStatus || '').toLowerCase();
-          return s === 'ongoing' || s === 'active' || s === 'confirmed' || s === 'accepted';
-        })
-        .reduce((sum, b) => sum + (b.securityDeposit || 500), 0);
+          $topBikesList.empty();
+          if (detailedBikes.length === 0) {
+            $topBikesList.html('<li class="list-group-item py-3 px-0 bg-transparent text-muted small">No registered vehicles found in Vehicle Service yet.</li>');
+            return;
+          }
 
-      if ($('#reportGmv').length) $('#reportGmv').text(`₹${totalRevenue.toLocaleString('en-IN')}`);
-      if ($('#reportCommission').length) $('#reportCommission').text(`₹${platformCommission.toLocaleString('en-IN')}`);
-      if ($('#reportDisbursed').length) $('#reportDisbursed').text(`₹${hostDisbursal.toLocaleString('en-IN')}`);
-      if ($('#reportEscrow').length) $('#reportEscrow').text(`₹${totalEscrow.toLocaleString('en-IN')}`);
-
-      if ($('#reportSummaryGmv').length) $('#reportSummaryGmv').text(`₹${totalRevenue.toLocaleString('en-IN')}`);
-      if ($('#reportSummaryCommission').length) $('#reportSummaryCommission').text(`₹${platformCommission.toLocaleString('en-IN')}`);
-      if ($('#reportSummaryDisbursed').length) $('#reportSummaryDisbursed').text(`₹${hostDisbursal.toLocaleString('en-IN')}`);
-      if ($('#reportSummaryEscrow').length) $('#reportSummaryEscrow').text(`₹${totalEscrow.toLocaleString('en-IN')}`);
+          const rankBadges = ['🥇', '🥈', '🥉', '#4', '#5'];
+          for (let index = 0; index < detailedBikes.length; index++) {
+            const b = detailedBikes[index];
+            const photos = Array.isArray(b.photos) ? b.photos : [];
+            const primaryPhoto = photos.find(p => p.primaryPhoto) || photos[0];
+            const dailyPrice = b.pricing && b.pricing.dailyPrice != null ? `₹${b.pricing.dailyPrice}/day` : '—';
+            const imgId = `reportBikeImg_${b.id}`;
+            $topBikesList.append(`
+              <li class="list-group-item d-flex justify-content-between align-items-center py-3 px-0 border-bottom bg-transparent">
+                <div class="d-flex align-items-center gap-3">
+                  <span class="fw-bold" style="font-size: 1.1rem; width: 28px; text-align: center;">${rankBadges[index] || '#' + (index + 1)}</span>
+                  <img id="${imgId}" src="${imgPrefix}images/avatars/default-user.svg" alt="${b.name}" class="rounded border" width="48" height="34" style="object-fit: cover;">
+                  <div>
+                    <h6 class="fw-bold text-dark mb-0" style="font-size: 0.88rem;">${b.name}</h6>
+                    <small class="text-muted" style="font-size: 0.74rem;">${b.category || 'TWO-WHEELER'} • <i class="bi bi-geo-alt" style="color: var(--admin-accent);"></i>${b.area || ''}, ${b.city || 'Pune'}</small>
+                  </div>
+                </div>
+                <div class="text-end">
+                  <span class="badge" style="background-color: var(--admin-wash); color: var(--admin-primary); border: 1px solid var(--admin-wash-border); font-size: 0.78rem; font-weight: 700; padding: 4px 10px;">
+                    0 Trips
+                  </span>
+                  <div class="text-muted small mt-1" style="font-size: 0.7rem;">${dailyPrice}</div>
+                </div>
+              </li>
+            `);
+            if (primaryPhoto && primaryPhoto.id) {
+              fetchAdminPhotoUrl(b.id, primaryPhoto.id).then((blobUrl) => {
+                if (blobUrl) $(`#${imgId}`).attr('src', blobUrl);
+              });
+            }
+          }
+        } catch (err) {
+          $topBikesList.html('<li class="list-group-item py-3 px-0 bg-transparent text-danger small">Could not load live fleet from Vehicle Service (port 8082).</li>');
+        }
+      }
     }
   };
 })();
