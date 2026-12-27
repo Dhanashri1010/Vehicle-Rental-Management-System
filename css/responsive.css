@@ -26,12 +26,12 @@
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  font-size: 0.75rem;
+  font-size: 12px;
   font-weight: 700;
 }
 
 .mobile-bar-item i {
-  font-size: 1.35rem;
+  font-size: 21.6px;
 }
 
 .mobile-bar-item.active,
@@ -106,7 +106,7 @@
   .table-responsive-cards td::before {
     content: attr(data-label);
     font-weight: 800;
-    font-size: 0.85rem;
+    font-size: 13.6px;
     color: var(--slate-medium);
   }
 }

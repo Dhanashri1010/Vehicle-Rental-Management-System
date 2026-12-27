@@ -109,19 +109,19 @@
 
   <!-- PAGE HEADER -->
   <div class="py-4 page-header-wrap">
-    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div class="container-fluid px-3 px-md-4 px-xl-5 d-flex justify-content-between align-items-center flex-wrap gap-2">
       <div>
-        <h2 class="fw-bold mb-1">Compare Two-Wheelers</h2>
-        <p class="text-muted mb-0">Inspect rental tariffs, mileage, security deposits and specs side-by-side across Pune.</p>
+        <h2 class="fw-bold mb-1" data-i18n="compare_title">Compare Two-Wheelers</h2>
+        <p class="text-muted mb-0" data-i18n="compare_subtitle">Inspect rental tariffs, mileage, security deposits and specs side-by-side across Pune.</p>
       </div>
       <a href="bikes.html" class="btn btn-sm btn-pedal-outline">
-        <i class="bi bi-arrow-left me-1"></i> Back to Explore Bikes
+        <i class="bi bi-arrow-left me-1"></i> <span data-i18n="compare_back_btn">Back to Explore Bikes</span>
       </a>
     </div>
   </div>
 
   <main class="py-4 py-md-5">
-    <div class="container">
+    <div class="container-fluid px-3 px-md-4 px-xl-5">
       <div id="compareMatrixContainer">
         <!-- Rendered by PedalPalComparison.renderComparisonMatrix() -->
       </div>
@@ -130,7 +130,7 @@
 
   <!-- FOOTER -->
   <footer class="site-footer mt-auto py-3">
-    <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-2 small text-white-50">
+    <div class="container-fluid px-3 px-md-4 px-xl-5 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2 small text-white-50">
       <div class="d-flex align-items-center gap-2">
         <span class="fw-bold text-white">PedalPal</span>
         <span>&bull; Pune Two-Wheeler Rentals</span>
@@ -162,6 +162,22 @@
     </div>
   </div>
 
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="publicMobileDrawer" aria-labelledby="publicMobileDrawerLabel">
+    <div class="offcanvas-header border-bottom">
+      <div class="d-flex align-items-center gap-2">
+        <img src="../images/icons/brand-logo.png" alt="PedalPal" width="32" height="32">
+        <h5 class="offcanvas-title fw-bold mb-0" id="publicMobileDrawerLabel">Pedal<span style="color:#0d9488;">Pal</span></h5>
+      </div>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column gap-1 p-3">
+      <a href="../index.html" class="mobile-drawer-link"><i class="bi bi-house-door"></i> Home</a>
+      <a href="bikes.html" class="mobile-drawer-link"><i class="bi bi-bicycle"></i> Explore Bikes</a>
+      <a href="compare.html" class="mobile-drawer-link active"><i class="bi bi-arrow-left-right"></i> Compare</a>
+      <a href="wishlist.html" class="mobile-drawer-link"><i class="bi bi-heart"></i> Wishlist</a>
+      <a href="my-bookings.html" class="mobile-drawer-link"><i class="bi bi-card-checklist"></i> My Bookings</a>
+    </div>
+  </div>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/storage.js"></script>

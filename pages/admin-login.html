@@ -14,9 +14,8 @@
     }
     body.admin-auth-page {
       background:
-        radial-gradient(circle at 12% 18%, rgba(140, 94, 60, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 88% 82%, rgba(74, 46, 27, 0.10) 0%, transparent 45%),
-        var(--admin-warm-bg);
+        linear-gradient(108deg, rgba(6, 44, 29, 0.78) 0%, rgba(15, 23, 42, 0.56) 52%, rgba(15, 23, 42, 0.28) 100%),
+        url('../images/banners/admin-login-bg.jpg') center center / cover no-repeat fixed;
       display: flex;
       flex-direction: column;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -42,31 +41,34 @@
       gap: 0.45rem;
       padding: 0.48rem 1rem;
       border-radius: 999px;
-      background: var(--admin-wash);
-      border: 1px solid var(--admin-wash-border);
-      color: var(--admin-primary);
-      font-size: 0.8rem;
+      background: rgba(236, 253, 245, 0.16);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(167, 243, 208, 0.35);
+      color: #ecfdf5;
+      font-size: 12.8px;
       font-weight: 700;
       letter-spacing: 0.5px;
       text-transform: uppercase;
       margin-bottom: 1.5rem;
     }
     .admin-hero-title {
-      font-size: 3.15rem;
+      font-size: 50.4px;
       font-weight: 800;
       line-height: 1.14;
-      color: var(--admin-text-main);
+      color: #ffffff;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.25);
       margin-bottom: 1.2rem;
     }
     .admin-hero-title span {
-      color: var(--admin-accent);
+      color: #fde047;
     }
     .admin-hero-sub {
-      font-size: 1.08rem;
-      color: var(--admin-text-muted);
+      font-size: 17.28px;
+      color: rgba(255, 255, 255, 0.92);
       line-height: 1.68;
       margin-bottom: 2.1rem;
       max-width: 580px;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.22);
     }
     .admin-feature-grid {
       display: grid;
@@ -75,62 +77,84 @@
       margin-bottom: 1.85rem;
     }
     .admin-feature-box {
-      background: var(--admin-surface);
-      border: 1px solid var(--admin-border);
+      position: relative;
+      overflow: hidden;
+      background: rgba(10, 36, 25, 0.64);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(167, 243, 208, 0.22);
       border-radius: 14px;
       padding: 1.35rem 1.15rem;
-      box-shadow: var(--admin-card-shadow);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+    }
+    .admin-card-bg-svg {
+      position: absolute;
+      right: -8px;
+      bottom: -10px;
+      width: 72px;
+      height: 72px;
+      opacity: 0.12;
+      pointer-events: none;
+      color: #a7f3d0;
     }
     .admin-feature-icon {
       width: 38px;
       height: 38px;
       border-radius: 10px;
-      background: var(--admin-wash);
-      color: var(--admin-primary);
+      background: rgba(74, 222, 128, 0.18);
+      border: 1px solid rgba(167, 243, 208, 0.28);
+      color: #86efac;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 0.75rem;
-      font-size: 1.05rem;
+      font-size: 16.8px;
     }
     .admin-feature-box h6 {
       font-weight: 700;
-      font-size: 0.94rem;
-      color: var(--admin-text-main);
+      font-size: 15.04px;
+      color: #ffffff;
       margin-bottom: 0.35rem;
     }
     .admin-feature-box p {
-      font-size: 0.82rem;
-      color: var(--admin-text-muted);
+      font-size: 13.12px;
+      color: rgba(236, 253, 245, 0.84);
       margin: 0;
       line-height: 1.48;
     }
     .admin-stats-strip {
+      position: relative;
+      overflow: hidden;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1.1rem;
-      background: var(--admin-wash-subtle);
-      border: 1px solid var(--admin-wash-border);
+      background: rgba(10, 36, 25, 0.66);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(167, 243, 208, 0.24);
       border-radius: 14px;
       padding: 1.2rem 1.4rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
     }
     .admin-stats-strip strong {
       display: block;
-      font-size: 1.25rem;
+      font-size: 20px;
       font-weight: 800;
-      color: var(--admin-primary);
+      color: #fde047;
       margin-bottom: 0.15rem;
     }
     .admin-stats-strip span {
-      font-size: 0.82rem;
-      color: var(--admin-text-muted);
+      font-size: 13.12px;
+      color: rgba(255, 255, 255, 0.86);
     }
     .admin-login-card {
-      background: var(--admin-surface);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--admin-border);
       border-radius: 22px;
       padding: 2.25rem 2.1rem;
-      box-shadow: 0 18px 40px -12px rgba(74, 46, 27, 0.12);
+      box-shadow: 0 18px 40px -12px rgba(21, 128, 61, 0.16);
     }
     .admin-input-group {
       border: 1.5px solid var(--admin-border-strong);
@@ -141,7 +165,7 @@
     }
     .admin-input-group:focus-within {
       border-color: var(--admin-primary);
-      box-shadow: 0 0 0 0.2rem rgba(74, 46, 27, 0.14);
+      box-shadow: 0 0 0 0.2rem rgba(21, 128, 61, 0.16);
     }
     .admin-input-group .input-group-text {
       background: #ffffff;
@@ -200,8 +224,8 @@
           <div class="brand-logo-circle" style="width: 42px; height: 42px;">
             <img src="../images/icons/brand-logo.png" alt="PedalPal Logo" width="32" height="32">
           </div>
-          <span class="fs-3 fw-bold" style="color: var(--admin-primary);">PedalPal</span>
-          <span class="badge rounded-pill" style="background: var(--admin-wash); color: var(--admin-primary); border: 1px solid var(--admin-wash-border);">ADMIN CONSOLE</span>
+          <span class="fs-3 fw-bold text-white" style="text-shadow: 0 1px 6px rgba(0,0,0,0.25);">PedalPal</span>
+          <span class="badge rounded-pill" style="background: rgba(236, 253, 245, 0.18); color: #ecfdf5; border: 1px solid rgba(167, 243, 208, 0.35); backdrop-filter: blur(6px);">ADMIN CONSOLE</span>
         </div>
 
         <div class="admin-auth-pill">
@@ -217,16 +241,30 @@
 
         <div class="admin-feature-grid">
           <div class="admin-feature-box">
+            <svg class="admin-card-bg-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="14" y="8" width="36" height="48" rx="6" stroke="currentColor" stroke-width="3"/>
+              <path d="M22 24H42M22 34H36M26 44L31 49L42 38" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
             <div class="admin-feature-icon"><i class="bi bi-file-earmark-check"></i></div>
             <h6>KYC &amp; Doc Review</h6>
             <p>Inspect RC, insurance, and PUC uploads before approval.</p>
           </div>
           <div class="admin-feature-box">
+            <svg class="admin-card-bg-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="18" cy="44" r="9" stroke="currentColor" stroke-width="3"/>
+              <circle cx="46" cy="44" r="9" stroke="currentColor" stroke-width="3"/>
+              <path d="M18 44L27 26H40L46 44M27 26L23 18H31" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
             <div class="admin-feature-icon"><i class="bi bi-patch-check"></i></div>
             <h6>Fleet Moderation</h6>
             <p>Approve, request corrections, or suspend listings.</p>
           </div>
           <div class="admin-feature-box">
+            <svg class="admin-card-bg-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M32 10L50 18V32C50 43 42 51 32 54C22 51 14 43 14 32V18L32 10Z" stroke="currentColor" stroke-width="3"/>
+              <circle cx="32" cy="28" r="5" stroke="currentColor" stroke-width="3"/>
+              <path d="M23 41C24.5 37 28 35 32 35C36 35 39.5 37 41 41" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            </svg>
             <div class="admin-feature-icon"><i class="bi bi-person-gear"></i></div>
             <h6>Account Control</h6>
             <p>Enforce active, suspended, or blocked account states.</p>
@@ -234,6 +272,10 @@
         </div>
 
         <div class="admin-stats-strip">
+          <svg class="admin-card-bg-svg" style="width: 110px; height: 110px; right: 10px; bottom: -25px; opacity: 0.08;" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="4" stroke-dasharray="8 6"/>
+            <path d="M34 50L45 61L68 38" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
           <div>
             <strong>JWT + RBAC</strong>
             <span>Role-Verified Session</span>
@@ -270,7 +312,7 @@
               </label>
               <div class="input-group admin-input-group">
                 <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
-                <input type="text" class="form-control" id="adminIdentifier" autocomplete="username" required>
+                <input type="text" class="form-control" id="adminIdentifier" placeholder="Admin email or mobile" autocomplete="username" required>
               </div>
             </div>
 
@@ -280,7 +322,7 @@
               </label>
               <div class="input-group admin-input-group">
                 <span class="input-group-text"><i class="bi bi-key-fill"></i></span>
-                <input type="password" class="form-control" id="adminPassword" autocomplete="current-password" required>
+                <input type="password" class="form-control" id="adminPassword" placeholder="Enter password" autocomplete="current-password" required>
                 <button class="btn btn-eye-toggle" type="button" id="toggleAdminPassword" aria-label="Show or hide password">
                   <i class="bi bi-eye"></i>
                 </button>

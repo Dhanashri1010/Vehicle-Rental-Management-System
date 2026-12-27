@@ -107,31 +107,31 @@ h6 {
 }
 
 h1 {
-  font-size: 2.5rem;
+  font-size: 40px;
   letter-spacing: -0.035em;
   font-weight: 800;
 }
 
 h2 {
-  font-size: 2rem;
+  font-size: 32px;
   letter-spacing: -0.028em;
   font-weight: 800;
 }
 
 h3 {
-  font-size: 1.5rem;
+  font-size: 24px;
   letter-spacing: -0.02em;
   font-weight: 700;
 }
 
 h4 {
-  font-size: 1.25rem;
+  font-size: 20px;
   letter-spacing: -0.015em;
   font-weight: 700;
 }
 
 p {
-  font-size: 1.05rem;
+  font-size: 16.8px;
   color: var(--slate-medium);
   margin-bottom: 1rem;
   font-weight: 500;
@@ -242,7 +242,7 @@ a:hover {
   background: rgba(13, 148, 136, 0.08);
   color: var(--primary-teal-dark);
   border: 1.5px solid rgba(13, 148, 136, 0.25);
-  font-size: 0.88rem;
+  font-size: 14.08px;
   font-weight: 700;
   padding: 6px 16px;
   border-radius: var(--radius-pill);
@@ -252,11 +252,11 @@ a:hover {
 
 .hero-trust-badge .badge-icon {
   color: var(--primary-teal);
-  font-size: 1.05rem;
+  font-size: 16.8px;
 }
 
 .brand-name {
-  font-size: 1.65rem;
+  font-size: 26.4px;
   font-weight: 900;
   letter-spacing: -0.04em;
   line-height: 1;
@@ -273,7 +273,7 @@ a:hover {
 }
 
 .brand-tagline {
-  font-size: 0.72rem;
+  font-size: 11.52px;
   font-weight: 700;
   color: var(--slate-medium);
   letter-spacing: 0.6px;
@@ -282,7 +282,7 @@ a:hover {
 }
 
 .nav-menu-link {
-  font-size: 0.92rem;
+  font-size: 14.72px;
   font-weight: 600;
   color: var(--slate-dark);
   padding: 8px 16px;
@@ -318,7 +318,7 @@ a:hover {
   border: none;
   background: transparent;
   color: var(--slate-medium);
-  font-size: 0.85rem;
+  font-size: 13.6px;
   font-weight: 700;
   padding: 4px 11px;
   border-radius: var(--radius-pill);
@@ -406,14 +406,14 @@ a:hover {
 
 .nav-user-name-title {
   font-weight: 700;
-  font-size: 0.88rem;
+  font-size: 14.08px;
   color: #0f172a;
   letter-spacing: -0.01em;
   margin-bottom: 2px;
 }
 
 .nav-user-subtext {
-  font-size: 0.68rem;
+  font-size: 10.88px;
   font-weight: 600;
   color: #64748b;
   display: flex;
@@ -446,7 +446,7 @@ a:hover {
 }
 
 .nav-user-chevron {
-  font-size: 0.72rem;
+  font-size: 11.52px;
   color: #94a3b8;
   margin-left: 3px;
   transition: transform 0.2s ease, color 0.2s ease;
@@ -575,7 +575,7 @@ a:hover {
   padding: 20px 0 14px;
   margin-top: 28px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 0.85rem;
+  font-size: 13.6px;
 }
 
 .site-footer .text-muted,
@@ -588,7 +588,7 @@ a:hover {
 
 .footer-heading {
   color: #ffffff;
-  font-size: 0.92rem;
+  font-size: 14.72px;
   font-weight: 800;
   margin-bottom: 8px;
   letter-spacing: -0.01em;
@@ -597,7 +597,7 @@ a:hover {
 .footer-link {
   color: var(--slate-light);
   text-decoration: none;
-  font-size: 0.84rem;
+  font-size: 13.44px;
   display: block;
   margin-bottom: 4px;
   font-weight: 500;
@@ -614,5 +614,5 @@ a:hover {
   padding-top: 25px;
   margin-top: 45px;
   color: var(--slate-light);
-  font-size: 0.9rem;
+  font-size: 14.4px;
 }

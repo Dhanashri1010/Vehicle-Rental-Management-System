@@ -25,6 +25,9 @@ const Comparison = (function () {
         return {
           id: v.id,
           name: v.name || `${v.brand || ''} ${v.model || ''}`.trim(),
+          brand: v.brand || '',
+          model: v.model || '',
+          seatingCapacity: v.seatingCapacity || 2,
           category: v.category,
           fuelType: v.fuelType === 'ELECTRIC' ? 'Electric' : (v.fuelType || 'Petrol'),
           transmission: v.transmission || 'Automatic',
@@ -73,8 +76,12 @@ const Comparison = (function () {
         return;
       }
 
-      const maxWrapWidth = bikes.length === 2 ? 'max-width: 840px;' : 'max-width: 1080px;';
-      const colWidthStyle = bikes.length === 2 ? 'width: calc(50% - 85px);' : 'width: calc(33.333% - 56px);';
+      const maxWrapWidth = 'width: 100%;';
+      const colWidthStyle = bikes.length === 1
+        ? 'width: calc(100% - 200px);'
+        : bikes.length === 2
+          ? 'width: calc(50% - 100px);'
+          : 'width: calc(33.333% - 67px);';
 
       let headerCols = '';
       let catFuelCols = '';

@@ -22,6 +22,11 @@ const Auth = (function () {
   function mapBackendUser(userDto, preferredRole) {
     if (!userDto) return null;
     const frontendRole = toFrontendRole(userDto.roles, preferredRole);
+    let savedAvatar = 'images/avatars/default-user.svg';
+    try {
+      const storedAv = userDto.id ? localStorage.getItem(`pedalpal_avatar_${userDto.id}`) : null;
+      if (storedAv) savedAvatar = storedAv;
+    } catch (e) {}
     return {
       id: userDto.id,
       name: userDto.fullName || 'PedalPal User',
@@ -33,7 +38,7 @@ const Auth = (function () {
       status: userDto.accountStatus === 'SUSPENDED' ? 'suspended' : 'active',
       emailVerified: !!userDto.emailVerified,
       mobileVerified: !!userDto.mobileVerified,
-      avatar: 'images/avatars/default-user.svg'
+      avatar: savedAvatar
     };
   }
 

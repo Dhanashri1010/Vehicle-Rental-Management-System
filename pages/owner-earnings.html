@@ -32,11 +32,11 @@
         </div>
       </a>
       <nav class="d-none d-lg-flex align-items-center gap-1 desktop-nav-links">
-        <a href="owner-dashboard.html" class="nav-menu-link">Home</a>
-        <a href="owner-bikes.html" class="nav-menu-link">My Bikes</a>
-        <a href="add-bike.html" class="nav-menu-link">Add Bike</a>
-        <a href="owner-bookings.html" class="nav-menu-link">Rental Requests</a>
-        <a href="owner-earnings.html" class="nav-menu-link active">Earnings</a>
+        <a href="owner-dashboard.html" class="nav-menu-link" data-i18n="owner_nav_home">Home</a>
+        <a href="owner-bikes.html" class="nav-menu-link" data-i18n="owner_nav_bikes">My Bikes</a>
+        <a href="add-bike.html" class="nav-menu-link" data-i18n="owner_nav_add">Add Bike</a>
+        <a href="owner-bookings.html" class="nav-menu-link" data-i18n="owner_nav_requests">Rental Requests</a>
+        <a href="owner-earnings.html" class="nav-menu-link active" data-i18n="owner_nav_earnings">Earnings</a>
       </nav>
       <div class="d-flex align-items-center gap-2 gap-md-3">
         <div class="lang-select-wrapper">
@@ -55,10 +55,9 @@
             <i class="bi bi-chevron-down nav-user-chevron"></i>
           </button>
           <ul class="dropdown-menu dropdown-menu-end shadow-lg rounded-4 p-2 border-0">
-            <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="owner-dashboard.html"><i class="bi bi-speedometer2 me-2 text-warning"></i>Owner Dashboard</a></li>
-            <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="owner-profile.html"><i class="bi bi-person-badge-fill me-2 text-amber"></i>Host Profile &amp; KYC</a></li>
-            <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="owner-bikes.html"><i class="bi bi-bicycle me-2 text-teal"></i>My Listed Bikes</a></li>
-            <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="owner-earnings.html"><i class="bi bi-wallet2 me-2 text-success"></i>Payouts &amp; Bank</a></li>
+            <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="owner-profile.html"><i class="bi bi-person-badge-fill me-2 text-amber"></i>View Host Profile</a></li>
+            <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="owner-profile-edit.html"><i class="bi bi-pencil-square me-2 text-primary"></i>Edit Profile</a></li>
+            <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="owner-security.html"><i class="bi bi-shield-lock me-2 text-success"></i>Security &amp; Password</a></li>
             <li><hr class="dropdown-divider"></li>
             <li><button class="dropdown-item rounded-3 py-2 text-danger fw-bold" id="navLogoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Sign Out</button></li>
           </ul>
@@ -81,17 +80,17 @@
             </nav>
             <span class="text-muted small">&bull;</span>
             <span class="owner-role-pill">
-              <i class="bi bi-shield-fill-check"></i> VERIFIED PUNE FLEET HOST
+              <i class="bi bi-shield-fill-check"></i> <span data-i18n="owner_badge">VERIFIED PUNE FLEET HOST</span>
             </span>
           </div>
           <h2 class="fw-bold mb-1 text-dark d-flex align-items-center flex-wrap gap-2">
-            <span>Earnings &amp; Bank Payouts</span>
-            <span class="badge bg-amber-subtle text-amber fw-bold rounded-pill px-3 py-1" style="font-size: 0.85rem;">
+            <span data-i18n="owner_earn_title">Earnings &amp; Bank Payouts</span>
+            <span class="badge bg-amber-subtle text-amber fw-bold rounded-pill px-3 py-1" style="font-size: 13.6px;">
               <i class="bi bi-shield-check me-1"></i>Direct Bank IMPS
             </span>
           </h2>
           <p class="text-muted mb-0 d-flex align-items-center flex-wrap gap-2">
-            <span>Track gross fleet revenue, 90% owner earnings share, TDS deductions, and weekly automated settlements.</span>
+            <span data-i18n="owner_earn_subtitle">Track gross fleet revenue, 90% owner earnings share, TDS deductions, and weekly automated settlements.</span>
             <span class="small text-muted"><span class="live-dot-amber me-1"></span>Next Auto-Deposit: Monday 10:00 AM</span>
           </p>
         </div>
@@ -122,7 +121,7 @@
             </span>
           </div>
           <div>
-            <div class="stat-value text-white fw-bold mb-1" id="earnMonthVal" style="font-size: 1.6rem;">&#8377;0</div>
+            <div class="stat-value text-white fw-bold mb-1" id="earnMonthVal" style="font-size: 25.6px;">&#8377;0</div>
             <div class="small text-white-50">90% Net Host Share Calculated</div>
           </div>
         </div>
@@ -139,7 +138,7 @@
           </div>
           <div>
             <div class="stat-value text-amber-dark" id="earnPayoutVal">&#8377;0</div>
-            <span class="badge bg-amber-subtle text-amber" style="font-size: 0.7rem; padding: 2px 7px;">
+            <span class="badge bg-amber-subtle text-amber" style="font-size: 11.2px; padding: 2px 7px;">
               <i class="bi bi-clock-history me-1"></i>Settles Monday 10:00 AM
             </span>
           </div>
@@ -157,7 +156,7 @@
           </div>
           <div>
             <div class="stat-value text-dark" id="earnTotalRides">14</div>
-            <span class="badge bg-teal-subtle text-teal" style="font-size: 0.7rem; padding: 2px 7px;">
+            <span class="badge bg-teal-subtle text-teal" style="font-size: 11.2px; padding: 2px 7px;">
               <i class="bi bi-star-fill text-warning me-1"></i>4.9&star; Host Rating
             </span>
           </div>
@@ -174,10 +173,10 @@
             </div>
           </div>
           <div>
-            <div class="stat-value text-success" style="font-size: 1.15rem; font-weight: 700; margin-top: 4px;">
+            <div class="stat-value text-success" style="font-size: 18.4px; font-weight: 700; margin-top: 4px;">
               <i class="bi bi-patch-check-fill text-success me-1"></i> RBI Direct IMPS
             </div>
-            <span class="badge bg-success-subtle text-success" style="font-size: 0.7rem; padding: 2px 7px;">
+            <span class="badge bg-success-subtle text-success" style="font-size: 11.2px; padding: 2px 7px;">
               100% On-Time Transfer
             </span>
           </div>
@@ -288,7 +287,7 @@
             <span class="input-group-text bg-white border-end-0 text-muted" style="border-radius: 8px 0 0 8px;">
               <i class="bi bi-search"></i>
             </span>
-            <input type="text" id="payoutSearchInput" class="form-control fleet-filter-input border-start-0 py-1" placeholder="Filter by Payout ID or UTR..." style="border-radius: 0 8px 8px 0; font-size: 0.82rem;">
+            <input type="text" id="payoutSearchInput" class="form-control fleet-filter-input border-start-0 py-1" placeholder="Filter by Payout ID or UTR..." style="border-radius: 0 8px 8px 0; font-size: 13.12px;">
           </div>
         </div>
       </div>
@@ -419,7 +418,7 @@
     <div class="container-fluid px-lg-4 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2 small text-white-50">
       <div class="d-flex align-items-center gap-2">
         <span class="fw-bold text-white">PedalPal</span>
-        <span class="badge bg-warning text-dark fw-bold" style="font-size: 0.65rem;">HOST HUB</span>
+        <span class="badge bg-warning text-dark fw-bold" style="font-size: 10.4px;">HOST HUB</span>
         <span>&bull; Pune Region</span>
       </div>
       <div class="d-flex flex-wrap gap-3">
@@ -433,6 +432,23 @@
     </div>
   </footer>
 
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="ownerMobileDrawer" aria-labelledby="ownerMobileDrawerLabel">
+    <div class="offcanvas-header border-bottom">
+      <div class="d-flex align-items-center gap-2">
+        <img src="../images/icons/brand-logo.png" alt="PedalPal" width="32" height="32">
+        <h5 class="offcanvas-title fw-bold mb-0" id="ownerMobileDrawerLabel">Pedal<span style="color:#d97706;">Pal</span></h5>
+      </div>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column gap-1 p-3">
+      <a href="owner-dashboard.html" class="mobile-drawer-link"><i class="bi bi-house-door"></i> Home</a>
+      <a href="owner-bikes.html" class="mobile-drawer-link"><i class="bi bi-bicycle"></i> My Bikes</a>
+      <a href="add-bike.html" class="mobile-drawer-link"><i class="bi bi-plus-circle"></i> Add Bike</a>
+      <a href="owner-bookings.html" class="mobile-drawer-link"><i class="bi bi-calendar-check"></i> Rental Requests</a>
+      <a href="owner-earnings.html" class="mobile-drawer-link active"><i class="bi bi-wallet2"></i> Earnings</a>
+      <a href="owner-profile.html" class="mobile-drawer-link"><i class="bi bi-person-badge"></i> Host Profile</a>
+    </div>
+  </div>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/storage.js"></script>

@@ -106,12 +106,12 @@ const Customer = (function () {
         `);
       } else {
         $activeContainer.html(`
-          <div class="p-4 bg-white rounded-4 border text-center">
-            <i class="bi bi-bicycle text-muted fs-1 mb-2"></i>
-            <h5 class="fw-bold mb-1">No Active Trips</h5>
-            <p class="text-muted small mb-3">You don't have any vehicle booked for today. Ready for a spin?</p>
-            <a href="${prefix}bikes.html" class="btn btn-pedal-accent">
-              <i class="bi bi-search"></i> Book a Bike in Pune
+          <div class="customer-empty-state-card p-4 p-md-5 rounded-4 border text-center">
+            <img src="${imgPrefix}images/empty-bookings.svg" alt="No active trips" width="120" height="94" class="mb-3">
+            <h5 class="fw-bold mb-1 text-dark">No Active Trips</h5>
+            <p class="text-muted small mb-3" style="max-width: 420px; margin: 0 auto;">You don't have any vehicle booked for today. Ready for a ride in Pune?</p>
+            <a href="${prefix}bikes.html" class="btn btn-pedal-accent px-4 py-2 rounded-pill fw-semibold">
+              <i class="bi bi-search me-1"></i> Book a Bike in Pune
             </a>
           </div>
         `);
@@ -121,7 +121,20 @@ const Customer = (function () {
       const $tbody = $('#custRecentBookingsTbody');
       $tbody.empty();
       if (bookings.length === 0) {
-        $tbody.html('<tr><td colspan="6" class="text-center py-4 text-muted">No booking history found.</td></tr>');
+        $tbody.html(`
+          <tr>
+            <td colspan="6" class="text-center py-5 border-0">
+              <div class="customer-empty-state-card p-4 rounded-4 border mx-auto" style="max-width: 520px;">
+                <img src="${imgPrefix}images/empty-bookings.svg" alt="No booking history" width="104" height="80" class="mb-2">
+                <h6 class="fw-bold text-dark mb-1">No Booking History Yet</h6>
+                <p class="text-muted small mb-3">Once you book a two-wheeler, your rental receipts and trip history will appear here.</p>
+                <a href="${prefix}bikes.html" class="btn btn-sm btn-outline-teal rounded-pill px-3 fw-semibold">
+                  <i class="bi bi-compass me-1"></i> Explore Bikes
+                </a>
+              </div>
+            </td>
+          </tr>
+        `);
       } else {
         bookings.slice(0, 5).forEach(b => {
           $tbody.append(`

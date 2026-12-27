@@ -21,9 +21,7 @@
     <div class="container-fluid px-lg-4 d-flex align-items-center justify-content-between">
       <!-- Brand Lockup -->
       <a class="admin-brand-link" href="admin-dashboard.html">
-        <div class="admin-brand-icon-box">
-          <i class="bi bi-shield-check"></i>
-        </div>
+        <img src="../images/icons/brand-logo.png" alt="PedalPal Logo" width="36" height="36" style="border-radius: 9px; flex-shrink: 0;">
         <div class="d-flex align-items-center gap-2">
           <span class="admin-brand-title">PEDAL<span>PAL</span></span>
           <span class="admin-brand-pill">ADMIN OPS</span>
@@ -37,7 +35,7 @@
 
       <!-- Center Navigation Links -->
       <div class="collapse navbar-collapse" id="adminNavbarNav">
-        <ul class="admin-nav-list ms-xl-3 me-auto">
+        <ul class="admin-nav-list mx-xl-auto">
           <li>
             <a class="admin-nav-link" href="admin-dashboard.html">
               <i class="bi bi-speedometer2"></i> Overview
@@ -90,7 +88,7 @@
               <li>
                 <div class="px-3 py-2 border-bottom mb-1">
                   <div class="fw-bold text-dark" id="navDropdownName">Platform Admin</div>
-                  <div class="text-muted small" id="navDropdownEmail" style="font-size: 0.76rem;">Operations Admin</div>
+                  <div class="text-muted small" id="navDropdownEmail" style="font-size: 12.16px;">Operations Admin</div>
                 </div>
               </li>
               <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="admin-dashboard.html"><i class="bi bi-speedometer2 me-2" style="color: var(--admin-accent);"></i>Operations Center</a></li>
@@ -228,7 +226,7 @@
             <button class="admin-pill-btn booking-status-filter-btn" data-status="cancelled_rejected" type="button">Cancelled</button>
           </div>
 
-          <select class="form-select form-select-sm" id="adminBookingStatusDropdown" style="width: auto; min-width: 150px; border-color: var(--admin-border); font-size: 0.8rem; font-weight: 600; color: var(--admin-text-main);">
+          <select class="form-select form-select-sm" id="adminBookingStatusDropdown" style="width: auto; min-width: 150px; border-color: var(--admin-border); font-size: 12.8px; font-weight: 600; color: var(--admin-text-main);">
             <option value="all" selected>All Statuses</option>
             <option value="Ongoing">Ongoing</option>
             <option value="Confirmed">Confirmed</option>
@@ -247,7 +245,7 @@
           <span class="input-group-text bg-white border-end-0" style="border-color: var(--admin-border); color: var(--admin-text-muted);">
             <i class="bi bi-search"></i>
           </span>
-          <input type="text" class="form-control border-start-0" id="adminBookingSearchInput" placeholder="Search by booking reference (e.g. BK-90124), rider name, phone, two-wheeler model, or host..." style="border-color: var(--admin-border); font-size: 0.86rem;">
+          <input type="text" class="form-control border-start-0" id="adminBookingSearchInput" placeholder="Search booking ref, rider, or bike..." style="border-color: var(--admin-border); font-size: 13.76px;">
         </div>
       </div>
 
@@ -281,7 +279,7 @@
         <div class="modal-header py-3 px-4" style="background-color: var(--admin-wash); border-bottom: 1px solid var(--admin-border);">
           <div class="d-flex align-items-center gap-2">
             <i class="bi bi-receipt fs-5" style="color: var(--admin-accent);"></i>
-            <h5 class="modal-title fw-bold text-dark" id="adminBookingAuditModalLabel" style="font-size: 1.05rem;">
+            <h5 class="modal-title fw-bold text-dark" id="adminBookingAuditModalLabel" style="font-size: 16.8px;">
               Rental Contract &amp; Escrow Audit Slip
             </h5>
           </div>

@@ -32,11 +32,11 @@
         </div>
       </a>
       <nav class="d-none d-lg-flex align-items-center gap-1 desktop-nav-links">
-        <a href="owner-dashboard.html" class="nav-menu-link">Home</a>
-        <a href="owner-bikes.html" class="nav-menu-link">My Bikes</a>
-        <a href="add-bike.html" class="nav-menu-link active">Add Bike</a>
-        <a href="owner-bookings.html" class="nav-menu-link">Rental Requests</a>
-        <a href="owner-earnings.html" class="nav-menu-link">Earnings</a>
+        <a href="owner-dashboard.html" class="nav-menu-link" data-i18n="owner_nav_home">Home</a>
+        <a href="owner-bikes.html" class="nav-menu-link" data-i18n="owner_nav_bikes">My Bikes</a>
+        <a href="add-bike.html" class="nav-menu-link active" data-i18n="owner_nav_add">Add Bike</a>
+        <a href="owner-bookings.html" class="nav-menu-link" data-i18n="owner_nav_requests">Rental Requests</a>
+        <a href="owner-earnings.html" class="nav-menu-link" data-i18n="owner_nav_earnings">Earnings</a>
       </nav>
       <div class="d-flex align-items-center gap-2 gap-md-3">
         <div class="lang-select-wrapper">
@@ -55,10 +55,9 @@
             <i class="bi bi-chevron-down nav-user-chevron"></i>
           </button>
           <ul class="dropdown-menu dropdown-menu-end shadow-lg rounded-4 p-2 border-0">
-            <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="owner-dashboard.html"><i class="bi bi-speedometer2 me-2 text-warning"></i>Owner Dashboard</a></li>
-            <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="owner-profile.html"><i class="bi bi-person-badge-fill me-2 text-amber"></i>Host Profile &amp; KYC</a></li>
-            <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="owner-bikes.html"><i class="bi bi-bicycle me-2 text-teal"></i>My Listed Bikes</a></li>
-            <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="owner-earnings.html"><i class="bi bi-wallet2 me-2 text-success"></i>Payouts &amp; Bank</a></li>
+            <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="owner-profile.html"><i class="bi bi-person-badge-fill me-2 text-amber"></i>View Host Profile</a></li>
+            <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="owner-profile-edit.html"><i class="bi bi-pencil-square me-2 text-primary"></i>Edit Profile</a></li>
+            <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="owner-security.html"><i class="bi bi-shield-lock me-2 text-success"></i>Security &amp; Password</a></li>
             <li><hr class="dropdown-divider"></li>
             <li><button class="dropdown-item rounded-3 py-2 text-danger fw-bold" id="navLogoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Sign Out</button></li>
           </ul>
@@ -82,12 +81,12 @@
             </nav>
             <span class="text-muted small">&bull;</span>
             <span class="owner-role-pill">
-              <i class="bi bi-shield-fill-check"></i> VERIFIED PUNE FLEET HOST
+              <i class="bi bi-shield-fill-check"></i> <span data-i18n="owner_badge">VERIFIED PUNE FLEET HOST</span>
             </span>
           </div>
-          <h2 class="fw-bold mb-1 text-dark" id="addBikePageTitle">List a New Two-Wheeler</h2>
+          <h2 class="fw-bold mb-1 text-dark" id="addBikePageTitle" data-i18n="owner_add_title">List a New Two-Wheeler</h2>
           <p class="text-muted mb-0 d-flex align-items-center flex-wrap gap-2">
-            <span>Fill in vehicle details, set rental tariffs, and upload up to 3 real photos. Your vehicle will be instantly visible in Pune.</span>
+            <span data-i18n="owner_add_subtitle">Fill in vehicle details, set rental tariffs, and upload up to 3 real photos. Your vehicle will be instantly visible in Pune.</span>
             <span class="small text-muted"><span class="live-dot-amber me-1"></span>Instant Search Sync</span>
           </p>
         </div>
@@ -103,14 +102,14 @@
   <!-- MAIN FORM CONTAINER -->
   <main class="container-fluid px-lg-4 py-4 flex-grow-1">
     <div class="row justify-content-center">
-      <div class="col-12 col-xl-10">
+      <div class="col-12">
         <div class="pedal-card p-4 p-md-5 bg-white border shadow-xs" style="border-radius: 18px;">
 
           <form id="addBikeForm">
             <!-- SECTION 1: BASIC SPECS -->
             <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
               <h5 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
-                <span class="d-inline-flex align-items-center justify-content-center rounded-circle" style="width: 28px; height: 28px; background: #fffbeb; color: #d97706; font-size: 0.9rem;">
+                <span class="d-inline-flex align-items-center justify-content-center rounded-circle" style="width: 28px; height: 28px; background: #fffbeb; color: #d97706; font-size: 14.4px;">
                   <i class="bi bi-info-circle-fill"></i>
                 </span>
                 <span>1. Vehicle Information</span>
@@ -121,23 +120,23 @@
             <div class="row g-3 mb-4">
               <div class="col-12 col-md-4">
                 <label class="form-label fw-semibold text-dark">Display Title / Name *</label>
-                <input type="text" class="form-control fleet-filter-input" id="bikeName" required>
+                <input type="text" class="form-control fleet-filter-input" id="bikeName" placeholder="e.g. Royal Enfield Classic 350" required>
               </div>
               <div class="col-12 col-md-3">
                 <label class="form-label fw-semibold text-dark">Brand / Manufacturer *</label>
-                <input type="text" class="form-control fleet-filter-input" id="bikeBrand" required>
+                <input type="text" class="form-control fleet-filter-input" id="bikeBrand" placeholder="e.g. Royal Enfield" required>
               </div>
               <div class="col-12 col-md-3">
                 <label class="form-label fw-semibold text-dark">Model Name *</label>
-                <input type="text" class="form-control fleet-filter-input" id="bikeModel" required>
+                <input type="text" class="form-control fleet-filter-input" id="bikeModel" placeholder="e.g. Classic 350" required>
               </div>
               <div class="col-12 col-md-2">
                 <label class="form-label fw-semibold text-dark">Variant</label>
-                <input type="text" class="form-control fleet-filter-input" id="bikeVariant">
+                <input type="text" class="form-control fleet-filter-input" id="bikeVariant" placeholder="e.g. Signals (Optional)">
               </div>
               <div class="col-12 col-md-3">
                 <label class="form-label fw-semibold text-dark">Registration Number *</label>
-                <input type="text" class="form-control fleet-filter-input text-uppercase font-monospace" id="bikeRegNum" required>
+                <input type="text" class="form-control fleet-filter-input text-uppercase font-monospace" id="bikeRegNum" placeholder="e.g. MH12XY7845" required>
               </div>
               <div class="col-12 col-md-3">
                 <label class="form-label fw-semibold text-dark">Two-Wheeler Category *</label>
@@ -167,27 +166,27 @@
               </div>
               <div class="col-6 col-md-2">
                 <label class="form-label fw-semibold text-dark">Mfg. Year *</label>
-                <input type="number" class="form-control fleet-filter-input" id="bikeYear" min="1980" max="2026" required>
+                <input type="number" class="form-control fleet-filter-input" id="bikeYear" placeholder="e.g. 2024" min="1980" max="2026" required>
               </div>
               <div class="col-6 col-md-2">
                 <label class="form-label fw-semibold text-dark">Colour *</label>
-                <input type="text" class="form-control fleet-filter-input" id="bikeColour" required>
+                <input type="text" class="form-control fleet-filter-input" id="bikeColour" placeholder="e.g. Marsh Grey" required>
               </div>
               <div class="col-6 col-md-2">
                 <label class="form-label fw-semibold text-dark">Engine (cc)</label>
-                <input type="number" class="form-control fleet-filter-input" id="bikeEngineCc" min="1" max="10000">
+                <input type="number" class="form-control fleet-filter-input" id="bikeEngineCc" placeholder="e.g. 349" min="1" max="10000">
               </div>
               <div class="col-6 col-md-3">
                 <label class="form-label fw-semibold text-dark">Mileage (km/l)</label>
-                <input type="number" step="0.1" class="form-control fleet-filter-input" id="bikeMileageKmpl" min="0.1">
+                <input type="number" step="0.1" class="form-control fleet-filter-input" id="bikeMileageKmpl" placeholder="e.g. 35" min="0.1">
               </div>
               <div class="col-6 col-md-3">
                 <label class="form-label fw-semibold text-dark">Seating Capacity *</label>
-                <input type="number" class="form-control fleet-filter-input" id="bikeSeating" min="1" max="12" required>
+                <input type="number" class="form-control fleet-filter-input" id="bikeSeating" placeholder="e.g. 2" min="1" max="12" required>
               </div>
               <div class="col-12 col-md-3">
                 <label class="form-label fw-semibold text-dark">City *</label>
-                <input type="text" class="form-control fleet-filter-input" id="bikeCity" required>
+                <input type="text" class="form-control fleet-filter-input" id="bikeCity" placeholder="e.g. Pune" required>
               </div>
               <div class="col-12 col-md-3">
                 <label class="form-label fw-semibold text-dark">Area / Locality *</label>
@@ -210,7 +209,7 @@
                   <span class="input-group-text bg-white border-end-0 text-teal">
                     <i class="bi bi-geo-alt"></i>
                   </span>
-                  <input type="text" class="form-control fleet-filter-input border-start-0" id="bikePickupAddress" required>
+                  <input type="text" class="form-control fleet-filter-input border-start-0" id="bikePickupAddress" placeholder="Shop / Street / Landmark" required>
                 </div>
               </div>
             </div>
@@ -218,7 +217,7 @@
             <!-- SECTION 2: PRICING -->
             <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3 mt-4">
               <h5 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
-                <span class="d-inline-flex align-items-center justify-content-center rounded-circle" style="width: 28px; height: 28px; background: #fffbeb; color: #d97706; font-size: 0.9rem;">
+                <span class="d-inline-flex align-items-center justify-content-center rounded-circle" style="width: 28px; height: 28px; background: #fffbeb; color: #d97706; font-size: 14.4px;">
                   <i class="bi bi-currency-rupee"></i>
                 </span>
                 <span>2. Rental Tariffs &amp; Security Deposit</span>
@@ -328,7 +327,7 @@
             <!-- RENTAL RULES & FEATURES -->
             <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3 mt-4">
               <h5 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
-                <span class="d-inline-flex align-items-center justify-content-center rounded-circle" style="width: 28px; height: 28px; background: #fffbeb; color: #d97706; font-size: 0.9rem;">
+                <span class="d-inline-flex align-items-center justify-content-center rounded-circle" style="width: 28px; height: 28px; background: #fffbeb; color: #d97706; font-size: 14.4px;">
                   <i class="bi bi-shield-check"></i>
                 </span>
                 <span>2B. Rental Rules, Features &amp; Accessories</span>
@@ -372,7 +371,7 @@
             <!-- SECTION 3: PHOTOS (UP TO 3 IMAGES) -->
             <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3 mt-4">
               <h5 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
-                <span class="d-inline-flex align-items-center justify-content-center rounded-circle" style="width: 28px; height: 28px; background: #fffbeb; color: #d97706; font-size: 0.9rem;">
+                <span class="d-inline-flex align-items-center justify-content-center rounded-circle" style="width: 28px; height: 28px; background: #fffbeb; color: #d97706; font-size: 14.4px;">
                   <i class="bi bi-camera-fill"></i>
                 </span>
                 <span>3. Vehicle Photos &amp; Description</span>
@@ -490,7 +489,7 @@
             <!-- SECTION 4: LEGAL DOCUMENTS (OPTIONAL ON DRAFT, REQUIRED FOR VERIFICATION) -->
             <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3 mt-4">
               <h5 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
-                <span class="d-inline-flex align-items-center justify-content-center rounded-circle" style="width: 28px; height: 28px; background: #fffbeb; color: #d97706; font-size: 0.9rem;">
+                <span class="d-inline-flex align-items-center justify-content-center rounded-circle" style="width: 28px; height: 28px; background: #fffbeb; color: #d97706; font-size: 14.4px;">
                   <i class="bi bi-file-earmark-check-fill"></i>
                 </span>
                 <span>4. Vehicle Legal Documents (RC / Insurance / PUC)</span>
@@ -539,7 +538,7 @@
     <div class="container-fluid px-lg-4 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2 small text-white-50">
       <div class="d-flex align-items-center gap-2">
         <span class="fw-bold text-white">PedalPal</span>
-        <span class="badge bg-warning text-dark fw-bold" style="font-size: 0.65rem;">HOST HUB</span>
+        <span class="badge bg-warning text-dark fw-bold" style="font-size: 10.4px;">HOST HUB</span>
         <span>&bull; Pune Region</span>
       </div>
       <div class="d-flex flex-wrap gap-3">
@@ -553,6 +552,23 @@
     </div>
   </footer>
 
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="ownerMobileDrawer" aria-labelledby="ownerMobileDrawerLabel">
+    <div class="offcanvas-header border-bottom">
+      <div class="d-flex align-items-center gap-2">
+        <img src="../images/icons/brand-logo.png" alt="PedalPal" width="32" height="32">
+        <h5 class="offcanvas-title fw-bold mb-0" id="ownerMobileDrawerLabel">Pedal<span style="color:#d97706;">Pal</span></h5>
+      </div>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column gap-1 p-3">
+      <a href="owner-dashboard.html" class="mobile-drawer-link"><i class="bi bi-house-door"></i> Home</a>
+      <a href="owner-bikes.html" class="mobile-drawer-link"><i class="bi bi-bicycle"></i> My Bikes</a>
+      <a href="add-bike.html" class="mobile-drawer-link active"><i class="bi bi-plus-circle"></i> Add Bike</a>
+      <a href="owner-bookings.html" class="mobile-drawer-link"><i class="bi bi-calendar-check"></i> Rental Requests</a>
+      <a href="owner-earnings.html" class="mobile-drawer-link"><i class="bi bi-wallet2"></i> Earnings</a>
+      <a href="owner-profile.html" class="mobile-drawer-link"><i class="bi bi-person-badge"></i> Host Profile</a>
+    </div>
+  </div>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/storage.js"></script>

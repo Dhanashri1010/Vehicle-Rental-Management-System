@@ -21,9 +21,7 @@
     <div class="container-fluid px-lg-4 d-flex align-items-center justify-content-between">
       <!-- Brand Lockup -->
       <a class="admin-brand-link" href="admin-dashboard.html">
-        <div class="admin-brand-icon-box">
-          <i class="bi bi-shield-check"></i>
-        </div>
+        <img src="../images/icons/brand-logo.png" alt="PedalPal Logo" width="36" height="36" style="border-radius: 9px; flex-shrink: 0;">
         <div class="d-flex align-items-center gap-2">
           <span class="admin-brand-title">PEDAL<span>PAL</span></span>
           <span class="admin-brand-pill">ADMIN OPS</span>
@@ -37,7 +35,7 @@
 
       <!-- Center Navigation Links -->
       <div class="collapse navbar-collapse" id="adminNavbarNav">
-        <ul class="admin-nav-list ms-xl-3 me-auto">
+        <ul class="admin-nav-list mx-xl-auto">
           <li>
             <a class="admin-nav-link" href="admin-dashboard.html">
               <i class="bi bi-speedometer2"></i> Overview
@@ -91,7 +89,7 @@
               <li>
                 <div class="px-3 py-2 border-bottom mb-1">
                   <div class="fw-bold text-dark" id="navDropdownName">Platform Admin</div>
-                  <div class="text-muted small" id="navDropdownEmail" style="font-size: 0.76rem;">Operations Admin</div>
+                  <div class="text-muted small" id="navDropdownEmail" style="font-size: 12.16px;">Operations Admin</div>
                 </div>
               </li>
               <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="admin-dashboard.html"><i class="bi bi-speedometer2 me-2" style="color: var(--admin-accent);"></i>Operations Center</a></li>
@@ -226,7 +224,7 @@
             <button class="admin-pill-btn bike-approval-filter-btn" data-status="pending" type="button">Pending Moderation</button>
           </div>
 
-          <select class="form-select form-select-sm" id="adminBikeCatFilter" style="width: auto; min-width: 160px; border-color: var(--admin-border); font-size: 0.8rem; font-weight: 600; color: var(--admin-text-main);">
+          <select class="form-select form-select-sm" id="adminBikeCatFilter" style="width: auto; min-width: 160px; border-color: var(--admin-border); font-size: 12.8px; font-weight: 600; color: var(--admin-text-main);">
             <option value="all" selected>All Categories</option>
             <option value="Scooters">Scooters</option>
             <option value="Electric Scooters">Electric Scooters</option>
@@ -234,7 +232,7 @@
             <option value="Electric Bikes">Electric Bikes</option>
           </select>
 
-          <select class="form-select form-select-sm" id="adminBikeLocationFilter" style="width: auto; min-width: 160px; border-color: var(--admin-border); font-size: 0.8rem; font-weight: 600; color: var(--admin-text-main);">
+          <select class="form-select form-select-sm" id="adminBikeLocationFilter" style="width: auto; min-width: 160px; border-color: var(--admin-border); font-size: 12.8px; font-weight: 600; color: var(--admin-text-main);">
             <option value="all" selected>All Pune Hubs</option>
             <option value="Kothrud">Kothrud</option>
             <option value="Baner">Baner</option>
@@ -253,7 +251,7 @@
           <span class="input-group-text bg-white border-end-0" style="border-color: var(--admin-border); color: var(--admin-text-muted);">
             <i class="bi bi-search"></i>
           </span>
-          <input type="text" class="form-control border-start-0" id="adminBikeSearchInput" placeholder="Search by bike model (e.g. Activa, Pulsar, Classic 350), registration plate (e.g. MH-12-AK-4512), or location..." style="border-color: var(--admin-border); font-size: 0.86rem;">
+          <input type="text" class="form-control border-start-0" id="adminBikeSearchInput" placeholder="Search model, plate, or area..." style="border-color: var(--admin-border); font-size: 13.76px;">
         </div>
       </div>
 
@@ -286,7 +284,7 @@
         <div class="modal-header py-3 px-4" style="background-color: var(--admin-wash); border-bottom: 1px solid var(--admin-border);">
           <div class="d-flex align-items-center gap-2">
             <i class="bi bi-bicycle fs-5" style="color: var(--admin-accent);"></i>
-            <h5 class="modal-title fw-bold text-dark" id="bikeInspectionModalLabel" style="font-size: 1.05rem;">
+            <h5 class="modal-title fw-bold text-dark" id="bikeInspectionModalLabel" style="font-size: 16.8px;">
               Vehicle Inspection &amp; RC Verification
             </h5>
           </div>
@@ -309,26 +307,26 @@
           <div class="row g-2 mb-3">
             <div class="col-6">
               <div class="p-2 border rounded-3 bg-light">
-                <span class="text-muted d-block" style="font-size: 0.72rem;">Vehicle Category</span>
-                <span class="fw-semibold text-dark" style="font-size: 0.82rem;" id="modalBikeCategory">Scooters</span>
+                <span class="text-muted d-block" style="font-size: 11.52px;">Vehicle Category</span>
+                <span class="fw-semibold text-dark" style="font-size: 13.12px;" id="modalBikeCategory">Scooters</span>
               </div>
             </div>
             <div class="col-6">
               <div class="p-2 border rounded-3 bg-light">
-                <span class="text-muted d-block" style="font-size: 0.72rem;">Fuel / Energy Type</span>
-                <span class="fw-semibold text-dark" style="font-size: 0.82rem;" id="modalBikeFuel">Petrol</span>
+                <span class="text-muted d-block" style="font-size: 11.52px;">Fuel / Energy Type</span>
+                <span class="fw-semibold text-dark" style="font-size: 13.12px;" id="modalBikeFuel">Petrol</span>
               </div>
             </div>
             <div class="col-6">
               <div class="p-2 border rounded-3 bg-light">
-                <span class="text-muted d-block" style="font-size: 0.72rem;">Daily Rental Tariff</span>
-                <span class="fw-bold text-dark font-monospace" style="font-size: 0.86rem;" id="modalBikeRate">₹299/day</span>
+                <span class="text-muted d-block" style="font-size: 11.52px;">Daily Rental Tariff</span>
+                <span class="fw-bold text-dark font-monospace" style="font-size: 13.76px;" id="modalBikeRate">₹299/day</span>
               </div>
             </div>
             <div class="col-6">
               <div class="p-2 border rounded-3 bg-light">
-                <span class="text-muted d-block" style="font-size: 0.72rem;">Operating Handover Hub</span>
-                <span class="fw-semibold text-dark" style="font-size: 0.82rem;" id="modalBikeLocation">Kothrud, Pune</span>
+                <span class="text-muted d-block" style="font-size: 11.52px;">Operating Handover Hub</span>
+                <span class="fw-semibold text-dark" style="font-size: 13.12px;" id="modalBikeLocation">Kothrud, Pune</span>
               </div>
             </div>
           </div>
@@ -336,14 +334,14 @@
           <!-- Compliance Checklist -->
           <div class="p-3 rounded-3" style="background-color: var(--admin-wash); border: 1px solid var(--admin-wash-border);">
             <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="fw-bold text-dark" style="font-size: 0.82rem;">Pune RTO Compliance</span>
-              <span class="badge bg-success-subtle text-success border border-success-subtle" style="font-size: 0.7rem;">Verified</span>
+              <span class="fw-bold text-dark" style="font-size: 13.12px;">Pune RTO Compliance</span>
+              <span class="badge bg-success-subtle text-success border border-success-subtle" style="font-size: 11.2px;">Verified</span>
             </div>
-            <div class="d-flex justify-content-between text-muted" style="font-size: 0.76rem;">
+            <div class="d-flex justify-content-between text-muted" style="font-size: 12.16px;">
               <span>Rider Popularity</span>
               <span class="fw-semibold text-dark" id="modalBikeTrips">18 Trips Completed</span>
             </div>
-            <div class="d-flex justify-content-between text-muted mt-1" style="font-size: 0.76rem;">
+            <div class="d-flex justify-content-between text-muted mt-1" style="font-size: 12.16px;">
               <span>Customer Satisfaction</span>
               <span class="fw-semibold text-dark" id="modalBikeRating">★ 4.9 (42 reviews)</span>
             </div>
@@ -359,32 +357,73 @@
   <!-- ADMIN VEHICLE VERIFICATION & DOCUMENTS MODAL -->
   <div class="modal fade" id="adminVehicleVerifyModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-scrollable">
-      <div class="modal-content rounded-4 border-0 shadow">
-        <div class="modal-header border-bottom px-4 py-3">
-          <div>
-            <h5 class="modal-title fw-bold text-dark mb-0" id="adminVerifyVehicleTitle">Vehicle Verification &amp; Documents</h5>
-            <small class="text-muted" id="adminVerifyVehicleMeta">Vehicle ID #--</small>
+      <div class="modal-content rounded-4 border-0 shadow-lg overflow-hidden">
+        <div class="modal-header px-4 py-3" style="background: linear-gradient(135deg, #ecfdf5 0%, #f7fbf8 100%); border-bottom: 1px solid var(--admin-border);">
+          <div class="d-flex align-items-center gap-3">
+            <div class="d-inline-flex align-items-center justify-content-center rounded-3" style="width: 44px; height: 44px; background: var(--admin-primary); color: #ffffff; flex-shrink: 0;">
+              <i class="bi bi-shield-check fs-5"></i>
+            </div>
+            <div>
+              <h5 class="modal-title fw-bold text-dark mb-0" id="adminVerifyVehicleTitle">Vehicle Verification &amp; Documents</h5>
+              <span class="badge rounded-pill mt-1" id="adminVerifyVehicleMeta" style="background: #ffffff; color: var(--admin-primary); border: 1px solid var(--admin-wash-border); font-size: 11.5px;">Vehicle ID #--</span>
+            </div>
           </div>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div class="modal-body p-4">
-          <div class="mb-3">
-            <label class="form-label small fw-bold text-dark">Decision Reason / Admin Notes (required for Reject, Request Correction, Suspend)</label>
-            <input type="text" id="adminDecisionReasonInput" class="form-control form-control-sm" placeholder="e.g. RC expiry date unclear, please re-upload clear scan">
-          </div>
-          <div class="d-flex flex-wrap gap-2 mb-4">
-            <button type="button" class="btn btn-sm btn-success btn-admin-vehicle-decision" data-action="approve"><i class="bi bi-check-circle me-1"></i> Approve</button>
-            <button type="button" class="btn btn-sm btn-warning btn-admin-vehicle-decision" data-action="request-correction"><i class="bi bi-pencil-square me-1"></i> Request Correction</button>
-            <button type="button" class="btn btn-sm btn-danger btn-admin-vehicle-decision" data-action="reject"><i class="bi bi-x-circle me-1"></i> Reject</button>
-            <button type="button" class="btn btn-sm btn-outline-danger btn-admin-vehicle-decision" data-action="suspend"><i class="bi bi-pause-circle me-1"></i> Suspend</button>
-            <button type="button" class="btn btn-sm btn-outline-success btn-admin-vehicle-decision" data-action="reactivate"><i class="bi bi-play-circle me-1"></i> Reactivate</button>
+        <div class="modal-body p-4" style="background-color: #ffffff;">
+          <!-- Moderation Decision Panel -->
+          <div class="p-3 rounded-4 mb-4" style="background-color: var(--admin-wash-subtle); border: 1px solid var(--admin-border);">
+            <label class="form-label fw-bold text-dark mb-2" style="font-size: 13px;">
+              <i class="bi bi-clipboard2-check me-1" style="color: var(--admin-primary);"></i> Decision Reason / Admin Notes <span class="text-muted fw-normal">(required for Reject, Correction, or Suspend)</span>
+            </label>
+            <input type="text" id="adminDecisionReasonInput" class="form-control mb-3" style="border-radius: 10px; border-color: var(--admin-border-strong); font-size: 13.5px;" placeholder="Enter reason for rejection or correction">
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="btn btn-sm rounded-pill px-3 fw-semibold btn-success btn-admin-vehicle-decision" data-action="approve"><i class="bi bi-check-circle me-1"></i> Approve</button>
+              <button type="button" class="btn btn-sm rounded-pill px-3 fw-semibold btn-warning btn-admin-vehicle-decision" data-action="request-correction"><i class="bi bi-pencil-square me-1"></i> Request Correction</button>
+              <button type="button" class="btn btn-sm rounded-pill px-3 fw-semibold btn-danger btn-admin-vehicle-decision" data-action="reject"><i class="bi bi-x-circle me-1"></i> Reject</button>
+              <button type="button" class="btn btn-sm rounded-pill px-3 fw-semibold btn-outline-danger btn-admin-vehicle-decision" data-action="suspend"><i class="bi bi-pause-circle me-1"></i> Suspend</button>
+              <button type="button" class="btn btn-sm rounded-pill px-3 fw-semibold btn-outline-success btn-admin-vehicle-decision" data-action="reactivate"><i class="bi bi-play-circle me-1"></i> Reactivate</button>
+            </div>
           </div>
 
-          <h6 class="fw-bold small text-uppercase text-muted mb-2">Uploaded Legal Documents</h6>
-          <div id="adminVerifyDocsList" class="list-group mb-4"></div>
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <h6 class="fw-bold text-uppercase text-muted mb-0" style="font-size: 12px; letter-spacing: 0.6px;">
+              <i class="bi bi-file-earmark-text me-1" style="color: var(--admin-primary);"></i> Uploaded Legal Documents
+            </h6>
+          </div>
+          <div id="adminVerifyDocsList" class="d-flex flex-column gap-2 mb-4"></div>
 
-          <h6 class="fw-bold small text-uppercase text-muted mb-2">Verification &amp; Status History</h6>
-          <div id="adminVerifyHistoryList" class="list-group"></div>
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <h6 class="fw-bold text-uppercase text-muted mb-0" style="font-size: 12px; letter-spacing: 0.6px;">
+              <i class="bi bi-clock-history me-1" style="color: var(--admin-primary);"></i> Verification &amp; Status History
+            </h6>
+          </div>
+          <div id="adminVerifyHistoryList" class="admin-audit-timeline"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN DOCUMENT PREVIEW MODAL -->
+  <div class="modal fade" id="adminDocPreviewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow-lg overflow-hidden">
+        <div class="modal-header px-4 py-3 d-flex align-items-center justify-content-between gap-3" style="background: linear-gradient(135deg, #ecfdf5 0%, #f7fbf8 100%); border-bottom: 1px solid var(--admin-border);">
+          <div class="d-flex align-items-center gap-2 flex-grow-1" style="min-width: 0;">
+            <i class="bi bi-file-earmark-text fs-5 flex-shrink-0" style="color: var(--admin-primary);"></i>
+            <div class="text-truncate">
+              <h6 class="modal-title fw-bold text-dark mb-0 text-truncate" id="adminDocPreviewTitle">Document Preview</h6>
+              <small class="text-muted d-block text-truncate" id="adminDocPreviewFilename"></small>
+            </div>
+          </div>
+          <div class="flex-shrink-0 px-2">
+            <a href="#" id="adminDocPreviewDownload" download class="btn btn-sm rounded-pill px-3 btn-admin-outline">
+              <i class="bi bi-download me-1"></i>Download
+            </a>
+          </div>
+          <button type="button" class="btn-close m-0 flex-shrink-0" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-3 text-center" id="adminDocPreviewBody" style="background:#f8fafc; min-height: 360px;">
         </div>
       </div>
     </div>

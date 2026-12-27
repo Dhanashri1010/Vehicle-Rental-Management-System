@@ -32,11 +32,11 @@
         </div>
       </a>
       <nav class="d-none d-lg-flex align-items-center gap-1 desktop-nav-links">
-        <a href="owner-dashboard.html" class="nav-menu-link">Home</a>
-        <a href="owner-bikes.html" class="nav-menu-link">My Bikes</a>
-        <a href="add-bike.html" class="nav-menu-link">Add Bike</a>
-        <a href="owner-bookings.html" class="nav-menu-link">Rental Requests</a>
-        <a href="owner-earnings.html" class="nav-menu-link">Earnings</a>
+        <a href="owner-dashboard.html" class="nav-menu-link" data-i18n="owner_nav_home">Home</a>
+        <a href="owner-bikes.html" class="nav-menu-link" data-i18n="owner_nav_bikes">My Bikes</a>
+        <a href="add-bike.html" class="nav-menu-link" data-i18n="owner_nav_add">Add Bike</a>
+        <a href="owner-bookings.html" class="nav-menu-link" data-i18n="owner_nav_requests">Rental Requests</a>
+        <a href="owner-earnings.html" class="nav-menu-link" data-i18n="owner_nav_earnings">Earnings</a>
       </nav>
       <div class="d-flex align-items-center gap-2 gap-md-3">
         <div class="lang-select-wrapper">
@@ -55,7 +55,6 @@
             <i class="bi bi-chevron-down nav-user-chevron"></i>
           </button>
           <ul class="dropdown-menu dropdown-menu-end shadow-lg rounded-4 p-2 border-0">
-            <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="owner-dashboard.html"><i class="bi bi-speedometer2 me-2 text-warning"></i>Owner Dashboard</a></li>
             <li><a class="dropdown-item rounded-3 py-2 fw-semibold active" href="owner-profile.html"><i class="bi bi-person-badge-fill me-2 text-amber"></i>View Host Profile</a></li>
             <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="owner-profile-edit.html"><i class="bi bi-pencil-square me-2 text-primary"></i>Edit Profile</a></li>
             <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="owner-security.html"><i class="bi bi-shield-lock me-2 text-success"></i>Security &amp; Password</a></li>
@@ -217,6 +216,23 @@
     </div>
   </footer>
 
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="ownerMobileDrawer" aria-labelledby="ownerMobileDrawerLabel">
+    <div class="offcanvas-header border-bottom">
+      <div class="d-flex align-items-center gap-2">
+        <img src="../images/icons/brand-logo.png" alt="PedalPal" width="32" height="32">
+        <h5 class="offcanvas-title fw-bold mb-0" id="ownerMobileDrawerLabel">Pedal<span style="color:#d97706;">Pal</span></h5>
+      </div>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column gap-1 p-3">
+      <a href="owner-dashboard.html" class="mobile-drawer-link"><i class="bi bi-house-door"></i> Home</a>
+      <a href="owner-bikes.html" class="mobile-drawer-link"><i class="bi bi-bicycle"></i> My Bikes</a>
+      <a href="add-bike.html" class="mobile-drawer-link"><i class="bi bi-plus-circle"></i> Add Bike</a>
+      <a href="owner-bookings.html" class="mobile-drawer-link"><i class="bi bi-calendar-check"></i> Rental Requests</a>
+      <a href="owner-earnings.html" class="mobile-drawer-link"><i class="bi bi-wallet2"></i> Earnings</a>
+      <a href="owner-profile.html" class="mobile-drawer-link active"><i class="bi bi-person-badge"></i> Host Profile</a>
+    </div>
+  </div>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/storage.js"></script>

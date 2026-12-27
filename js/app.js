@@ -196,36 +196,12 @@ function setupNavbar() {
       let menuItemsHtml = '';
       if (user.role === 'customer') {
         menuItemsHtml = `
-          <div class="nav-user-menu-section-label">Rider Hub</div>
-          <a class="nav-user-menu-item" href="${prefix}customer-dashboard.html">
-            <div class="nav-user-item-icon icon-dashboard"><i class="bi bi-speedometer2"></i></div>
-            <div class="nav-user-item-text">
-              <span class="nav-user-item-title">Customer Dashboard</span>
-              <span class="nav-user-item-sub">Overview &amp; active rides</span>
-            </div>
-            <i class="bi bi-chevron-right nav-user-item-arrow"></i>
-          </a>
-          <a class="nav-user-menu-item" href="${prefix}my-bookings.html">
-            <div class="nav-user-item-icon icon-bookings"><i class="bi bi-card-checklist"></i></div>
-            <div class="nav-user-item-text">
-              <span class="nav-user-item-title">My Bookings</span>
-              <span class="nav-user-item-sub">Reservations &amp; invoices</span>
-            </div>
-            <i class="bi bi-chevron-right nav-user-item-arrow"></i>
-          </a>
-          <a class="nav-user-menu-item" href="${prefix}wishlist.html">
-            <div class="nav-user-item-icon icon-wishlist"><i class="bi bi-heart"></i></div>
-            <div class="nav-user-item-text">
-              <span class="nav-user-item-title">Saved Wishlist</span>
-              <span class="nav-user-item-sub">Shortlisted vehicles</span>
-            </div>
-            <i class="bi bi-chevron-right nav-user-item-arrow"></i>
-          </a>
+          <div class="nav-user-menu-section-label">Account &amp; Profile</div>
           <a class="nav-user-menu-item" href="${prefix}profile.html">
             <div class="nav-user-item-icon icon-profile"><i class="bi bi-person-gear"></i></div>
             <div class="nav-user-item-text">
               <span class="nav-user-item-title">My Profile &amp; KYC</span>
-              <span class="nav-user-item-sub">DL &amp; verification details</span>
+              <span class="nav-user-item-sub">View &amp; manage account details</span>
             </div>
             <i class="bi bi-chevron-right nav-user-item-arrow"></i>
           </a>

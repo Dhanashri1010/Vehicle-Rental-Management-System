@@ -96,11 +96,9 @@ const Admin = (function () {
         if (currentPending.length === 0) {
           $desk.html(`
             <div class="approvals-desk-empty">
-              <div class="d-inline-flex align-items-center justify-content-center bg-success-subtle text-success rounded-circle mb-2" style="width: 38px; height: 38px;">
-                <i class="bi bi-shield-check fs-5"></i>
-              </div>
-              <h6 class="fw-bold text-dark mb-1" style="font-size: 0.92rem;">All Vehicle Listings Are Approved!</h6>
-              <p class="text-muted small mb-0" style="font-size: 0.78rem;">No pending RC documents or vehicle inspections in Pune operations queue.</p>
+              <img src="../images/admin-empty-bookings.svg" alt="All listings approved" width="110" height="75" class="mb-2">
+              <h6 class="fw-bold text-dark mb-1" style="font-size: 14.72px;">All Vehicle Listings Are Approved!</h6>
+              <p class="text-muted small mb-0" style="font-size: 12.48px;">No pending RC documents or vehicle inspections in Pune operations queue.</p>
             </div>
           `);
           return;
@@ -129,7 +127,7 @@ const Admin = (function () {
               <div class="d-flex align-items-center gap-3 ms-auto">
                 <div class="text-end">
                   <div class="approval-rate">₹${b.pricePerDay}<small>/day</small></div>
-                  <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle" style="font-size: 0.7rem;">Needs Approval</span>
+                  <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle" style="font-size: 11.2px;">Needs Approval</span>
                 </div>
                 <div class="approval-actions">
                   <button class="btn btn-approve-sm btn-desk-approve" data-id="${b.id}">
@@ -194,7 +192,15 @@ const Admin = (function () {
         if (!$tbody.length) return;
         $tbody.empty();
 
-        $tbody.html('<tr><td colspan="6" class="text-center py-4 text-muted">No live booking records yet. Records will appear once Booking Service is connected.</td></tr>');
+        $tbody.html(`
+          <tr>
+            <td colspan="6" class="text-center py-4 text-muted">
+              <img src="../images/admin-empty-bookings.svg" alt="No live bookings" width="120" height="82" class="d-block mx-auto mb-2">
+              <div class="fw-semibold text-dark" style="font-size: 14px;">No Live Booking Records Yet</div>
+              <small class="text-muted">Records will appear once Booking Service is connected.</small>
+            </td>
+          </tr>
+        `);
       }
 
       renderRecentBookings('all');
@@ -231,13 +237,13 @@ const Admin = (function () {
                   label: 'Daily Revenue (₹)',
                   data: revenueData,
                   type: 'line',
-                  borderColor: '#8c5e3c',
-                  backgroundColor: 'rgba(140, 94, 60, 0.08)',
+                  borderColor: '#15803d',
+                  backgroundColor: 'rgba(21, 128, 61, 0.09)',
                   borderWidth: 3,
                   tension: 0.35,
                   fill: true,
                   yAxisID: 'y1',
-                  pointBackgroundColor: '#8c5e3c',
+                  pointBackgroundColor: '#15803d',
                   pointRadius: 4,
                   pointHoverRadius: 6
                 },
@@ -245,8 +251,8 @@ const Admin = (function () {
                   label: 'Rented Two-Wheelers',
                   data: tripsData,
                   type: 'bar',
-                  backgroundColor: 'rgba(176, 130, 89, 0.85)',
-                  hoverBackgroundColor: '#8c5e3c',
+                  backgroundColor: 'rgba(234, 179, 8, 0.85)',
+                  hoverBackgroundColor: '#ca8a04',
                   borderRadius: 6,
                   maxBarThickness: 32,
                   yAxisID: 'y'
@@ -299,10 +305,10 @@ const Admin = (function () {
                   grid: { drawOnChartArea: false },
                   ticks: {
                     font: { family: 'Inter', size: 11 },
-                    color: '#8c5e3c',
+                    color: '#15803d',
                     callback: function(val) { return '₹' + val.toLocaleString('en-IN'); }
                   },
-                  title: { display: true, text: 'Gross Revenue (₹)', font: { family: 'Inter', size: 11, weight: '600' }, color: '#8c5e3c' }
+                  title: { display: true, text: 'Gross Revenue (₹)', font: { family: 'Inter', size: 11, weight: '600' }, color: '#15803d' }
                 }
               }
             }
@@ -321,11 +327,11 @@ const Admin = (function () {
               datasets: [{
                 data: [9, 6, 4, 3, 2],
                 backgroundColor: [
-                  '#4a2e1b', // Roasted Mocha
-                  '#8c5e3c', // Sandalwood Bronze
-                  '#ca8a04', // Warm Antique Brass
-                  '#15803d', // Earth Olive
-                  '#57534e'  // Warm Charcoal Stone
+                  '#15803d', // Rich Emerald
+                  '#eab308', // Sunny Gold
+                  '#0d9488', // Fresh Teal
+                  '#22c55e', // Spring Green
+                  '#64748b'  // Neutral Slate
                 ],
                 borderWidth: 2,
                 borderColor: '#ffffff',
@@ -473,27 +479,27 @@ const Admin = (function () {
                 <div class="d-flex align-items-center gap-2">
                   <img src="${avatarUrl}" alt="${c.name}" class="rounded-circle border" width="38" height="38" style="object-fit: cover;" onerror="this.src='${imgPrefix}images/avatars/default-user.svg'">
                   <div>
-                    <div class="fw-bold text-dark" style="font-size: 0.88rem;">${c.name}</div>
-                    <div class="text-muted" style="font-size: 0.72rem;">ID: <span class="font-monospace">${c.id}</span> • Rider</div>
+                    <div class="fw-bold text-dark" style="font-size: 14.08px;">${c.name}</div>
+                    <div class="text-muted" style="font-size: 11.52px;">ID: <span class="font-monospace">${c.id}</span> • Rider</div>
                   </div>
                 </div>
               </td>
               <td>
-                <div class="text-dark" style="font-size: 0.84rem;">${c.email}</div>
-                <div class="text-muted" style="font-size: 0.74rem;">
+                <div class="text-dark" style="font-size: 13.44px;">${c.email}</div>
+                <div class="text-muted" style="font-size: 11.84px;">
                   <i class="bi bi-telephone me-1"></i>${c.phone}
                 </div>
               </td>
               <td>
-                <span class="badge" style="background-color: var(--admin-wash); color: var(--admin-primary); border: 1px solid var(--admin-wash-border); font-size: 0.75rem; font-weight: 600;">
+                <span class="badge" style="background-color: var(--admin-wash); color: var(--admin-primary); border: 1px solid var(--admin-wash-border); font-size: 12px; font-weight: 600;">
                   <i class="bi bi-geo-alt-fill me-1" style="color: var(--admin-accent);"></i>${c.city || 'Pune'} (${c.area || 'Kothrud'})
                 </span>
               </td>
               <td>
-                <div class="font-monospace fw-semibold text-dark" style="font-size: 0.8rem;">
+                <div class="font-monospace fw-semibold text-dark" style="font-size: 12.8px;">
                   <i class="bi bi-card-heading text-primary me-1"></i>${dlNum}
                 </div>
-                <div class="text-muted" style="font-size: 0.72rem;">
+                <div class="text-muted" style="font-size: 11.52px;">
                   <i class="bi bi-shield-check text-success me-1"></i>RTO Aadhaar KYC Valid
                 </div>
               </td>
@@ -503,15 +509,15 @@ const Admin = (function () {
                     <span class="pulse-dot" style="width: 5px; height: 5px; border-radius: 50%; background: currentColor;"></span>
                     ${isActive ? 'Active' : 'Suspended'}
                   </span>
-                  <small class="text-muted" style="font-size: 0.74rem;">(${tripsCount} Trips)</small>
+                  <small class="text-muted" style="font-size: 11.84px;">(${tripsCount} Trips)</small>
                 </div>
               </td>
               <td class="text-end">
                 <div class="d-inline-flex gap-1">
-                  <button class="btn btn-sm ${isActive ? 'btn-outline-danger' : 'btn-success'} btn-toggle-user-status" data-id="${c.id}" style="font-size: 0.76rem; height: 30px; padding: 2px 10px;">
+                  <button class="btn btn-sm ${isActive ? 'btn-outline-danger' : 'btn-success'} btn-toggle-user-status" data-id="${c.id}" style="font-size: 12.16px; height: 30px; padding: 2px 10px;">
                     ${isActive ? '<i class="bi bi-pause-circle me-1"></i>Suspend' : '<i class="bi bi-play-circle me-1"></i>Activate'}
                   </button>
-                  <button class="btn btn-sm btn-admin-outline btn-view-cust-modal" data-id="${c.id}" style="font-size: 0.76rem; height: 30px; padding: 2px 8px;" title="View Rider Details & KYC">
+                  <button class="btn btn-sm btn-admin-outline btn-view-cust-modal" data-id="${c.id}" style="font-size: 12.16px; height: 30px; padding: 2px 8px;" title="View Rider Details & KYC">
                     <i class="bi bi-eye"></i>
                   </button>
                 </div>
@@ -616,12 +622,12 @@ const Admin = (function () {
             $list.append(`
               <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
                 <div>
-                  <div class="fw-bold" style="font-size: 0.82rem;">${b.bikeName}</div>
-                  <div class="text-muted" style="font-size: 0.72rem;">Ref: ${b.bookingReference} • ${b.pickupDate ? b.pickupDate.split('T')[0] : 'Past'}</div>
+                  <div class="fw-bold" style="font-size: 13.12px;">${b.bikeName}</div>
+                  <div class="text-muted" style="font-size: 11.52px;">Ref: ${b.bookingReference} • ${b.pickupDate ? b.pickupDate.split('T')[0] : 'Past'}</div>
                 </div>
                 <div class="text-end">
-                  <div class="fw-bold text-dark" style="font-size: 0.82rem;">₹${b.totalAmount}</div>
-                  <span class="badge bg-success-subtle text-success" style="font-size: 0.68rem;">${b.bookingStatus}</span>
+                  <div class="fw-bold text-dark" style="font-size: 13.12px;">₹${b.totalAmount}</div>
+                  <span class="badge bg-success-subtle text-success" style="font-size: 10.88px;">${b.bookingStatus}</span>
                 </div>
               </div>
             `);
@@ -734,8 +740,8 @@ const Admin = (function () {
                 <div class="d-flex align-items-center gap-2">
                   <img src="${avatarUrl}" alt="${o.name}" class="rounded-circle border" width="38" height="38" style="object-fit: cover;" onerror="this.src='${imgPrefix}images/avatars/default-user.svg'">
                   <div>
-                    <div class="fw-bold text-dark" style="font-size: 0.88rem;">${o.name}</div>
-                    <div class="text-muted" style="font-size: 0.72rem;">
+                    <div class="fw-bold text-dark" style="font-size: 14.08px;">${o.name}</div>
+                    <div class="text-muted" style="font-size: 11.52px;">
                       ID: <span class="font-monospace">${o.id}</span> • 
                       <span class="text-warning-emphasis fw-bold"><i class="bi bi-star-fill text-warning me-1"></i>${o.rating || 4.9}</span>
                     </div>
@@ -743,21 +749,21 @@ const Admin = (function () {
                 </div>
               </td>
               <td>
-                <div class="text-dark" style="font-size: 0.84rem;">${o.email}</div>
-                <div class="text-muted" style="font-size: 0.74rem;">
+                <div class="text-dark" style="font-size: 13.44px;">${o.email}</div>
+                <div class="text-muted" style="font-size: 11.84px;">
                   <i class="bi bi-telephone me-1"></i>${o.phone}
                 </div>
               </td>
               <td>
-                <span class="badge" style="background-color: var(--admin-wash); color: var(--admin-primary); border: 1px solid var(--admin-wash-border); font-size: 0.75rem; font-weight: 600;">
+                <span class="badge" style="background-color: var(--admin-wash); color: var(--admin-primary); border: 1px solid var(--admin-wash-border); font-size: 12px; font-weight: 600;">
                   <i class="bi bi-geo-alt-fill me-1" style="color: var(--admin-accent);"></i>${o.city || 'Pune'} (${o.area || 'Kothrud'})
                 </span>
               </td>
               <td>
-                <div class="fw-bold text-dark" style="font-size: 0.84rem;">
+                <div class="fw-bold text-dark" style="font-size: 13.44px;">
                   <i class="bi bi-bicycle text-teal me-1"></i>${bikesCount} Listed ${bikesCount === 1 ? 'Bike' : 'Bikes'}
                 </div>
-                <div class="text-muted" style="font-size: 0.72rem;">
+                <div class="text-muted" style="font-size: 11.52px;">
                   <i class="bi bi-shield-check text-success me-1"></i>RTO Commercial Cover
                 </div>
               </td>
@@ -767,17 +773,17 @@ const Admin = (function () {
                     <i class="bi ${isVer ? 'bi-shield-fill-check' : 'bi-hourglass-split'} me-1"></i>
                     ${isVer ? 'Verified Host' : 'Pending KYC'}
                   </span>
-                  <div class="text-muted" style="font-size: 0.72rem; margin-top: 3px;">
+                  <div class="text-muted" style="font-size: 11.52px; margin-top: 3px;">
                     Earned: <span class="fw-bold text-dark">₹${earnings.toLocaleString('en-IN')}</span>
                   </div>
                 </div>
               </td>
               <td class="text-end">
                 <div class="d-inline-flex gap-1">
-                  <button class="btn btn-sm ${isVer ? 'btn-outline-warning' : 'btn-success'} btn-toggle-owner-verify" data-id="${o.id}" style="font-size: 0.76rem; height: 30px; padding: 2px 10px;">
+                  <button class="btn btn-sm ${isVer ? 'btn-outline-warning' : 'btn-success'} btn-toggle-owner-verify" data-id="${o.id}" style="font-size: 12.16px; height: 30px; padding: 2px 10px;">
                     ${isVer ? '<i class="bi bi-shield-slash me-1"></i>Revoke' : '<i class="bi bi-shield-check me-1"></i>Verify'}
                   </button>
-                  <button class="btn btn-sm btn-admin-outline btn-view-owner-modal" data-id="${o.id}" style="font-size: 0.76rem; height: 30px; padding: 2px 8px;" title="View Host Profile & Fleet">
+                  <button class="btn btn-sm btn-admin-outline btn-view-owner-modal" data-id="${o.id}" style="font-size: 12.16px; height: 30px; padding: 2px 8px;" title="View Host Profile & Fleet">
                     <i class="bi bi-eye"></i>
                   </button>
                 </div>
@@ -854,13 +860,13 @@ const Admin = (function () {
               <div class="d-flex align-items-center gap-2">
                 <img src="${imgPrefix}images/bikes/honda-activa.jpg" width="44" height="32" class="rounded border" style="object-fit: cover;">
                 <div>
-                  <div class="fw-bold" style="font-size: 0.84rem;">Honda Activa 6G Premium</div>
-                  <div class="text-muted" style="font-size: 0.72rem;">Plate: MH-12-AK-4512 • Petrol Scooter</div>
+                  <div class="fw-bold" style="font-size: 13.44px;">Honda Activa 6G Premium</div>
+                  <div class="text-muted" style="font-size: 11.52px;">Plate: MH-12-AK-4512 • Petrol Scooter</div>
                 </div>
               </div>
               <div class="text-end">
-                <div class="fw-bold text-dark" style="font-size: 0.84rem;">₹299/day</div>
-                <span class="badge bg-success-subtle text-success" style="font-size: 0.68rem;">Live on Catalog</span>
+                <div class="fw-bold text-dark" style="font-size: 13.44px;">₹299/day</div>
+                <span class="badge bg-success-subtle text-success" style="font-size: 10.88px;">Live on Catalog</span>
               </div>
             </div>
           `);
@@ -871,13 +877,13 @@ const Admin = (function () {
                 <div class="d-flex align-items-center gap-2">
                   <img src="${imgPrefix + b.image}" width="44" height="32" class="rounded border" style="object-fit: cover;">
                   <div>
-                    <div class="fw-bold" style="font-size: 0.84rem;">${b.name}</div>
-                    <div class="text-muted" style="font-size: 0.72rem;">Plate: ${b.registrationNumber || 'MH-12-PENDING'} • ${b.category}</div>
+                    <div class="fw-bold" style="font-size: 13.44px;">${b.name}</div>
+                    <div class="text-muted" style="font-size: 11.52px;">Plate: ${b.registrationNumber || 'MH-12-PENDING'} • ${b.category}</div>
                   </div>
                 </div>
                 <div class="text-end">
-                  <div class="fw-bold text-dark" style="font-size: 0.84rem;">₹${b.pricePerDay}/day</div>
-                  <span class="badge ${b.isApproved ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-warning-emphasis'}" style="font-size: 0.68rem;">
+                  <div class="fw-bold text-dark" style="font-size: 13.44px;">₹${b.pricePerDay}/day</div>
+                  <span class="badge ${b.isApproved ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-warning-emphasis'}" style="font-size: 10.88px;">
                     ${b.isApproved ? 'Approved' : 'Pending Review'}
                   </span>
                 </div>
@@ -1008,24 +1014,24 @@ const Admin = (function () {
                 <div class="d-flex align-items-center gap-3">
                   <img src="${imgSrc}" alt="${b.name}" class="rounded border" width="54" height="38" style="object-fit: cover;" onerror="this.src='${imgPrefix}images/bikes/honda-activa-6g.svg'">
                   <div>
-                    <div class="fw-bold text-dark" style="font-size: 0.88rem;">${b.name}</div>
-                    <span class="badge" style="background-color: var(--admin-wash); color: var(--admin-primary); border: 1px solid var(--admin-wash-border); font-size: 0.72rem; font-family: monospace;">
+                    <div class="fw-bold text-dark" style="font-size: 14.08px;">${b.name}</div>
+                    <span class="badge" style="background-color: var(--admin-wash); color: var(--admin-primary); border: 1px solid var(--admin-wash-border); font-size: 11.52px; font-family: monospace;">
                       ${b.registrationNumber || 'MH-12-PENDING'}
                     </span>
                   </div>
                 </div>
               </td>
               <td>
-                <div class="fw-semibold text-dark" style="font-size: 0.82rem;">${b.category}</div>
-                <span class="badge ${isElectric ? 'bg-success-subtle text-success border border-success-subtle' : 'bg-warning-subtle text-warning-emphasis border border-warning-subtle'}" style="font-size: 0.7rem;">
+                <div class="fw-semibold text-dark" style="font-size: 13.12px;">${b.category}</div>
+                <span class="badge ${isElectric ? 'bg-success-subtle text-success border border-success-subtle' : 'bg-warning-subtle text-warning-emphasis border border-warning-subtle'}" style="font-size: 11.2px;">
                   <i class="bi ${isElectric ? 'bi-lightning-charge-fill' : 'bi-fuel-pump'} me-1"></i>${b.fuelType}
                 </span>
               </td>
               <td>
-                <div class="fw-bold text-dark" style="font-size: 0.92rem;">₹${b.pricePerDay}<small class="text-muted fw-normal" style="font-size: 0.72rem;">/day</small></div>
+                <div class="fw-bold text-dark" style="font-size: 14.72px;">₹${b.pricePerDay}<small class="text-muted fw-normal" style="font-size: 11.52px;">/day</small></div>
               </td>
               <td>
-                <span class="text-muted" style="font-size: 0.82rem;">
+                <span class="text-muted" style="font-size: 13.12px;">
                   <i class="bi bi-geo-alt-fill me-1" style="color: var(--admin-accent);"></i>${b.location || 'Pune Hub'}
                 </span>
               </td>
@@ -1037,16 +1043,16 @@ const Admin = (function () {
               </td>
               <td class="text-end">
                 <div class="d-inline-flex gap-1">
-                  <button class="btn btn-sm ${isApp ? 'btn-outline-warning' : 'btn-success'} btn-admin-toggle-approve" data-id="${b.id}" style="font-size: 0.76rem; height: 30px; padding: 2px 9px;" title="${isApp ? 'Unpublish / Revoke Approval' : 'Approve & Publish Live'}">
+                  <button class="btn btn-sm ${isApp ? 'btn-outline-warning' : 'btn-success'} btn-admin-toggle-approve" data-id="${b.id}" style="font-size: 12.16px; height: 30px; padding: 2px 9px;" title="${isApp ? 'Unpublish / Revoke Approval' : 'Approve & Publish Live'}">
                     <i class="bi ${isApp ? 'bi-x-circle me-1' : 'bi-check-circle me-1'}"></i>${isApp ? 'Revoke' : 'Approve'}
                   </button>
-                  <button class="btn btn-sm btn-outline-primary btn-admin-verify-modal" data-id="${b.id}" data-name="${b.name}" style="font-size: 0.76rem; height: 30px; padding: 2px 8px;" title="Verification Decisions, Docs &amp; History">
+                  <button class="btn btn-sm btn-outline-primary btn-admin-verify-modal" data-id="${b.id}" data-name="${b.name}" style="font-size: 12.16px; height: 30px; padding: 2px 8px;" title="Verification Decisions, Docs &amp; History">
                     <i class="bi bi-shield-check"></i>
                   </button>
-                  <button class="btn btn-sm btn-admin-outline btn-view-bike-modal" data-id="${b.id}" style="font-size: 0.76rem; height: 30px; padding: 2px 8px;" title="View Vehicle Specs & RC">
+                  <button class="btn btn-sm btn-admin-outline btn-view-bike-modal" data-id="${b.id}" style="font-size: 12.16px; height: 30px; padding: 2px 8px;" title="View Vehicle Specs & RC">
                     <i class="bi bi-eye"></i>
                   </button>
-                  <button class="btn btn-sm btn-outline-danger btn-admin-delete-bike" data-id="${b.id}" style="font-size: 0.76rem; height: 30px; padding: 2px 8px;" title="Remove vehicle listing">
+                  <button class="btn btn-sm btn-outline-danger btn-admin-delete-bike" data-id="${b.id}" style="font-size: 12.16px; height: 30px; padding: 2px 8px;" title="Remove vehicle listing">
                     <i class="bi bi-trash"></i>
                   </button>
                 </div>
@@ -1123,18 +1129,46 @@ const Admin = (function () {
 
         const docs = docsRes.ok && Array.isArray(docsRes.data) ? docsRes.data : [];
         if (docs.length === 0) {
-          $docs.html('<div class="list-group-item small text-muted">No documents uploaded for this vehicle yet.</div>');
+          $docs.html('<div class="p-3 rounded-3 border text-center text-muted small" style="background: #f8fafc;">No documents uploaded for this vehicle yet.</div>');
         } else {
+          const docLabelMap = {
+            INSURANCE: { label: 'Comprehensive Insurance', icon: 'bi-shield-check' },
+            POLLUTION_CERTIFICATE: { label: 'Pollution Certificate (PUC)', icon: 'bi-wind' },
+            REGISTRATION_CERTIFICATE: { label: 'Registration Certificate (RC)', icon: 'bi-card-heading' }
+          };
           docs.forEach(d => {
+            const meta = docLabelMap[d.documentType] || { label: (d.documentType || 'Document').replace(/_/g, ' '), icon: 'bi-file-earmark-text' };
+            const statusUpper = String(d.status || 'PENDING').toUpperCase();
+            const statusBadge = statusUpper === 'VERIFIED'
+              ? '<span class="badge rounded-pill px-2 py-1" style="background:#dcfce7;color:#15803d;font-size:11px;"><i class="bi bi-check-circle-fill me-1"></i>Verified</span>'
+              : statusUpper === 'REJECTED'
+                ? '<span class="badge rounded-pill px-2 py-1" style="background:#fee2e2;color:#b91c1c;font-size:11px;"><i class="bi bi-x-circle-fill me-1"></i>Rejected</span>'
+                : '<span class="badge rounded-pill px-2 py-1" style="background:#fef3c7;color:#b45309;font-size:11px;"><i class="bi bi-hourglass-split me-1"></i>Pending</span>';
+
             $docs.append(`
-              <div class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2">
-                <div>
-                  <div class="fw-semibold small">${d.documentType} <span class="badge bg-light text-dark border ms-1">${d.status}</span></div>
-                  <div class="text-muted" style="font-size:0.75rem;">${d.fileName || ''} ${d.documentNumber ? '• ' + d.documentNumber : ''} ${d.expiryDate ? '• Exp: ' + d.expiryDate : ''}</div>
+              <div class="p-3 rounded-3 border d-flex justify-content-between align-items-center flex-wrap gap-2" style="background:#ffffff; border-color: var(--admin-border) !important;">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="d-inline-flex align-items-center justify-content-center rounded-3" style="width:38px;height:38px;background:var(--admin-wash);color:var(--admin-primary);flex-shrink:0;">
+                    <i class="bi ${meta.icon} fs-5"></i>
+                  </div>
+                  <div>
+                    <div class="fw-bold text-dark d-flex align-items-center gap-2" style="font-size:13.5px;">
+                      <span>${meta.label}</span>
+                      ${statusBadge}
+                    </div>
+                    <div class="text-muted" style="font-size:12px;">${d.originalFileName || d.fileName || 'Uploaded file'} ${d.documentNumber ? '• ' + d.documentNumber : ''} ${d.expiryDate ? '• Exp: ' + d.expiryDate : ''}</div>
+                  </div>
                 </div>
-                <div class="d-flex gap-1">
-                  <button class="btn btn-sm btn-outline-success btn-admin-doc-action" data-did="${d.id}" data-action="verify">Verify</button>
-                  <button class="btn btn-sm btn-outline-danger btn-admin-doc-action" data-did="${d.id}" data-action="reject">Reject</button>
+                <div class="d-flex gap-2">
+                  <button class="btn btn-sm rounded-pill px-3 fw-semibold btn-outline-secondary btn-admin-doc-view" data-did="${d.id}" data-title="${meta.label}" data-filename="${d.originalFileName || d.fileName || 'document'}" data-ctype="${d.contentType || ''}" title="View document">
+                    <i class="bi bi-eye me-1"></i>View
+                  </button>
+                  <button class="btn btn-sm rounded-pill px-3 fw-semibold ${statusUpper === 'VERIFIED' ? 'btn-success' : 'btn-outline-success'} btn-admin-doc-action" data-did="${d.id}" data-action="verify" ${statusUpper === 'VERIFIED' ? 'disabled' : ''}>
+                    <i class="bi bi-check2 me-1"></i>${statusUpper === 'VERIFIED' ? 'Verified' : 'Verify'}
+                  </button>
+                  <button class="btn btn-sm rounded-pill px-3 fw-semibold ${statusUpper === 'REJECTED' ? 'btn-danger' : 'btn-outline-danger'} btn-admin-doc-action" data-did="${d.id}" data-action="reject" ${statusUpper === 'REJECTED' ? 'disabled' : ''}>
+                    <i class="bi bi-x-lg me-1"></i>Reject
+                  </button>
                 </div>
               </div>
             `);
@@ -1143,13 +1177,33 @@ const Admin = (function () {
 
         const hist = histRes.ok && Array.isArray(histRes.data) ? histRes.data : [];
         if (hist.length === 0) {
-          $hist.html('<div class="list-group-item small text-muted">No status history recorded yet.</div>');
+          $hist.html('<div class="p-3 rounded-3 border text-center text-muted small" style="background: #f8fafc;">No status history recorded yet.</div>');
         } else {
           hist.forEach(h => {
+            const evt = String(h.eventType || 'UPDATE').toUpperCase();
+            const dotColor = evt.includes('APPROV') || evt.includes('ACTIVAT') || evt.includes('VERIF')
+              ? '#15803d'
+              : evt.includes('REJECT') || evt.includes('DEACTIVAT') || evt.includes('SUSPEND')
+                ? '#dc2626'
+                : '#eab308';
+            let formattedTime = h.createdAt || '';
+            if (h.createdAt) {
+              const dt = new Date(h.createdAt);
+              if (!isNaN(dt.getTime())) {
+                formattedTime = dt.toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+              }
+            }
             $hist.append(`
-              <div class="list-group-item small">
-                <strong>${h.eventType}</strong> (${h.actorRole || 'SYSTEM'}) ${h.notes ? '— ' + h.notes : ''}
-                <span class="text-muted float-end">${h.createdAt || ''}</span>
+              <div class="admin-timeline-item">
+                <span class="admin-timeline-dot" style="background:${dotColor};"></span>
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                  <div>
+                    <span class="fw-bold text-dark" style="font-size:13px;">${evt.replace(/_/g, ' ')}</span>
+                    <span class="badge rounded-pill ms-1" style="background:var(--admin-wash);color:var(--admin-primary);font-size:10.5px;">${h.actorRole || 'SYSTEM'}</span>
+                    ${(h.remarks || h.notes) ? `<div class="text-muted mt-1" style="font-size:12px;">${h.remarks || h.notes}</div>` : ''}
+                  </div>
+                  <small class="text-muted fw-medium" style="font-size:11.5px;">${formattedTime}</small>
+                </div>
               </div>
             `);
           });
@@ -1209,22 +1263,66 @@ const Admin = (function () {
         }
       });
 
+      let activeAdminDocPreviewUrl = null;
+      $(document).off('click', '.btn-admin-doc-view').on('click', '.btn-admin-doc-view', async function () {
+        const did = $(this).data('did');
+        const title = $(this).data('title') || 'Document Preview';
+        const filename = $(this).data('filename') || 'document';
+        const ctype = String($(this).data('ctype') || '').toLowerCase();
+
+        $('#adminDocPreviewTitle').text(title);
+        $('#adminDocPreviewFilename').text(filename);
+        $('#adminDocPreviewBody').html('<div class="py-5 text-muted"><div class="spinner-border text-success mb-2" role="status"></div><div>Loading document...</div></div>');
+
+        const previewModal = bootstrap.Modal.getOrCreateInstance(document.getElementById('adminDocPreviewModal'));
+        previewModal.show();
+
+        try {
+          const baseVehicleApi = (typeof PedalPalApi !== 'undefined' && PedalPalApi.VEHICLE_API_BASE)
+            ? PedalPalApi.VEHICLE_API_BASE
+            : 'http://localhost:8082/api';
+          const token = typeof PedalPalApi !== 'undefined' ? PedalPalApi.getToken() : null;
+          const resp = await fetch(`${baseVehicleApi}/admin/vehicles/${activeAdminVehicleId}/documents/${did}/file`, {
+            headers: token ? { Authorization: `Bearer ${token}` } : {}
+          });
+          if (!resp.ok) throw new Error('Unable to load document file');
+          const blob = await resp.blob();
+          const mime = (blob.type || ctype || '').toLowerCase();
+          if (activeAdminDocPreviewUrl) URL.revokeObjectURL(activeAdminDocPreviewUrl);
+          activeAdminDocPreviewUrl = URL.createObjectURL(blob);
+
+          $('#adminDocPreviewDownload').attr('href', activeAdminDocPreviewUrl).attr('download', filename);
+
+          if (mime.includes('pdf') || filename.toLowerCase().endsWith('.pdf')) {
+            $('#adminDocPreviewBody').html(`<iframe src="${activeAdminDocPreviewUrl}" class="w-100 rounded-3 border bg-white" style="height: 520px;" title="${title}"></iframe>`);
+          } else {
+            $('#adminDocPreviewBody').html(`<img src="${activeAdminDocPreviewUrl}" alt="${title}" class="img-fluid rounded-3 shadow-sm" style="max-height: 520px; object-fit: contain;">`);
+          }
+        } catch (err) {
+          $('#adminDocPreviewBody').html('<div class="py-5 text-danger"><i class="bi bi-exclamation-circle fs-3 d-block mb-2"></i>Failed to load document preview.</div>');
+        }
+      });
+
       // View Vehicle Specs & RC Modal
       $(document).off('click', '.btn-view-bike-modal').on('click', '.btn-view-bike-modal', function (e) {
         e.preventDefault();
         const id = $(this).closest('.btn-view-bike-modal').data('id') || $(this).data('id');
         if (!id || id === 'undefined') return;
-        const bike = PedalPalStorage.getBikes().find(b => b.id == id);
+        const sourceList = (backendBikes && backendBikes.length > 0) ? backendBikes : PedalPalStorage.getBikes();
+        const bike = sourceList.find(b => b.id == id);
         if (!bike) return;
 
         const imgPrefix = getImgPrefix();
+        const imgSrc = (bike.image && (bike.image.startsWith('http') || bike.image.startsWith('data:') || bike.image.startsWith('blob:')))
+          ? bike.image
+          : (imgPrefix + (bike.image || 'images/bikes/honda-activa-6g-1.jpg'));
         $('#modalBikeTitle').text(bike.name);
         $('#modalBikePlate').text(bike.registrationNumber || 'MH-12-AK-4512');
         $('#modalBikeCategory').text(bike.category);
         $('#modalBikeFuel').text(bike.fuelType);
         $('#modalBikeRate').text(`₹${bike.pricePerDay}/day`);
         $('#modalBikeLocation').text(bike.location || 'Pune Hub');
-        $('#modalBikeImage').attr('src', imgPrefix + bike.image);
+        $('#modalBikeImage').attr('src', imgSrc);
         $('#modalBikeTrips').text(`${bike.totalTrips || 18} Trips`);
         $('#modalBikeRating').text(`★ ${bike.rating || 4.9} (${bike.reviewCount || 42} reviews)`);
         $('#modalBikeStatus').html(`
@@ -1301,8 +1399,8 @@ const Admin = (function () {
           $tbody.html(`
             <tr>
               <td colspan="7" class="text-center py-5 text-muted">
-                <i class="bi bi-receipt fs-2 d-block mb-2 text-secondary opacity-50"></i>
-                <div class="fw-bold">No booking records match your search or filter</div>
+                <img src="../images/admin-empty-bookings.svg" alt="No booking records" width="130" height="90" class="d-block mx-auto mb-2">
+                <div class="fw-bold text-dark">No booking records match your search or filter</div>
                 <small>Try selecting "All Bookings" or clearing your search term.</small>
               </td>
             </tr>
@@ -1319,37 +1417,37 @@ const Admin = (function () {
             <tr id="admin-booking-row-${b.id}">
               <td>
                 <div class="d-flex align-items-center gap-2">
-                  <span class="badge" style="background-color: var(--admin-wash); color: var(--admin-primary); border: 1px solid var(--admin-wash-border); font-family: monospace; font-size: 0.8rem; font-weight: 700; padding: 4px 8px;">
+                  <span class="badge" style="background-color: var(--admin-wash); color: var(--admin-primary); border: 1px solid var(--admin-wash-border); font-family: monospace; font-size: 12.8px; font-weight: 700; padding: 4px 8px;">
                     ${b.bookingReference}
                   </span>
                 </div>
-                <div class="text-muted small mt-1" style="font-size: 0.72rem;">
+                <div class="text-muted small mt-1" style="font-size: 11.52px;">
                   <i class="bi bi-clock me-1"></i>${b.createdAt ? b.createdAt.split('T')[0] : pickupFormatted}
                 </div>
               </td>
               <td>
-                <div class="fw-bold text-dark" style="font-size: 0.86rem;">${b.customerName || 'Customer'}</div>
-                <div class="text-muted" style="font-size: 0.74rem;">
+                <div class="fw-bold text-dark" style="font-size: 13.76px;">${b.customerName || 'Customer'}</div>
+                <div class="text-muted" style="font-size: 11.84px;">
                   <i class="bi bi-telephone me-1" style="color: var(--admin-accent);"></i>${b.customerPhone || 'N/A'}
                 </div>
               </td>
               <td>
-                <div class="fw-semibold text-dark" style="font-size: 0.84rem;">${b.bikeName}</div>
-                <div class="text-muted" style="font-size: 0.72rem;">
+                <div class="fw-semibold text-dark" style="font-size: 13.44px;">${b.bikeName}</div>
+                <div class="text-muted" style="font-size: 11.52px;">
                   Host: <span class="fw-medium text-dark">${b.ownerName || 'Pune Host'}</span>
                 </div>
               </td>
               <td>
-                <div class="text-dark fw-medium" style="font-size: 0.8rem;">
+                <div class="text-dark fw-medium" style="font-size: 12.8px;">
                   <i class="bi bi-calendar-event me-1" style="color: var(--admin-accent);"></i>${pickupFormatted} &rarr; ${returnFormatted}
                 </div>
-                <div class="text-muted small" style="font-size: 0.72rem;">
+                <div class="text-muted small" style="font-size: 11.52px;">
                   ${b.rentalDurationHours || 24} Hours Duration
                 </div>
               </td>
               <td>
-                <div class="fw-bold text-dark" style="font-size: 0.92rem;">₹${(b.totalAmount || 0).toLocaleString('en-IN')}</div>
-                <div class="text-muted" style="font-size: 0.7rem;">
+                <div class="fw-bold text-dark" style="font-size: 14.72px;">₹${(b.totalAmount || 0).toLocaleString('en-IN')}</div>
+                <div class="text-muted" style="font-size: 11.2px;">
                   Deposit: ₹${b.securityDeposit || 500} Escrow
                 </div>
               </td>
@@ -1360,7 +1458,7 @@ const Admin = (function () {
                 </span>
               </td>
               <td class="text-end">
-                <button class="btn btn-sm btn-admin-outline btn-admin-view-booking" data-id="${b.id}" style="font-size: 0.76rem; height: 30px; padding: 2px 10px;" title="Audit contract and escrow deposit">
+                <button class="btn btn-sm btn-admin-outline btn-admin-view-booking" data-id="${b.id}" style="font-size: 12.16px; height: 30px; padding: 2px 10px;" title="Audit contract and escrow deposit">
                   <i class="bi bi-eye me-1"></i>Audit Slip
                 </button>
               </td>
@@ -1411,7 +1509,7 @@ const Admin = (function () {
           <!-- Header Bar -->
           <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
             <div>
-              <span class="badge" style="background-color: var(--admin-wash); color: var(--admin-primary); border: 1px solid var(--admin-wash-border); font-family: monospace; font-size: 0.9rem; font-weight: 700; padding: 4px 10px;">
+              <span class="badge" style="background-color: var(--admin-wash); color: var(--admin-primary); border: 1px solid var(--admin-wash-border); font-family: monospace; font-size: 14.4px; font-weight: 700; padding: 4px 10px;">
                 ${b.bookingReference}
               </span>
               <span class="admin-status-badge status-${s} ms-2">
@@ -1419,7 +1517,7 @@ const Admin = (function () {
                 ${b.bookingStatus}
               </span>
             </div>
-            <div class="text-end text-muted small" style="font-size: 0.74rem;">
+            <div class="text-end text-muted small" style="font-size: 11.84px;">
               Contract Created: <span class="fw-bold text-dark">${b.createdAt ? b.createdAt.replace('T', ' ') : 'Pune Server'}</span>
             </div>
           </div>
@@ -1428,14 +1526,14 @@ const Admin = (function () {
           <div class="row g-2 mb-3">
             <div class="col-6">
               <div class="p-3 border rounded-3 bg-light h-100">
-                <div class="text-muted d-block small mb-1" style="font-size: 0.72rem; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">
+                <div class="text-muted d-block small mb-1" style="font-size: 11.52px; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">
                   <i class="bi bi-person me-1" style="color: var(--admin-primary);"></i>Rider Customer
                 </div>
-                <div class="fw-bold text-dark" style="font-size: 0.88rem;">${b.customerName}</div>
-                <div class="text-muted small" style="font-size: 0.76rem;">Phone: <span class="fw-medium text-dark">${b.customerPhone}</span></div>
-                <div class="text-muted small" style="font-size: 0.74rem;">${b.customerEmail || 'rider@pedalpal.in'}</div>
+                <div class="fw-bold text-dark" style="font-size: 14.08px;">${b.customerName}</div>
+                <div class="text-muted small" style="font-size: 12.16px;">Phone: <span class="fw-medium text-dark">${b.customerPhone}</span></div>
+                <div class="text-muted small" style="font-size: 11.84px;">${b.customerEmail || 'rider@pedalpal.in'}</div>
                 <div class="mt-2">
-                  <span class="badge bg-success-subtle text-success border border-success-subtle" style="font-size: 0.68rem;">
+                  <span class="badge bg-success-subtle text-success border border-success-subtle" style="font-size: 10.88px;">
                     <i class="bi bi-shield-check me-1"></i>DL KYC Verified
                   </span>
                 </div>
@@ -1443,14 +1541,14 @@ const Admin = (function () {
             </div>
             <div class="col-6">
               <div class="p-3 border rounded-3 bg-light h-100">
-                <div class="text-muted d-block small mb-1" style="font-size: 0.72rem; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">
+                <div class="text-muted d-block small mb-1" style="font-size: 11.52px; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">
                   <i class="bi bi-shop me-1" style="color: var(--admin-accent);"></i>Host Workshop Partner
                 </div>
-                <div class="fw-bold text-dark" style="font-size: 0.88rem;">${b.ownerName || 'Pune Fleet Host'}</div>
-                <div class="text-muted small" style="font-size: 0.76rem;">Phone: <span class="fw-medium text-dark">${b.ownerPhone || '9822012345'}</span></div>
-                <div class="text-muted small" style="font-size: 0.74rem;">Pune Region Hub</div>
+                <div class="fw-bold text-dark" style="font-size: 14.08px;">${b.ownerName || 'Pune Fleet Host'}</div>
+                <div class="text-muted small" style="font-size: 12.16px;">Phone: <span class="fw-medium text-dark">${b.ownerPhone || '9822012345'}</span></div>
+                <div class="text-muted small" style="font-size: 11.84px;">Pune Region Hub</div>
                 <div class="mt-2">
-                  <span class="badge bg-primary-subtle text-primary border border-primary-subtle" style="font-size: 0.68rem;">
+                  <span class="badge bg-primary-subtle text-primary border border-primary-subtle" style="font-size: 10.88px;">
                     <i class="bi bi-check2-circle me-1"></i>RTO Registered
                   </span>
                 </div>
@@ -1462,17 +1560,17 @@ const Admin = (function () {
           <div class="p-3 rounded-3 mb-3" style="background-color: var(--admin-wash); border: 1px solid var(--admin-wash-border);">
             <div class="d-flex justify-content-between align-items-center mb-1">
               <div>
-                <span class="fw-bold text-dark" style="font-size: 0.88rem;">${b.bikeName}</span>
-                <span class="badge bg-light text-dark border ms-1" style="font-size: 0.7rem;">${b.bikeCategory || 'Scooters'}</span>
+                <span class="fw-bold text-dark" style="font-size: 14.08px;">${b.bikeName}</span>
+                <span class="badge bg-light text-dark border ms-1" style="font-size: 11.2px;">${b.bikeCategory || 'Scooters'}</span>
               </div>
-              <div class="fw-bold text-dark" style="font-size: 0.82rem;">${b.rentalDurationHours || 24} Hours Window</div>
+              <div class="fw-bold text-dark" style="font-size: 13.12px;">${b.rentalDurationHours || 24} Hours Window</div>
             </div>
-            <div class="text-muted" style="font-size: 0.76rem;">
+            <div class="text-muted" style="font-size: 12.16px;">
               <i class="bi bi-calendar3 me-1" style="color: var(--admin-accent);"></i>
               Pickup: <span class="fw-semibold text-dark">${b.pickupDate ? b.pickupDate.replace('T', ' ') : 'N/A'}</span> &bull; 
               Return: <span class="fw-semibold text-dark">${b.returnDate ? b.returnDate.replace('T', ' ') : 'N/A'}</span>
             </div>
-            <div class="text-muted mt-1" style="font-size: 0.76rem;">
+            <div class="text-muted mt-1" style="font-size: 12.16px;">
               <i class="bi bi-geo-alt me-1" style="color: var(--admin-accent);"></i>
               Mode: <span class="fw-semibold text-dark">${b.pickupType === 'doorstep' ? 'Doorstep Handover (' + (b.deliveryAddress || 'Pune City') + ')' : 'Self Pickup at Workshop Hub'}</span>
             </div>
@@ -1480,11 +1578,11 @@ const Admin = (function () {
 
           <!-- Escrow Financial Settlement Table -->
           <div class="border rounded-3 p-3 bg-white">
-            <div class="fw-bold text-dark mb-2" style="font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.5px;">
+            <div class="fw-bold text-dark mb-2" style="font-size: 13.12px; text-transform: uppercase; letter-spacing: 0.5px;">
               <i class="bi bi-cash-stack me-1" style="color: var(--admin-accent);"></i>Escrow &amp; Financial Breakdown
             </div>
             <div class="table-responsive">
-              <table class="table table-sm table-borderless mb-0" style="font-size: 0.8rem;">
+              <table class="table table-sm table-borderless mb-0" style="font-size: 12.8px;">
                 <tr>
                   <td class="text-muted">Vehicle Base Rental Tariff</td>
                   <td class="text-end fw-semibold text-dark">₹${b.rentAmount || 0}</td>
@@ -1505,12 +1603,12 @@ const Admin = (function () {
                   <td class="text-end fw-semibold text-dark">₹${b.taxes || 0}</td>
                 </tr>
                 <tr class="border-top">
-                  <td class="fw-bold text-dark" style="font-size: 0.88rem;">Gross Total Paid by Rider</td>
-                  <td class="text-end fw-bold text-dark" style="font-size: 0.94rem;">₹${(b.totalAmount || 0).toLocaleString('en-IN')}</td>
+                  <td class="fw-bold text-dark" style="font-size: 14.08px;">Gross Total Paid by Rider</td>
+                  <td class="text-end fw-bold text-dark" style="font-size: 15.04px;">₹${(b.totalAmount || 0).toLocaleString('en-IN')}</td>
                 </tr>
                 <tr style="background-color: var(--admin-wash);">
                   <td class="text-muted small">Platform Margin (10% retained)</td>
-                  <td class="text-end fw-semibold" style="color: var(--admin-primary); font-size: 0.78rem;">₹${platformShare}</td>
+                  <td class="text-end fw-semibold" style="color: var(--admin-primary); font-size: 12.48px;">₹${platformShare}</td>
                 </tr>
                 <tr>
                   <td class="text-muted small">Payment Channel</td>
@@ -1575,18 +1673,18 @@ const Admin = (function () {
             $topBikesList.append(`
               <li class="list-group-item d-flex justify-content-between align-items-center py-3 px-0 border-bottom bg-transparent">
                 <div class="d-flex align-items-center gap-3">
-                  <span class="fw-bold" style="font-size: 1.1rem; width: 28px; text-align: center;">${rankBadges[index] || '#' + (index + 1)}</span>
+                  <span class="fw-bold" style="font-size: 17.6px; width: 28px; text-align: center;">${rankBadges[index] || '#' + (index + 1)}</span>
                   <img id="${imgId}" src="${imgPrefix}images/avatars/default-user.svg" alt="${b.name}" class="rounded border" width="48" height="34" style="object-fit: cover;">
                   <div>
-                    <h6 class="fw-bold text-dark mb-0" style="font-size: 0.88rem;">${b.name}</h6>
-                    <small class="text-muted" style="font-size: 0.74rem;">${b.category || 'TWO-WHEELER'} • <i class="bi bi-geo-alt" style="color: var(--admin-accent);"></i>${b.area || ''}, ${b.city || 'Pune'}</small>
+                    <h6 class="fw-bold text-dark mb-0" style="font-size: 14.08px;">${b.name}</h6>
+                    <small class="text-muted" style="font-size: 11.84px;">${b.category || 'TWO-WHEELER'} • <i class="bi bi-geo-alt" style="color: var(--admin-accent);"></i>${b.area || ''}, ${b.city || 'Pune'}</small>
                   </div>
                 </div>
                 <div class="text-end">
-                  <span class="badge" style="background-color: var(--admin-wash); color: var(--admin-primary); border: 1px solid var(--admin-wash-border); font-size: 0.78rem; font-weight: 700; padding: 4px 10px;">
+                  <span class="badge" style="background-color: var(--admin-wash); color: var(--admin-primary); border: 1px solid var(--admin-wash-border); font-size: 12.48px; font-weight: 700; padding: 4px 10px;">
                     0 Trips
                   </span>
-                  <div class="text-muted small mt-1" style="font-size: 0.7rem;">${dailyPrice}</div>
+                  <div class="text-muted small mt-1" style="font-size: 11.2px;">${dailyPrice}</div>
                 </div>
               </li>
             `);

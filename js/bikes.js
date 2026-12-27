@@ -32,7 +32,7 @@ const Bikes = (function () {
   function startAutoCarousels() {
     if (carouselTimer) clearInterval(carouselTimer);
 
-    // Auto rotate every 2 seconds (2000ms)
+    // Auto rotate every 4 seconds (4000ms)
     carouselTimer = setInterval(function () {
       $('.bike-card-carousel').each(function () {
         const $carousel = $(this);
@@ -45,7 +45,7 @@ const Bikes = (function () {
         const currentIndex = $slides.filter('.active').data('index') || 0;
         goToSlide($carousel, currentIndex + 1);
       });
-    }, 2000);
+    }, 4000);
   }
 
   function initCarouselEvents() {
@@ -130,8 +130,8 @@ const Bikes = (function () {
     const categoryLabel = bike.category.toLowerCase().includes('scooter') ? 'Scooter' : 'Bike';
 
     return `
-      <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4">
-        <div class="pedal-card bike-card">
+      <div class="col-12 col-md-6 col-lg-4 mb-4">
+        <div class="pedal-card bike-card h-100 d-flex flex-column">
           <!-- Motoshare Style Multi-Angle Carousel -->
           <div class="bike-card-img-wrap bike-card-carousel" data-bike-id="${bike.id}">
             <div class="bike-carousel-slides">
@@ -141,7 +141,7 @@ const Bikes = (function () {
             <!-- Top Left: Catalog Badge -->
             <div class="bike-card-badge-top-left">
               <span class="badge-catalog-pill">
-                <span class="catalog-dot"></span> CATALOG &bull; ${bike.model || bike.name}
+                <span class="catalog-dot"></span> ${bike.category}
               </span>
             </div>
 
@@ -167,48 +167,38 @@ const Bikes = (function () {
             ${dotsHtml}
           </div>
 
-          <div class="bike-card-body">
-            <div>
+          <div class="bike-card-body d-flex flex-column flex-grow-1 p-3">
+            <div class="mb-3">
               <div class="d-flex justify-content-between align-items-center mb-1">
-                <span class="badge bg-light text-secondary border fw-bold px-2 py-1 rounded-pill">${bike.category}</span>
-                <span class="text-warning small fw-bold"><i class="bi bi-star-fill"></i> ${bike.rating} <span class="text-muted">(${bike.reviewCount})</span></span>
+                <span class="text-muted small fw-semibold"><i class="bi bi-geo-alt text-teal me-1"></i>${bike.location}</span>
+                <span class="text-warning small fw-bold"><i class="bi bi-star-fill"></i> ${bike.rating}</span>
               </div>
 
-              <h4 class="bike-card-title text-truncate" title="${bike.name}">${bike.name}</h4>
-              <p class="text-muted small mb-2"><i class="bi bi-geo-alt text-teal me-1"></i>${bike.location}</p>
+              <h4 class="bike-card-title text-truncate mb-2" title="${bike.name}">${bike.name}</h4>
 
-              <div class="d-flex flex-wrap gap-1 mb-2">
+              <div class="d-flex align-items-baseline justify-content-between">
+                <div>
+                  <span class="price-val">₹${bike.pricePerDay}</span>
+                  <span class="text-muted small fw-bold">/ day</span>
+                </div>
                 ${evBadge}
-                <span class="bike-spec-pill"><i class="bi bi-gear-fill"></i> ${bike.transmission}</span>
-                <span class="bike-spec-pill"><i class="bi bi-shield-check text-success"></i> Helmet</span>
-              </div>
-
-              <div class="price-box-compact">
-                <div class="d-flex justify-content-between align-items-baseline">
-                  <div>
-                    <span class="price-val">₹${bike.pricePerDay}</span>
-                    <span class="text-muted small fw-bold">/ day</span>
-                  </div>
-                  <span class="text-secondary small fw-bold">₹${bike.pricePerHour}/hr</span>
-                </div>
-                <div class="text-success small fw-bold mt-1">
-                  <i class="bi bi-shield-check me-1"></i>₹${bike.securityDeposit} Deposit (100% Refundable)
-                </div>
               </div>
             </div>
 
-            <div class="d-flex gap-2 mt-2">
-              <a href="${prefix}bike-details.html?id=${bike.id}" class="btn btn-sm btn-pedal-outline w-50 py-1" style="font-size: 0.82rem;">
-                <i class="bi bi-info-circle"></i> Details
-              </a>
-              <a href="${prefix}booking.html?id=${bike.id}" class="btn btn-sm btn-pedal-accent w-50 py-1 ${!bike.isAvailable ? 'disabled' : ''}" style="font-size: 0.82rem;">
-                <i class="bi bi-calendar-check"></i> Book Now
-              </a>
-            </div>
+            <div class="mt-auto pt-2 border-top">
+              <div class="d-flex gap-2">
+                <a href="${prefix}bike-details.html?id=${bike.id}" class="btn btn-sm btn-pedal-outline w-50 py-2" style="font-size: 13.6px;">
+                  <i class="bi bi-info-circle"></i> Details
+                </a>
+                <a href="${prefix}booking.html?id=${bike.id}" class="btn btn-sm w-50 py-2 rounded-pill fw-semibold ${!bike.isAvailable ? 'disabled' : ''}" style="font-size: 13.6px; background-color: #1e293b; color: #ffffff; border: 1px solid #1e293b;">
+                  <i class="bi bi-calendar-check me-1"></i> Book Now
+                </a>
+              </div>
 
-            <button type="button" class="btn btn-sm btn-link text-muted mt-1 p-0 text-decoration-none btn-add-compare" data-id="${bike.id}" style="font-size: 0.76rem;">
-              <i class="bi bi-arrow-left-right"></i> Add to Compare
-            </button>
+              <button type="button" class="btn btn-sm btn-light border w-100 text-muted mt-2 py-1 btn-add-compare" data-id="${bike.id}" style="font-size: 12.8px;">
+                <i class="bi bi-arrow-left-right me-1"></i> Add to Compare
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -549,7 +539,7 @@ const Bikes = (function () {
       if (bike.features) {
         bike.features.forEach(f => {
           $featuresList.append(
-            `<span class="badge rounded-pill px-3 py-2 fw-semibold" style="background: rgba(13, 148, 136, 0.1); color: #0f766e; border: 1px solid rgba(13, 148, 136, 0.25); font-size: 0.85rem;">
+            `<span class="badge rounded-pill px-3 py-2 fw-semibold" style="background: rgba(13, 148, 136, 0.1); color: #0f766e; border: 1px solid rgba(13, 148, 136, 0.25); font-size: 13.6px;">
               <i class="bi bi-check-circle-fill text-success me-1"></i>${f}
             </span>`
           );

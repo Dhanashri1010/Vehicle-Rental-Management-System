@@ -89,10 +89,8 @@ const Owner = (function () {
       const requests = myBookings.filter(b => b.bookingStatus === 'Requested');
       if (requests.length === 0) {
         $reqsContainer.html(`
-          <div class="p-4 bg-white rounded-4 border text-center" style="border-color: var(--host-warm-border) !important;">
-            <div class="mb-2">
-              <i class="bi bi-check-circle-fill text-success fs-1"></i>
-            </div>
+          <div class="owner-empty-state-card p-4 rounded-4 text-center">
+            <img src="${imgPrefix}images/empty-bookings.svg" alt="No pending requests" width="104" height="80" class="mb-2">
             <h6 class="fw-bold mb-1 text-dark">No Pending Requests</h6>
             <p class="text-muted small mb-0">All booking requests have been answered. Your fleet is fully up to date!</p>
           </div>
@@ -273,11 +271,11 @@ const Owner = (function () {
               : imgPrefix + (bike.image || 'images/bikes/honda-activa-6g.svg'));
 
           const statusHtml = usingBackend
-            ? `<div class="d-flex flex-column gap-1">
+            ? `<div class="d-flex flex-column align-items-center gap-1">
                  <span class="badge ${isAvail ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary'} border" style="width: fit-content;">${bike.listingStatus}</span>
-                 <span class="small text-muted" style="font-size: 0.72rem;">KYC: ${bike.verificationStatus}</span>
+                 <span class="small text-muted" style="font-size: 11.52px;">KYC: ${bike.verificationStatus}</span>
                </div>`
-            : `<div class="d-flex align-items-center gap-2">
+            : `<div class="d-flex align-items-center justify-content-center gap-2">
                  <label class="switch-custom mb-0">
                    <input type="checkbox" class="bike-avail-toggle" data-id="${bike.id}" ${isAvail ? 'checked' : ''}>
                    <span class="slider-custom"></span>
@@ -321,26 +319,26 @@ const Owner = (function () {
                   </div>
                 </div>
               </td>
-              <td>
+              <td class="text-center">
                 <span class="badge bg-light text-secondary border fw-medium px-2.5 py-1 rounded-pill">${bike.category}</span>
               </td>
-              <td>${fuelBadge}</td>
-              <td>
+              <td class="text-center">${fuelBadge}</td>
+              <td class="text-center">
                 <div>
                   <span class="fw-bold text-dark fs-6">₹${bike.pricePerDay}</span>
                   <span class="text-muted small">/ day</span>
                 </div>
               </td>
-              <td>
-                <div class="d-flex align-items-center gap-1">
+              <td class="text-center">
+                <div class="d-flex align-items-center justify-content-center gap-1">
                   <i class="bi bi-star-fill text-warning"></i>
                   <span class="fw-bold text-dark">${bike.rating}</span>
                   <span class="text-muted small">(${bike.reviewCount})</span>
                 </div>
               </td>
-              <td>${statusHtml}</td>
-              <td>
-                <div class="d-flex gap-2 flex-wrap">
+              <td class="text-center">${statusHtml}</td>
+              <td class="text-center">
+                <div class="d-flex justify-content-center gap-2 flex-wrap">
                   <a href="add-bike.html?editId=${bike.id}" class="btn-host-action-edit" title="Edit Vehicle Details">
                     <i class="bi bi-pencil"></i>
                   </a>
@@ -417,67 +415,197 @@ const Owner = (function () {
 
         // Photos
         const $photos = $('#opsPhotosList').empty();
-        (photosRes.ok && Array.isArray(photosRes.data) ? photosRes.data : []).forEach(p => {
-          $photos.append(`
-            <div class="col-md-4">
-              <div class="border rounded-3 p-2 bg-white">
-                <div class="small fw-bold mb-1">${p.photoType} ${p.primaryPhoto ? '<span class="badge bg-success ms-1">Primary</span>' : ''}</div>
-                <div class="small text-muted text-truncate mb-2">${p.fileName || ('Photo #' + p.id)}</div>
-                <div class="d-flex gap-2">
-                  ${!p.primaryPhoto ? `<button class="btn btn-xs btn-outline-primary btn-sm btn-ops-primary-photo" data-pid="${p.id}">Set Primary</button>` : ''}
-                  <button class="btn btn-xs btn-outline-danger btn-sm btn-ops-del-photo" data-pid="${p.id}">Delete</button>
-                </div>
+        const photos = photosRes.ok && Array.isArray(photosRes.data) ? photosRes.data : [];
+        if (photos.length === 0) {
+          $photos.html(`
+            <div class="col-12">
+              <div class="owner-empty-state-card p-4 rounded-4 text-center">
+                <img src="../images/empty-bookings.svg" alt="No photos" width="96" height="72" class="mb-2">
+                <h6 class="fw-bold text-dark mb-1">No Vehicle Photos Yet</h6>
+                <small class="text-muted">Upload at least 1 clear exterior photo so renters can inspect your two-wheeler.</small>
               </div>
             </div>
           `);
-        });
+        } else {
+          const baseVehicleApi = (typeof PedalPalApi !== 'undefined' && PedalPalApi.VEHICLE_API_BASE)
+            ? PedalPalApi.VEHICLE_API_BASE
+            : 'http://localhost:8082/api';
+          photos.forEach(p => {
+            const imgSrc = p.url && p.url.startsWith('http')
+              ? p.url
+              : `${baseVehicleApi}/vehicles/${vehicleId}/photos/${p.id}/file`;
+            $photos.append(`
+              <div class="col-md-4">
+                <div class="rounded-4 border bg-white overflow-hidden h-100 d-flex flex-column" style="border-color: var(--host-warm-border) !important;">
+                  <div class="position-relative bg-light" style="height: 150px;">
+                    <img src="${imgSrc}" alt="Vehicle Photo #${p.id}" class="w-100 h-100" style="object-fit: cover;"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="w-100 h-100 align-items-center justify-content-center text-muted small" style="display:none; background:#fffbeb;">
+                      <i class="bi bi-image fs-3 text-amber-dark"></i>
+                    </div>
+                    <span class="badge rounded-pill position-absolute top-0 start-0 m-2" style="background: rgba(15,23,42,0.75); color:#fff; font-size:10.5px;">${p.photoType || 'EXTERIOR'}</span>
+                    ${p.primaryPhoto ? '<span class="badge rounded-pill bg-success position-absolute top-0 end-0 m-2" style="font-size:10.5px;"><i class="bi bi-star-fill me-1"></i>Primary</span>' : ''}
+                  </div>
+                  <div class="p-3 d-flex justify-content-between align-items-center gap-2 mt-auto">
+                    <span class="small fw-semibold text-dark text-truncate">${p.fileName || ('Photo #' + p.id)}</span>
+                    <div class="d-flex gap-1 flex-shrink-0">
+                      ${!p.primaryPhoto ? `<button class="btn btn-sm rounded-pill px-2 py-1 btn-outline-warning text-dark fw-semibold btn-ops-primary-photo" data-pid="${p.id}" style="font-size:11.5px;">Set Primary</button>` : ''}
+                      <button class="btn btn-sm rounded-pill px-2 py-1 btn-outline-danger btn-ops-del-photo" data-pid="${p.id}" style="font-size:11.5px;" title="Delete photo"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `);
+          });
+        }
 
         // Docs
         const $docs = $('#opsDocsList').empty();
-        (docsRes.ok && Array.isArray(docsRes.data) ? docsRes.data : []).forEach(d => {
-          $docs.append(`
-            <div class="list-group-item d-flex justify-content-between align-items-center">
-              <div>
-                <div class="fw-semibold small">${d.documentType} <span class="badge bg-light text-dark border ms-1">${d.status}</span></div>
-                <div class="text-muted" style="font-size:0.75rem;">${d.fileName || ''} ${d.documentNumber ? '• ' + d.documentNumber : ''} ${d.expiryDate ? '• Exp: ' + d.expiryDate : ''}</div>
-              </div>
-              <button class="btn btn-sm btn-outline-danger btn-ops-del-doc" data-did="${d.id}"><i class="bi bi-trash"></i></button>
+        const docs = docsRes.ok && Array.isArray(docsRes.data) ? docsRes.data : [];
+        if (docs.length === 0) {
+          $docs.html(`
+            <div class="owner-empty-state-card p-4 rounded-4 text-center">
+              <img src="../images/empty-bookings.svg" alt="No documents" width="96" height="72" class="mb-2">
+              <h6 class="fw-bold text-dark mb-1">No Legal Documents Uploaded</h6>
+              <small class="text-muted">Upload RC Book, Insurance, and PUC to pass Pune RTO compliance.</small>
             </div>
           `);
-        });
+        } else {
+          const docMeta = {
+            INSURANCE: { label: 'Comprehensive Insurance', icon: 'bi-shield-check' },
+            POLLUTION_CERTIFICATE: { label: 'Pollution Certificate (PUC)', icon: 'bi-wind' },
+            REGISTRATION_CERTIFICATE: { label: 'Registration Certificate (RC)', icon: 'bi-card-heading' }
+          };
+          docs.forEach(d => {
+            const meta = docMeta[d.documentType] || { label: (d.documentType || 'Document').replace(/_/g, ' '), icon: 'bi-file-earmark-text' };
+            const st = String(d.status || 'PENDING').toUpperCase();
+            const badge = st === 'VERIFIED'
+              ? '<span class="badge rounded-pill px-2 py-1" style="background:#dcfce7;color:#15803d;font-size:11px;"><i class="bi bi-check-circle-fill me-1"></i>Verified</span>'
+              : st === 'REJECTED'
+                ? '<span class="badge rounded-pill px-2 py-1" style="background:#fee2e2;color:#b91c1c;font-size:11px;"><i class="bi bi-x-circle-fill me-1"></i>Rejected</span>'
+                : '<span class="badge rounded-pill px-2 py-1" style="background:#fef3c7;color:#b45309;font-size:11px;"><i class="bi bi-hourglass-split me-1"></i>Pending</span>';
+            $docs.append(`
+              <div class="p-3 rounded-3 border bg-white d-flex justify-content-between align-items-center flex-wrap gap-2" style="border-color: var(--host-warm-border) !important;">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="d-inline-flex align-items-center justify-content-center rounded-3" style="width:38px;height:38px;background:#fffbeb;color:var(--host-amber-dark);flex-shrink:0;">
+                    <i class="bi ${meta.icon} fs-5"></i>
+                  </div>
+                  <div>
+                    <div class="fw-bold text-dark d-flex align-items-center gap-2" style="font-size:13.5px;">
+                      <span>${meta.label}</span>
+                      ${badge}
+                    </div>
+                    <div class="text-muted" style="font-size:12px;">${d.originalFileName || d.fileName || 'Uploaded document'} ${d.documentNumber ? '• ' + d.documentNumber : ''} ${d.expiryDate ? '• Exp: ' + d.expiryDate : ''}</div>
+                  </div>
+                </div>
+                <div class="d-flex gap-2">
+                  <button class="btn btn-sm rounded-pill px-3 btn-outline-secondary fw-semibold btn-ops-view-doc" data-did="${d.id}" data-title="${meta.label}" data-filename="${d.originalFileName || d.fileName || 'document'}" data-ctype="${d.contentType || ''}" title="View document">
+                    <i class="bi bi-eye me-1"></i>View
+                  </button>
+                  <button class="btn btn-sm rounded-pill px-3 btn-outline-danger btn-ops-del-doc" data-did="${d.id}"><i class="bi bi-trash me-1"></i>Delete</button>
+                </div>
+              </div>
+            `);
+          });
+        }
 
         // Blocks
         const $blocks = $('#opsBlocksList').empty();
-        (blocksRes.ok && Array.isArray(blocksRes.data) ? blocksRes.data : []).forEach(b => {
-          $blocks.append(`
-            <div class="list-group-item d-flex justify-content-between align-items-center">
-              <div class="small"><strong>${b.reason}</strong>: ${b.startTime} → ${b.endTime} ${b.notes ? '(' + b.notes + ')' : ''}</div>
-              <button class="btn btn-sm btn-outline-danger btn-ops-del-block" data-bid="${b.id}"><i class="bi bi-trash"></i></button>
+        const blocks = blocksRes.ok && Array.isArray(blocksRes.data) ? blocksRes.data : [];
+        if (blocks.length === 0) {
+          $blocks.html(`
+            <div class="owner-empty-state-card p-4 rounded-4 text-center">
+              <img src="../images/empty-bookings.svg" alt="No availability blocks" width="96" height="72" class="mb-2">
+              <h6 class="fw-bold text-dark mb-1">No Availability Blocks Set</h6>
+              <small class="text-muted">Your two-wheeler is open for bookings. Add a block above when you need it for personal use.</small>
             </div>
           `);
-        });
+        } else {
+          blocks.forEach(b => {
+            $blocks.append(`
+              <div class="p-3 rounded-3 border bg-white d-flex justify-content-between align-items-center flex-wrap gap-2" style="border-color: var(--host-warm-border) !important;">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="d-inline-flex align-items-center justify-content-center rounded-3" style="width:36px;height:36px;background:#fffbeb;color:var(--host-amber-dark);">
+                    <i class="bi bi-calendar-x"></i>
+                  </div>
+                  <div class="small">
+                    <div class="fw-bold text-dark">${(b.reason || 'BLOCKED').replace(/_/g, ' ')}</div>
+                    <div class="text-muted" style="font-size:12px;">${b.startTime} → ${b.endTime} ${b.notes ? '• ' + b.notes : ''}</div>
+                  </div>
+                </div>
+                <button class="btn btn-sm rounded-pill px-3 btn-outline-danger btn-ops-del-block" data-bid="${b.id}"><i class="bi bi-trash me-1"></i>Remove</button>
+              </div>
+            `);
+          });
+        }
 
         // Maintenance
         const $maint = $('#opsMaintList').empty();
-        (maintRes.ok && Array.isArray(maintRes.data) ? maintRes.data : []).forEach(m => {
-          $maint.append(`
-            <div class="list-group-item d-flex justify-content-between align-items-center">
-              <div class="small"><strong>${m.maintenanceType}</strong> (${m.status}) — ${m.description || ''}</div>
-              ${m.status !== 'COMPLETED' ? `<button class="btn btn-sm btn-outline-success btn-ops-complete-maint" data-mid="${m.id}">Complete</button>` : ''}
+        const maints = maintRes.ok && Array.isArray(maintRes.data) ? maintRes.data : [];
+        if (maints.length === 0) {
+          $maint.html(`
+            <div class="owner-empty-state-card p-4 rounded-4 text-center">
+              <img src="../images/empty-bookings.svg" alt="No maintenance logs" width="96" height="72" class="mb-2">
+              <h6 class="fw-bold text-dark mb-1">No Maintenance Logs Yet</h6>
+              <small class="text-muted">Log oil changes, brake inspections, or battery checks to keep your fleet 5-star ready.</small>
             </div>
           `);
-        });
+        } else {
+          maints.forEach(m => {
+            const done = m.status === 'COMPLETED';
+            $maint.append(`
+              <div class="p-3 rounded-3 border bg-white d-flex justify-content-between align-items-center flex-wrap gap-2" style="border-color: var(--host-warm-border) !important;">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="d-inline-flex align-items-center justify-content-center rounded-3" style="width:36px;height:36px;background:${done ? '#dcfce7' : '#fffbeb'};color:${done ? '#15803d' : 'var(--host-amber-dark)'};">
+                    <i class="bi bi-wrench-adjustable"></i>
+                  </div>
+                  <div class="small">
+                    <div class="fw-bold text-dark d-flex align-items-center gap-2">
+                      <span>${(m.maintenanceType || 'SERVICE').replace(/_/g, ' ')}</span>
+                      <span class="badge rounded-pill ${done ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-dark'}" style="font-size:10.5px;">${m.status}</span>
+                    </div>
+                    <div class="text-muted" style="font-size:12px;">${m.description || 'Scheduled service'} ${m.scheduledDate ? '• ' + m.scheduledDate : ''}</div>
+                  </div>
+                </div>
+                ${!done ? `<button class="btn btn-sm rounded-pill px-3 btn-outline-success fw-semibold btn-ops-complete-maint" data-mid="${m.id}"><i class="bi bi-check2 me-1"></i>Complete</button>` : ''}
+              </div>
+            `);
+          });
+        }
 
         // Damage
         const $dmg = $('#opsDamageList').empty();
-        (dmgRes.ok && Array.isArray(dmgRes.data) ? dmgRes.data : []).forEach(r => {
-          $dmg.append(`
-            <div class="list-group-item d-flex justify-content-between align-items-center">
-              <div class="small"><strong>${r.title}</strong> [${r.severity} • ${r.status}] — ${r.description || ''}</div>
-              ${r.status === 'OPEN' ? `<button class="btn btn-sm btn-outline-success btn-ops-repair-dmg" data-rid="${r.id}">Mark Repaired</button>` : ''}
+        const dmgs = dmgRes.ok && Array.isArray(dmgRes.data) ? dmgRes.data : [];
+        if (dmgs.length === 0) {
+          $dmg.html(`
+            <div class="owner-empty-state-card p-4 rounded-4 text-center">
+              <img src="../images/empty-bookings.svg" alt="No damage records" width="96" height="72" class="mb-2">
+              <h6 class="fw-bold text-dark mb-1">Zero Damage Records</h6>
+              <small class="text-muted">No scratches or damage incidents logged for this two-wheeler.</small>
             </div>
           `);
-        });
+        } else {
+          dmgs.forEach(r => {
+            const open = r.status === 'OPEN';
+            $dmg.append(`
+              <div class="p-3 rounded-3 border bg-white d-flex justify-content-between align-items-center flex-wrap gap-2" style="border-color: var(--host-warm-border) !important;">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="d-inline-flex align-items-center justify-content-center rounded-3" style="width:36px;height:36px;background:${open ? '#fee2e2' : '#dcfce7'};color:${open ? '#b91c1c' : '#15803d'};">
+                    <i class="bi bi-exclamation-triangle"></i>
+                  </div>
+                  <div class="small">
+                    <div class="fw-bold text-dark d-flex align-items-center gap-2">
+                      <span>${r.title}</span>
+                      <span class="badge rounded-pill ${open ? 'bg-danger-subtle text-danger' : 'bg-success-subtle text-success'}" style="font-size:10.5px;">${r.severity} • ${r.status}</span>
+                    </div>
+                    <div class="text-muted" style="font-size:12px;">${r.description || ''}</div>
+                  </div>
+                </div>
+                ${open ? `<button class="btn btn-sm rounded-pill px-3 btn-outline-success fw-semibold btn-ops-repair-dmg" data-rid="${r.id}"><i class="bi bi-check2 me-1"></i>Mark Repaired</button>` : ''}
+              </div>
+            `);
+          });
+        }
       }
 
       $(document).off('click', '.btn-open-ops-modal').on('click', '.btn-open-ops-modal', async function () {
@@ -529,6 +657,47 @@ const Owner = (function () {
         PedalPalNotifications.showToast('Document uploaded!', 'success');
         $('#opsDocFile').val('');
         await refreshOpsModal(activeOpsVehicleId);
+      });
+
+      let activeDocPreviewUrl = null;
+      $(document).off('click', '.btn-ops-view-doc').on('click', '.btn-ops-view-doc', async function () {
+        const did = $(this).data('did');
+        const title = $(this).data('title') || 'Document Preview';
+        const filename = $(this).data('filename') || 'document';
+        const ctype = String($(this).data('ctype') || '').toLowerCase();
+
+        $('#ownerDocPreviewTitle').text(title);
+        $('#ownerDocPreviewFilename').text(filename);
+        $('#ownerDocPreviewBody').html('<div class="py-5 text-muted"><div class="spinner-border text-warning mb-2" role="status"></div><div>Loading document...</div></div>');
+
+        const previewModalEl = document.getElementById('ownerDocPreviewModal');
+        const previewModal = bootstrap.Modal.getOrCreateInstance(previewModalEl);
+        previewModal.show();
+
+        try {
+          const baseVehicleApi = (typeof PedalPalApi !== 'undefined' && PedalPalApi.VEHICLE_API_BASE)
+            ? PedalPalApi.VEHICLE_API_BASE
+            : 'http://localhost:8082/api';
+          const token = typeof PedalPalApi !== 'undefined' ? PedalPalApi.getToken() : null;
+          const resp = await fetch(`${baseVehicleApi}/owner/vehicles/${activeOpsVehicleId}/documents/${did}/file`, {
+            headers: token ? { Authorization: `Bearer ${token}` } : {}
+          });
+          if (!resp.ok) throw new Error('Unable to load document file');
+          const blob = await resp.blob();
+          const mime = (blob.type || ctype || '').toLowerCase();
+          if (activeDocPreviewUrl) URL.revokeObjectURL(activeDocPreviewUrl);
+          activeDocPreviewUrl = URL.createObjectURL(blob);
+
+          $('#ownerDocPreviewDownload').attr('href', activeDocPreviewUrl).attr('download', filename);
+
+          if (mime.includes('pdf') || filename.toLowerCase().endsWith('.pdf')) {
+            $('#ownerDocPreviewBody').html(`<iframe src="${activeDocPreviewUrl}" class="w-100 rounded-3 border bg-white" style="height: 520px;" title="${title}"></iframe>`);
+          } else {
+            $('#ownerDocPreviewBody').html(`<img src="${activeDocPreviewUrl}" alt="${title}" class="img-fluid rounded-3 shadow-sm" style="max-height: 520px; object-fit: contain;">`);
+          }
+        } catch (err) {
+          $('#ownerDocPreviewBody').html(`<div class="py-5 text-danger"><i class="bi bi-exclamation-circle fs-3 d-block mb-2"></i>Failed to load document preview.</div>`);
+        }
       });
 
       $(document).off('click', '.btn-ops-del-doc').on('click', '.btn-ops-del-doc', async function () {
@@ -1074,7 +1243,7 @@ const Owner = (function () {
             <tr id="booking-row-${b.id}">
               <td>
                 <div class="fw-bold text-dark font-monospace fs-6">${b.bookingReference || b.id}</div>
-                <div class="small text-muted" style="font-size: 0.72rem;">
+                <div class="small text-muted" style="font-size: 11.52px;">
                   <i class="bi bi-clock me-1"></i>${formatDateTime(b.createdAt)}
                 </div>
               </td>
@@ -1093,7 +1262,7 @@ const Owner = (function () {
               <td>
                 <div class="fw-bold text-dark d-flex align-items-center gap-1">
                   <span>${b.customerName}</span>
-                  <span class="badge bg-success-subtle text-success py-0 px-1" style="font-size: 0.65rem;" title="KYC Document Verified">
+                  <span class="badge bg-success-subtle text-success py-0 px-1" style="font-size: 10.4px;" title="KYC Document Verified">
                     <i class="bi bi-patch-check-fill"></i>
                   </span>
                 </div>
@@ -1112,7 +1281,7 @@ const Owner = (function () {
               </td>
               <td>
                 <div class="fw-bold text-dark fs-6">&#8377;${b.totalAmount}</div>
-                <span class="badge bg-light text-secondary border" style="font-size: 0.68rem;">Deposit Included</span>
+                <span class="badge bg-light text-secondary border" style="font-size: 10.88px;">Deposit Included</span>
               </td>
               <td>${statusBadgeHtml}</td>
               <td>${actionBtns}</td>

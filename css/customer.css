@@ -38,18 +38,18 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
+  font-size: 24px;
 }
 
 .stat-val {
-  font-size: 1.8rem;
+  font-size: 28.8px;
   font-weight: 900;
   color: var(--dark-navy);
   line-height: 1;
 }
 
 .stat-label {
-  font-size: 0.85rem;
+  font-size: 13.6px;
   font-weight: 700;
   color: var(--slate-medium);
   margin-top: 4px;
@@ -105,11 +105,11 @@ body {
   background: var(--bg-alt);
   color: var(--dark-navy);
   font-weight: 800;
-  font-size: 0.95rem;
+  font-size: 15.2px;
 }
 .compare-matrix-table td {
   vertical-align: middle;
-  font-size: 0.95rem;
+  font-size: 15.2px;
 }
 
 /* =====================================================================
@@ -160,7 +160,7 @@ body {
   align-items: center;
   padding: 10px 0;
   border-bottom: 1px solid #f1f5f9;
-  font-size: 0.88rem;
+  font-size: 14.08px;
 }
 
 .profile-metric-row:last-child {
@@ -192,7 +192,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.25rem;
+  font-size: 20px;
   color: var(--primary-teal);
   flex-shrink: 0;
 }
@@ -283,12 +283,14 @@ body.customer-portal-view {
   border-radius: 20px;
   box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
   overflow: hidden;
-  max-width: 1080px;
+  max-width: 100%;
+  width: 100%;
   margin: 0 auto;
 }
 
 .customer-portal-view .compare-table-wrap.compare-cols-2 {
-  max-width: 840px;
+  max-width: 100%;
+  width: 100%;
 }
 
 .customer-portal-view .compare-matrix-table {
@@ -305,7 +307,7 @@ body.customer-portal-view {
   border-bottom: 1px solid #f1f5f9;
   border-right: 1px solid #f1f5f9;
   vertical-align: middle;
-  font-size: 0.85rem;
+  font-size: 13.6px;
 }
 
 .customer-portal-view .compare-matrix-table th:last-child,
@@ -324,7 +326,7 @@ body.customer-portal-view {
   background-color: #f8fafc !important;
   color: #475569 !important;
   font-weight: 700 !important;
-  font-size: 0.82rem !important;
+  font-size: 13.12px !important;
   border-right: 2px solid #e2e8f0 !important;
 }
 
@@ -345,8 +347,9 @@ body.customer-portal-view {
 }
 
 .customer-portal-view .compare-bike-thumb-box {
-  height: 80px;
+  height: 185px;
   width: 100%;
+  padding: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -390,7 +393,7 @@ body.customer-portal-view {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.85rem;
+  font-size: 13.6px;
   z-index: 5;
 }
 
@@ -408,7 +411,7 @@ body.customer-portal-view {
 }
 .customer-portal-body .dropdown-menu .dropdown-item {
   color: #334155;
-  font-size: 0.9rem;
+  font-size: 14.4px;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 .customer-portal-body .dropdown-menu .dropdown-item:hover {
@@ -419,4 +422,13 @@ body.customer-portal-view {
 .customer-portal-body .dropdown-menu .dropdown-item:active {
   background-color: rgba(13, 148, 136, 0.12) !important;
   color: #0f766e !important;
+}
+
+.customer-empty-state-card {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(rgba(13, 148, 136, 0.07) 1.2px, transparent 1.2px),
+    linear-gradient(135deg, #ffffff 0%, #f0fdfa 55%, #fffbeb 100%);
+  background-size: 18px 18px, 100% 100%;
+  border-color: rgba(13, 148, 136, 0.16) !important;
 }

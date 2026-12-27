@@ -67,7 +67,7 @@ const Wishlist = (function () {
           <div class="col-12 col-md-6 col-lg-4 mb-4" id="wishlist-item-${bike.id}">
             <div class="pedal-card bike-card h-100 d-flex flex-column bg-white border shadow-sm">
               <div class="bike-card-img-wrap position-relative bg-light rounded-top-4" style="height: 190px; overflow: hidden; display: flex; align-items: center; justify-content: center;">
-                <span class="badge-catalog-pill position-absolute top-0 start-0 m-3" style="font-size: 0.68rem; z-index: 2;">
+                <span class="badge-catalog-pill position-absolute top-0 start-0 m-3" style="font-size: 10.88px; z-index: 2;">
                   <span class="catalog-dot"></span> VERIFIED
                 </span>
                 <button type="button" class="btn btn-sm btn-light rounded-circle shadow-sm position-absolute top-0 end-0 m-3 btn-remove-wishlist" data-id="${bike.id}" title="Remove from wishlist" style="width: 34px; height: 34px; z-index: 2; color: #ef4444; border: 1px solid #fee2e2;">

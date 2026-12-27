@@ -29,11 +29,11 @@
         </div>
       </a>
       <nav class="d-none d-lg-flex align-items-center gap-1 desktop-nav-links">
-        <a href="customer-dashboard.html" class="nav-menu-link active">Home</a>
-        <a href="bikes.html" class="nav-menu-link">Explore Bikes</a>
-        <a href="compare.html" class="nav-menu-link">Compare</a>
-        <a href="wishlist.html" class="nav-menu-link">Wishlist</a>
-        <a href="my-bookings.html" class="nav-menu-link">My Bookings</a>
+        <a href="customer-dashboard.html" class="nav-menu-link active" data-i18n="nav_home">Home</a>
+        <a href="bikes.html" class="nav-menu-link" data-i18n="nav_bikes">Explore Bikes</a>
+        <a href="compare.html" class="nav-menu-link" data-i18n="nav_compare">Compare</a>
+        <a href="wishlist.html" class="nav-menu-link" data-i18n="nav_wishlist">Wishlist</a>
+        <a href="my-bookings.html" class="nav-menu-link" data-i18n="nav_my_bookings">My Bookings</a>
       </nav>
       <div class="d-flex align-items-center gap-2 gap-md-3">
         <div class="lang-select-wrapper">
@@ -57,9 +57,6 @@
               <i class="bi bi-chevron-down nav-user-chevron"></i>
             </button>
             <ul class="dropdown-menu dropdown-menu-end shadow-lg rounded-4 p-2 border-0">
-              <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="customer-dashboard.html"><i class="bi bi-speedometer2 me-2 text-teal"></i>Customer Dashboard</a></li>
-              <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="my-bookings.html"><i class="bi bi-card-checklist me-2 text-primary"></i>My Bookings</a></li>
-              <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="wishlist.html"><i class="bi bi-heart me-2 text-danger"></i>Wishlist</a></li>
               <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="profile.html"><i class="bi bi-person me-2 text-teal"></i>My Profile</a></li>
               <li><hr class="dropdown-divider"></li>
               <li><a class="dropdown-item rounded-3 py-2 text-danger fw-bold" href="#" id="navLogoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Sign Out</a></li>
@@ -71,20 +68,20 @@
   </header>
 
   <main class="py-5">
-    <div class="container">
+    <div class="container-fluid px-3 px-md-4 px-xl-5">
       <!-- Greeting Banner -->
       <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
         <div>
-          <span class="badge bg-teal-subtle text-teal fw-bold px-3 py-1 rounded-pill mb-2">VERIFIED RIDER ACCOUNT</span>
-          <h2 class="fw-bold mb-1 text-dark">Welcome back, <span id="custWelcomeName">Rider</span>!</h2>
-          <p class="text-muted mb-0">Track active rides, upcoming reservations, and 100% refundable security deposits.</p>
+          <span class="badge bg-teal-subtle text-teal fw-bold px-3 py-1 rounded-pill mb-2" data-i18n="cust_badge">VERIFIED RIDER ACCOUNT</span>
+          <h2 class="fw-bold mb-1 text-dark"><span data-i18n="cust_welcome_prefix">Welcome back,</span> <span id="custWelcomeName">Rider</span>!</h2>
+          <p class="text-muted mb-0" data-i18n="cust_subtitle">Track active rides, upcoming reservations, and 100% refundable security deposits.</p>
         </div>
         <div class="d-flex gap-2">
           <a href="bikes.html" class="btn btn-pedal-accent px-3 py-2 shadow-sm">
-            <i class="bi bi-search me-1"></i> Book a Bike
+            <i class="bi bi-search me-1"></i> <span data-i18n="cust_btn_book">Book a Bike</span>
           </a>
           <a href="my-bookings.html" class="btn btn-pedal-outline px-3 py-2">
-            <i class="bi bi-card-checklist me-1"></i> All Bookings
+            <i class="bi bi-card-checklist me-1"></i> <span data-i18n="cust_btn_bookings">All Bookings</span>
           </a>
         </div>
       </div>
@@ -96,8 +93,8 @@
             <i class="bi bi-lightning-charge-fill"></i>
           </div>
           <div>
-            <div class="stat-val text-success" id="custStatOngoing">1</div>
-            <div class="stat-label">Active Rides</div>
+            <div class="stat-val text-success" id="custStatOngoing">0</div>
+            <div class="stat-label" data-i18n="cust_stat_active">Active Rides</div>
           </div>
         </div>
         <div class="stat-metric-card">
@@ -105,8 +102,8 @@
             <i class="bi bi-calendar-check-fill"></i>
           </div>
           <div>
-            <div class="stat-val text-primary" id="custStatUpcoming">2</div>
-            <div class="stat-label">Upcoming / Reserved</div>
+            <div class="stat-val text-primary" id="custStatUpcoming">0</div>
+            <div class="stat-label" data-i18n="cust_stat_upcoming">Upcoming / Reserved</div>
           </div>
         </div>
         <div class="stat-metric-card">
@@ -114,8 +111,8 @@
             <i class="bi bi-check2-all"></i>
           </div>
           <div>
-            <div class="stat-val text-secondary" id="custStatCompleted">8</div>
-            <div class="stat-label">Completed Rides</div>
+            <div class="stat-val text-secondary" id="custStatCompleted">0</div>
+            <div class="stat-label" data-i18n="cust_stat_completed">Completed Rides</div>
           </div>
         </div>
         <div class="stat-metric-card">
@@ -123,8 +120,8 @@
             <i class="bi bi-bicycle"></i>
           </div>
           <div>
-            <div class="stat-val text-teal" id="custStatTotal">11</div>
-            <div class="stat-label">Total Bookings</div>
+            <div class="stat-val text-teal" id="custStatTotal">0</div>
+            <div class="stat-label" data-i18n="cust_stat_total">Total Bookings</div>
           </div>
         </div>
       </div>
@@ -132,8 +129,8 @@
       <!-- Active / Next Trip Hero Card -->
       <div class="mb-5">
         <div class="d-flex justify-content-between align-items-center mb-3">
-          <h4 class="fw-bold mb-0 text-dark"><i class="bi bi-clock-history text-teal me-2"></i>Current Ride Status</h4>
-          <span class="badge bg-light text-muted border">Live Status</span>
+          <h4 class="fw-bold mb-0 text-dark"><i class="bi bi-clock-history text-teal me-2"></i><span data-i18n="cust_current_ride">Current Ride Status</span></h4>
+          <span class="badge bg-light text-muted border" data-i18n="cust_live_status">Live Status</span>
         </div>
         <div id="activeTripCardContainer"></div>
       </div>
@@ -141,8 +138,8 @@
       <!-- Recent Trips Table -->
       <div class="customer-booking-card p-4 bg-white shadow-sm mb-4">
         <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-          <h4 class="fw-bold mb-0 text-dark"><i class="bi bi-receipt text-teal me-2"></i>Recent Booking Activity</h4>
-          <a href="my-bookings.html" class="text-teal fw-bold small text-decoration-none">View Full History &rarr;</a>
+          <h4 class="fw-bold mb-0 text-dark"><i class="bi bi-receipt text-teal me-2"></i><span data-i18n="cust_recent_activity">Recent Booking Activity</span></h4>
+          <a href="my-bookings.html" class="text-teal fw-bold small text-decoration-none" data-i18n="cust_view_history">View Full History &rarr;</a>
         </div>
         <div class="table-responsive">
           <table class="table align-middle mb-0">
@@ -180,28 +177,6 @@
       <div>&copy; 2026 PedalPal</div>
     </div>
   </footer>
-
-  <nav class="mobile-app-bar">
-    <a href="customer-dashboard.html" class="mobile-bar-item active"><i class="bi bi-house-door-fill"></i><span>Home</span></a>
-    <a href="bikes.html" class="mobile-bar-item"><i class="bi bi-search"></i><span>Explore</span></a>
-    <a href="my-bookings.html" class="mobile-bar-item"><i class="bi bi-card-checklist"></i><span>My Bookings</span></a>
-    <a href="wishlist.html" class="mobile-bar-item"><i class="bi bi-heart"></i><span>Wishlist</span></a>
-  </nav>
-
-  <!-- Notification Modal -->
-  <div class="modal fade" id="notificationsModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-scrollable">
-      <div class="modal-content rounded-4 border-0 shadow">
-        <div class="modal-header border-0 pb-0">
-          <h5 class="modal-title fw-bold"><i class="bi bi-bell-fill text-teal me-2"></i> Notifications</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body"><div id="notificationsListContainer"></div></div>
-        <div class="modal-footer border-0 pt-0">
-          <button type="button" class="btn btn-pedal-outline w-100" id="btnMarkAllNotifsRead"><i class="bi bi-check2-all"></i> Mark all read</button>
-        </div>
-      </div>
-    </div>
   </div>
 
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>

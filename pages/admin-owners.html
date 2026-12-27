@@ -21,9 +21,7 @@
     <div class="container-fluid px-lg-4 d-flex align-items-center justify-content-between">
       <!-- Brand Lockup -->
       <a class="admin-brand-link" href="admin-dashboard.html">
-        <div class="admin-brand-icon-box">
-          <i class="bi bi-shield-check"></i>
-        </div>
+        <img src="../images/icons/brand-logo.png" alt="PedalPal Logo" width="36" height="36" style="border-radius: 9px; flex-shrink: 0;">
         <div class="d-flex align-items-center gap-2">
           <span class="admin-brand-title">PEDAL<span>PAL</span></span>
           <span class="admin-brand-pill">ADMIN OPS</span>
@@ -37,7 +35,7 @@
 
       <!-- Center Navigation Links -->
       <div class="collapse navbar-collapse" id="adminNavbarNav">
-        <ul class="admin-nav-list ms-xl-3 me-auto">
+        <ul class="admin-nav-list mx-xl-auto">
           <li>
             <a class="admin-nav-link" href="admin-dashboard.html">
               <i class="bi bi-speedometer2"></i> Overview
@@ -90,7 +88,7 @@
               <li>
                 <div class="px-3 py-2 border-bottom mb-1">
                   <div class="fw-bold text-dark" id="navDropdownName">Platform Admin</div>
-                  <div class="text-muted small" id="navDropdownEmail" style="font-size: 0.76rem;">Operations Admin</div>
+                  <div class="text-muted small" id="navDropdownEmail" style="font-size: 12.16px;">Operations Admin</div>
                 </div>
               </li>
               <li><a class="dropdown-item rounded-3 py-2 fw-semibold" href="admin-dashboard.html"><i class="bi bi-speedometer2 me-2" style="color: var(--admin-accent);"></i>Operations Center</a></li>
@@ -225,7 +223,7 @@
             <button class="admin-pill-btn owner-status-filter-btn" data-status="pending" type="button">Pending Audit</button>
           </div>
 
-          <select class="form-select form-select-sm" id="adminOwnerAreaFilter" style="width: auto; min-width: 170px; border-color: var(--admin-border); font-size: 0.8rem; font-weight: 600; color: var(--admin-text-main);">
+          <select class="form-select form-select-sm" id="adminOwnerAreaFilter" style="width: auto; min-width: 170px; border-color: var(--admin-border); font-size: 12.8px; font-weight: 600; color: var(--admin-text-main);">
             <option value="all" selected>All Pune Localities</option>
             <option value="Kothrud">Kothrud</option>
             <option value="Baner">Baner</option>
@@ -247,7 +245,7 @@
           <span class="input-group-text bg-white border-end-0" style="border-color: var(--admin-border); color: var(--admin-text-muted);">
             <i class="bi bi-search"></i>
           </span>
-          <input type="text" class="form-control border-start-0" id="adminOwnerSearchInput" placeholder="Search by host name, trading name, email, mobile phone, ID (e.g. usr-o01), or locality..." style="border-color: var(--admin-border); font-size: 0.86rem;">
+          <input type="text" class="form-control border-start-0" id="adminOwnerSearchInput" placeholder="Search host, email, phone, or area..." style="border-color: var(--admin-border); font-size: 13.76px;">
         </div>
       </div>
 
@@ -280,7 +278,7 @@
         <div class="modal-header py-3 px-4" style="background-color: var(--admin-wash); border-bottom: 1px solid var(--admin-border);">
           <div class="d-flex align-items-center gap-2">
             <i class="bi bi-shield-check fs-5" style="color: var(--admin-accent);"></i>
-            <h5 class="modal-title fw-bold text-dark" id="hostDetailsModalLabel" style="font-size: 1.05rem;">
+            <h5 class="modal-title fw-bold text-dark" id="hostDetailsModalLabel" style="font-size: 16.8px;">
               Host Partner &amp; Fleet KYC Audit
             </h5>
           </div>
@@ -304,33 +302,33 @@
           <div class="row g-2 mb-3">
             <div class="col-6">
               <div class="p-2 border rounded-3 bg-light">
-                <span class="text-muted d-block" style="font-size: 0.72rem;">Email Address</span>
-                <span class="fw-semibold text-dark text-break" style="font-size: 0.82rem;" id="modalOwnerEmail">email@example.com</span>
+                <span class="text-muted d-block" style="font-size: 11.52px;">Email Address</span>
+                <span class="fw-semibold text-dark text-break" style="font-size: 13.12px;" id="modalOwnerEmail">email@example.com</span>
               </div>
             </div>
             <div class="col-6">
               <div class="p-2 border rounded-3 bg-light">
-                <span class="text-muted d-block" style="font-size: 0.72rem;">Primary Mobile</span>
-                <span class="fw-semibold text-dark" style="font-size: 0.82rem;" id="modalOwnerPhone">9822012345</span>
+                <span class="text-muted d-block" style="font-size: 11.52px;">Primary Mobile</span>
+                <span class="fw-semibold text-dark" style="font-size: 13.12px;" id="modalOwnerPhone">9822012345</span>
               </div>
             </div>
             <div class="col-6">
               <div class="p-2 border rounded-3 bg-light">
-                <span class="text-muted d-block" style="font-size: 0.72rem;">Registered Workshop Hub</span>
-                <span class="fw-semibold text-dark" style="font-size: 0.82rem;" id="modalOwnerLocation">Kothrud, Pune</span>
+                <span class="text-muted d-block" style="font-size: 11.52px;">Registered Workshop Hub</span>
+                <span class="fw-semibold text-dark" style="font-size: 13.12px;" id="modalOwnerLocation">Kothrud, Pune</span>
               </div>
             </div>
             <div class="col-6">
               <div class="p-2 border rounded-3 bg-light">
-                <span class="text-muted d-block" style="font-size: 0.72rem;">Gross Settled Payouts</span>
-                <span class="fw-bold font-monospace text-success" style="font-size: 0.86rem;" id="modalOwnerEarnings">₹42,500</span>
+                <span class="text-muted d-block" style="font-size: 11.52px;">Gross Settled Payouts</span>
+                <span class="fw-bold font-monospace text-success" style="font-size: 13.76px;" id="modalOwnerEarnings">₹42,500</span>
               </div>
             </div>
           </div>
 
           <!-- Listed Fleet Vehicles -->
           <div>
-            <h6 class="fw-bold mb-2 text-dark" style="font-size: 0.88rem;">Listed Two-Wheeler Fleet</h6>
+            <h6 class="fw-bold mb-2 text-dark" style="font-size: 14.08px;">Listed Two-Wheeler Fleet</h6>
             <div id="modalOwnerFleetList">
               <!-- Dynamically populated -->
             </div>
