@@ -130,10 +130,15 @@
               </div>
             </div>
           </div>
-          <a href="pages/register.html" class="btn btn-sm btn-outline-teal fw-bold px-3 py-1 rounded-pill">
+          <a href="pages/register.html" class="btn btn-sm btn-outline-teal fw-bold px-3 py-1 rounded-pill d-none d-sm-inline-flex align-items-center">
             <i class="bi bi-person-plus me-1"></i> Register
           </a>
         </div>
+
+        <!-- Mobile / Tablet Menu Button -->
+        <button type="button" class="mobile-nav-trigger d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#publicMobileDrawer" aria-controls="publicMobileDrawer" aria-label="Open menu">
+          <i class="bi bi-list"></i>
+        </button>
       </div>
     </div>
   </header>
@@ -408,7 +413,7 @@
               </div>
 
               <!-- Pickup Date & Time -->
-              <div class="col-12 col-md-6 col-lg-3">
+              <div class="col-6 col-md-6 col-lg-3">
                 <div class="search-field-unit">
                   <label for="homeSearchPickupDate" class="search-field-label text-teal fw-bold mb-1">
                     <i class="bi bi-calendar-event text-teal me-1"></i> <span data-i18n="search_pickup_label">Pickup
@@ -420,7 +425,7 @@
               </div>
 
               <!-- Return Date & Time -->
-              <div class="col-12 col-md-6 col-lg-3">
+              <div class="col-6 col-md-6 col-lg-3">
                 <div class="search-field-unit">
                   <label for="homeSearchReturnDate" class="search-field-label text-teal fw-bold mb-1">
                     <i class="bi bi-calendar2-check text-teal me-1"></i> <span data-i18n="search_return_label">Return
@@ -544,7 +549,7 @@
           <h2 class="fw-bold mb-2">Explore By Category</h2>
           <p class="text-muted">Pick the ride that matches your Pune journey</p>
         </div>
-        <div class="row g-4 text-center">
+        <div class="row g-4 text-center" id="howItWorksRow">
           <div class="col-6 col-md-3">
             <a href="pages/bikes.html?category=Scooters" class="pedal-card p-4 d-block text-decoration-none">
               <div class="category-emblem-box mx-auto mb-3"
@@ -586,7 +591,6 @@
             </a>
           </div>
         </div>
-      </div>
     </section>
 
     <!-- =====================================================================
@@ -606,7 +610,7 @@
         </div>
 
         <!-- Filter tabs for quick showcase filtering -->
-        <div class="d-flex flex-wrap gap-2 mb-4">
+        <div class="d-flex flex-wrap gap-2 mb-4 home-filter-bar">
           <button type="button" class="btn btn-sm btn-pedal-primary home-filter-tab active" data-category="all">All
             Two-Wheelers</button>
           <button type="button" class="btn btn-sm btn-pedal-secondary home-filter-tab"
@@ -622,6 +626,17 @@
         <div class="row" id="homeBikesGrid">
           <!-- Populated by JavaScript -->
         </div>
+
+        <!-- Mobile Horizontal Carousel Controls -->
+        <div class="d-flex d-md-none align-items-center justify-content-between mt-3 px-1" id="homeBikesCarouselControls">
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3 fw-semibold" id="homeBikePrevBtn" aria-label="Previous bike">
+            <i class="bi bi-chevron-left me-1"></i>Prev
+          </button>
+          <div class="d-flex align-items-center gap-2" id="homeBikeCarouselDots"></div>
+          <button type="button" class="btn btn-sm btn-pedal-accent rounded-pill px-3 fw-semibold" id="homeBikeNextBtn" aria-label="Next bike">
+            Next<i class="bi bi-chevron-right ms-1"></i>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -632,18 +647,19 @@
       <div class="container-fluid px-3 px-md-4 px-xl-5">
         <div class="text-center mb-5">
           <h2 class="fw-bold mb-2" data-i18n="steps_title">How PedalPal Works in 3 Easy Steps</h2>
-          <p class="text-muted fs-5 mb-0">No complicated legal jargon. Smooth and straightforward like WhatsApp.</p>
+          <p class="text-muted fs-5 mb-0 d-none d-md-block">No complicated legal jargon. Smooth and straightforward like WhatsApp.</p>
         </div>
-        <div class="row g-4 text-center">
+        <div class="row g-4 text-center" id="howItWorksRow">
           <div class="col-12 col-md-4">
             <div class="pedal-card p-4 h-100">
               <div class="step-emblem-box mx-auto mb-3"
                 style="background: rgba(13, 148, 136, 0.1); color: var(--primary-teal);">
                 <i class="bi bi-search fs-2"></i>
               </div>
-              <h4 class="fw-bold mb-2" data-i18n="step_1_title">1. Choose Your Ride</h4>
-              <p class="text-muted mb-0" data-i18n="step_1_desc">Browse verified bikes and scooters near you with
-                upfront prices and no hidden fees.</p>
+              <div>
+                <h4 class="fw-bold mb-2" data-i18n="step_1_title">1. Choose Your Ride</h4>
+                <p class="text-muted mb-0" data-i18n="step_1_desc">Browse verified bikes near you with upfront pricing.</p>
+              </div>
             </div>
           </div>
           <div class="col-12 col-md-4">
@@ -651,9 +667,10 @@
               <div class="step-emblem-box mx-auto mb-3" style="background: rgba(245, 158, 11, 0.1); color: #d97706;">
                 <i class="bi bi-credit-card fs-2"></i>
               </div>
-              <h4 class="fw-bold mb-2" data-i18n="step_2_title">2. Simple Booking &amp; Pay</h4>
-              <p class="text-muted mb-0" data-i18n="step_2_desc">Select dates, enter details, and complete your
-                reservation with instant confirmation.</p>
+              <div>
+                <h4 class="fw-bold mb-2" data-i18n="step_2_title">2. Simple Booking &amp; Pay</h4>
+                <p class="text-muted mb-0" data-i18n="step_2_desc">Pick your dates and confirm in seconds.</p>
+              </div>
             </div>
           </div>
           <div class="col-12 col-md-4">
@@ -661,11 +678,27 @@
               <div class="step-emblem-box mx-auto mb-3" style="background: rgba(16, 185, 129, 0.1); color: #059669;">
                 <i class="bi bi-key-fill fs-2"></i>
               </div>
-              <h4 class="fw-bold mb-2" data-i18n="step_3_title">3. Delivery &amp; Ride</h4>
-              <p class="text-muted mb-0" data-i18n="step_3_desc">Get the vehicle delivered to your doorstep with a clean
-                sanitized helmet and hit the road.</p>
+              <div>
+                <h4 class="fw-bold mb-2" data-i18n="step_3_title">3. Delivery &amp; Ride</h4>
+                <p class="text-muted mb-0" data-i18n="step_3_desc">Get doorstep delivery with a sanitized helmet.</p>
+              </div>
             </div>
           </div>
+        </div>
+
+        <!-- Mobile Steps Carousel Controls -->
+        <div class="d-flex d-md-none align-items-center justify-content-between mt-3 px-1" id="stepsCarouselControls">
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3 fw-semibold" id="stepsPrevBtn" aria-label="Previous step">
+            <i class="bi bi-chevron-left me-1"></i>Prev
+          </button>
+          <div class="d-flex align-items-center gap-2" id="stepsCarouselDots">
+            <button type="button" class="home-carousel-dot active" data-idx="0" aria-label="Step 1"></button>
+            <button type="button" class="home-carousel-dot" data-idx="1" aria-label="Step 2"></button>
+            <button type="button" class="home-carousel-dot" data-idx="2" aria-label="Step 3"></button>
+          </div>
+          <button type="button" class="btn btn-sm btn-pedal-accent rounded-pill px-3 fw-semibold" id="stepsNextBtn" aria-label="Next step">
+            Next<i class="bi bi-chevron-right ms-1"></i>
+          </button>
         </div>
       </div>
     </section>
@@ -677,43 +710,38 @@
       <div class="container-fluid px-3 px-md-4 px-xl-5">
         <div class="text-center mb-5">
           <h2 class="fw-bold mb-2" data-i18n="why_title">Why Pune Rides with PedalPal</h2>
-          <p class="text-muted fs-5 mb-0">Transparent terms and genuine local community safety.</p>
+          <p class="text-muted fs-5 mb-0 d-none d-md-block">Transparent terms and genuine local community safety.</p>
         </div>
         <div class="row g-4">
-          <div class="col-12 col-sm-6 col-lg-3">
+          <div class="col-6 col-sm-6 col-lg-3">
             <div class="pedal-card p-4 h-100 text-center">
               <div class="empty-state-icon"><i class="bi bi-person-check-fill"></i></div>
               <h5 class="fw-bold mb-2" data-i18n="why_1_title">Verified Local Owners</h5>
-              <p class="text-muted fs-6 mb-0" data-i18n="why_1_desc">Every bike owner is identity-checked with Aadhaar
-                and police verification.</p>
+              <p class="text-muted fs-6 mb-0" data-i18n="why_1_desc">Aadhaar &amp; police verified hosts.</p>
             </div>
           </div>
-          <div class="col-12 col-sm-6 col-lg-3">
+          <div class="col-6 col-sm-6 col-lg-3">
             <div class="pedal-card p-4 h-100 text-center">
               <div class="empty-state-icon"><i class="bi bi-shield-shaded"></i></div>
               <h5 class="fw-bold mb-2" data-i18n="why_2_title">Free Sanitized Helmet</h5>
-              <p class="text-muted fs-6 mb-0" data-i18n="why_2_desc">Rider safety is paramount. Every two-wheeler comes
-                with a clean, sanitized helmet.</p>
+              <p class="text-muted fs-6 mb-0" data-i18n="why_2_desc">Clean, sanitized helmet included.</p>
             </div>
           </div>
-          <div class="col-12 col-sm-6 col-lg-3">
+          <div class="col-6 col-sm-6 col-lg-3">
             <div class="pedal-card p-4 h-100 text-center">
               <div class="empty-state-icon"><i class="bi bi-cash-coin"></i></div>
               <h5 class="fw-bold mb-2" data-i18n="why_3_title">100% Refundable Deposit</h5>
-              <p class="text-muted fs-6 mb-0" data-i18n="why_3_desc">Your safety deposit is sent straight back to your
-                UPI or bank right after your ride.</p>
+              <p class="text-muted fs-6 mb-0" data-i18n="why_3_desc">Instant UPI or bank refund.</p>
             </div>
           </div>
-          <div class="col-12 col-sm-6 col-lg-3">
+          <div class="col-6 col-sm-6 col-lg-3">
             <div class="pedal-card p-4 h-100 text-center">
               <div class="empty-state-icon"><i class="bi bi-telephone-fill"></i></div>
               <h5 class="fw-bold mb-2" data-i18n="why_4_title">24/7 Pune Roadside Support</h5>
-              <p class="text-muted fs-6 mb-0" data-i18n="why_4_desc">One-tap emergency SOS and mechanical assistance
-                anywhere in Pune.</p>
+              <p class="text-muted fs-6 mb-0" data-i18n="why_4_desc">24/7 SOS &amp; mechanic help.</p>
             </div>
           </div>
         </div>
-      </div>
     </section>
 
     <!-- =====================================================================
@@ -844,7 +872,6 @@
             </div>
           </div>
         </div>
-      </div>
     </section>
 
     <!-- =====================================================================
@@ -856,7 +883,7 @@
           <span class="badge bg-teal-subtle text-teal fw-bold px-3 py-1.5 rounded-pill mb-2 text-uppercase"
             style="letter-spacing: 0.05em; font-size: 12.8px;" data-i18n="faq_badge">Transparent &amp; Clear</span>
           <h2 class="fw-bold mb-2" data-i18n="faq_title">Frequently Asked Questions</h2>
-          <p class="text-muted fs-5 mb-0" data-i18n="faq_subtitle">Clear answers to help you book with complete confidence in Pune</p>
+          <p class="text-muted fs-5 mb-0 d-none d-md-block" data-i18n="faq_subtitle">Clear answers to help you book with complete confidence in Pune</p>
         </div>
         <div class="row justify-content-center">
           <div class="col-12">
@@ -961,7 +988,6 @@
             </div>
           </div>
         </div>
-      </div>
     </section>
   </main>
 
@@ -984,16 +1010,18 @@
             <i class="bi bi-geo-alt text-teal me-1"></i> Kothrud, Hinjewadi, Baner, Viman Nagar &amp; Pune Hubs
           </div>
         </div>
-        <div class="col-6 col-md-3">
+        <div class="col-12 col-md-3 footer-quick-links-col">
           <h5 class="footer-heading">Quick Links</h5>
-          <a href="pages/bikes.html" class="footer-link">Explore Bikes</a>
-          <a href="pages/compare.html" class="footer-link">Compare Bikes</a>
-          <a href="pages/wishlist.html" class="footer-link">Saved Wishlist</a>
-          <a href="pages/customer-dashboard.html" class="footer-link">Customer Dashboard</a>
+          <div class="footer-links-grid">
+            <a href="pages/bikes.html" class="footer-link">Explore Bikes</a>
+            <a href="pages/compare.html" class="footer-link">Compare Bikes</a>
+            <a href="pages/wishlist.html" class="footer-link">Saved Wishlist</a>
+            <a href="pages/customer-dashboard.html" class="footer-link">Customer Dashboard</a>
+          </div>
         </div>
-        <div class="col-6 col-md-4">
+        <div class="col-12 col-md-4 footer-partner-col">
           <h5 class="footer-heading">Partner With Us</h5>
-          <div class="p-3 bg-dark rounded-3 border border-secondary">
+          <div class="p-3 bg-dark rounded-3 border border-secondary footer-partner-card">
             <small class="text-light d-block mb-2">Own a bike in Pune? Earn ₹15,000/mo.</small>
             <a href="pages/login.html?role=owner" class="btn btn-sm btn-pedal-accent w-100">Host Login &amp; Fleet</a>
           </div>
@@ -1030,42 +1058,47 @@
   </div>
 
   <!-- Mobile Bottom App Bar -->
-  <div class="offcanvas offcanvas-end" tabindex="-1" id="publicMobileDrawer" aria-labelledby="publicMobileDrawerLabel">
-    <div class="offcanvas-header border-bottom">
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="publicMobileDrawer" aria-labelledby="publicMobileDrawerLabel" style="width: 300px;">
+    <div class="offcanvas-header border-bottom px-4 py-3">
       <div class="d-flex align-items-center gap-2">
         <img src="images/icons/brand-logo.png" alt="PedalPal" width="32" height="32">
-        <h5 class="offcanvas-title fw-bold mb-0" id="publicMobileDrawerLabel">Pedal<span style="color:#0d9488;">Pal</span></h5>
+        <h5 class="offcanvas-title fw-bold mb-0" id="publicMobileDrawerLabel">Pedal<span style="color:#c25534;">Pal</span></h5>
       </div>
       <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
-    <div class="offcanvas-body d-flex flex-column gap-1 p-3">
+    <div class="offcanvas-body d-flex flex-column p-4 gap-2">
+      <div class="text-uppercase text-muted fw-bold px-2 mb-1" style="font-size: 11px; letter-spacing: 0.6px;">Navigation</div>
       <a href="index.html" class="mobile-drawer-link active"><i class="bi bi-house-door-fill"></i> Home</a>
       <a href="pages/bikes.html" class="mobile-drawer-link"><i class="bi bi-bicycle"></i> Explore Bikes</a>
       <a href="pages/compare.html" class="mobile-drawer-link"><i class="bi bi-arrow-left-right"></i> Compare</a>
-      <a href="pages/wishlist.html" class="mobile-drawer-link"><i class="bi bi-heart"></i> Wishlist</a>
       <a href="#howItWorksSection" class="mobile-drawer-link" data-bs-dismiss="offcanvas"><i class="bi bi-info-circle"></i> How It Works</a>
       <a href="#faqSection" class="mobile-drawer-link" data-bs-dismiss="offcanvas"><i class="bi bi-question-circle"></i> FAQs</a>
+
+      <hr class="my-3">
+
+      <div class="d-flex align-items-center justify-content-between px-2 py-1 mb-2">
+        <span class="small fw-bold text-muted"><i class="bi bi-translate me-1"></i> Language</span>
+        <div class="btn-group btn-group-sm" role="group">
+          <button type="button" class="btn btn-outline-teal lang-btn" data-lang="en">English</button>
+          <button type="button" class="btn btn-outline-teal lang-btn" data-lang="mr">मराठी</button>
+        </div>
+      </div>
+
+      <div class="text-uppercase text-muted fw-bold px-2 mt-2 mb-2" style="font-size: 11px; letter-spacing: 0.6px;">Account</div>
+      <div class="row g-2">
+        <div class="col-6 d-grid">
+          <a href="pages/login.html" class="btn btn-pedal-accent rounded-pill fw-bold py-2" style="font-size: 14px;">
+            <i class="bi bi-box-arrow-in-right me-1"></i> Login
+          </a>
+        </div>
+        <div class="col-6 d-grid">
+          <a href="pages/register.html" class="btn btn-outline-teal rounded-pill fw-bold py-2" style="font-size: 14px;">
+            <i class="bi bi-person-plus me-1"></i> Register
+          </a>
+        </div>
+      </div>
     </div>
   </div>
-
-  <nav class="mobile-app-bar" aria-label="Mobile Navigation">
-    <a href="index.html" class="mobile-bar-item active">
-      <i class="bi bi-house-door-fill"></i>
-      <span>Home</span>
-    </a>
-    <a href="pages/bikes.html" class="mobile-bar-item">
-      <i class="bi bi-search"></i>
-      <span>Explore</span>
-    </a>
-    <a href="pages/my-bookings.html" class="mobile-bar-item">
-      <i class="bi bi-card-checklist"></i>
-      <span>My Trips</span>
-    </a>
-    <a href="pages/customer-dashboard.html" class="mobile-bar-item">
-      <i class="bi bi-person-circle"></i>
-      <span>Profile</span>
-    </a>
-  </nav>
 
   <!-- jQuery & Bootstrap Bundle -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"
@@ -1111,16 +1144,131 @@
       // Render 6 popular bikes on home page
       PedalPalBikes.renderGrid('#homeBikesGrid', { onlyApproved: true });
 
+      // Mobile Horizontal Auto-Sliding Carousel for Popular Bikes
+      let homeCarouselTimer = null;
+      let homeCarouselIdx = 0;
+
+      function initMobileHomeCarousel() {
+        const grid = document.getElementById('homeBikesGrid');
+        const $dots = $('#homeBikeCarouselDots').empty();
+        if (!grid) return;
+        const slides = grid.querySelectorAll(':scope > [class*="col-"]');
+        const total = slides.length;
+        homeCarouselIdx = 0;
+        grid.scrollTo({ left: 0, behavior: 'auto' });
+
+        if (total <= 1) {
+          $('#homeBikesCarouselControls').addClass('d-none');
+          return;
+        }
+        $('#homeBikesCarouselControls').removeClass('d-none');
+
+        for (let i = 0; i < total; i++) {
+          $dots.append(`<button type="button" class="home-carousel-dot ${i === 0 ? 'active' : ''}" data-idx="${i}" aria-label="Slide ${i + 1}"></button>`);
+        }
+
+        function goToSlide(idx) {
+          homeCarouselIdx = (idx + total) % total;
+          const slideW = grid.clientWidth;
+          grid.scrollTo({ left: homeCarouselIdx * slideW, behavior: 'smooth' });
+          $dots.find('.home-carousel-dot').removeClass('active').eq(homeCarouselIdx).addClass('active');
+        }
+
+        function startAutoSlide() {
+          if (homeCarouselTimer) clearInterval(homeCarouselTimer);
+          homeCarouselTimer = setInterval(function () {
+            if (window.innerWidth <= 767 && grid.clientWidth > 0) {
+              goToSlide(homeCarouselIdx + 1);
+            }
+          }, 5500);
+        }
+
+        $('#homeBikePrevBtn').off('click').on('click', function () {
+          goToSlide(homeCarouselIdx - 1);
+          startAutoSlide();
+        });
+        $('#homeBikeNextBtn').off('click').on('click', function () {
+          goToSlide(homeCarouselIdx + 1);
+          startAutoSlide();
+        });
+        $dots.off('click', '.home-carousel-dot').on('click', '.home-carousel-dot', function () {
+          goToSlide(Number($(this).data('idx')));
+          startAutoSlide();
+        });
+
+        let scrollDebounce = null;
+        $(grid).off('scroll').on('scroll', function () {
+          clearTimeout(scrollDebounce);
+          scrollDebounce = setTimeout(function () {
+            if (grid.clientWidth > 0) {
+              const idx = Math.round(grid.scrollLeft / grid.clientWidth);
+              if (idx !== homeCarouselIdx && idx >= 0 && idx < total) {
+                homeCarouselIdx = idx;
+                $dots.find('.home-carousel-dot').removeClass('active').eq(homeCarouselIdx).addClass('active');
+              }
+            }
+          }, 120);
+        });
+
+        startAutoSlide();
+      }
+
+      setTimeout(initMobileHomeCarousel, 300);
+
+      // Mobile Auto-Sliding Carousel for "How PedalPal Works" (3 Steps)
+      (function initStepsCarousel() {
+        const $cards = $('#howItWorksRow > .col-12.col-md-4');
+        const $dots = $('#stepsCarouselDots .home-carousel-dot');
+        if (!$cards.length) return;
+        let stepIdx = 0;
+        let stepTimer = null;
+
+        function goStep(idx) {
+          stepIdx = (idx + $cards.length) % $cards.length;
+          $cards.removeClass('mobile-step-active').eq(stepIdx).addClass('mobile-step-active');
+          $dots.removeClass('active').eq(stepIdx).addClass('active');
+        }
+
+        function startStepTimer() {
+          if (stepTimer) clearInterval(stepTimer);
+          stepTimer = setInterval(function () {
+            if (window.innerWidth <= 767) {
+              goStep(stepIdx + 1);
+            }
+          }, 4500);
+        }
+
+        goStep(0);
+        $('#stepsPrevBtn').off('click').on('click', function () { goStep(stepIdx - 1); startStepTimer(); });
+        $('#stepsNextBtn').off('click').on('click', function () { goStep(stepIdx + 1); startStepTimer(); });
+        $dots.off('click').on('click', function () { goStep(Number($(this).data('idx'))); startStepTimer(); });
+
+        startStepTimer();
+      })();
+
+      // Collapse first FAQ initially on mobile so all 4 questions fit cleanly
+      if (window.innerWidth <= 767) {
+        $('#faq1').removeClass('show');
+        $('#headingFaq1 .accordion-button').addClass('collapsed').attr('aria-expanded', 'false');
+      }
+
+      // Ensure mobile drawer links highlight on cursor move even under DevTools touch emulation
+      $('#publicMobileDrawer .mobile-drawer-link')
+        .on('mouseenter pointerenter', function () {
+          $(this).addClass('drawer-hover');
+        })
+        .on('mouseleave pointerleave', function () {
+          $(this).removeClass('drawer-hover');
+        });
+
       // Category filter buttons
-
-
-
       $('.home-filter-tab').on('click', function () {
         $('.home-filter-tab').removeClass('active btn-pedal-primary').addClass('btn-pedal-secondary');
         $(this).addClass('active btn-pedal-primary').removeClass('btn-pedal-secondary');
         const cat = $(this).data('category');
         const filters = cat === 'all' ? { onlyApproved: true } : { category: cat, onlyApproved: true };
         PedalPalBikes.renderGrid('#homeBikesGrid', filters);
+        setTimeout(initMobileHomeCarousel, 150);
       });
 
       const $backToTop = $('#backToTopBtn');

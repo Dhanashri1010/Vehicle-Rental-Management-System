@@ -103,24 +103,27 @@
             <i class="bi bi-person-plus me-1"></i> Register
           </a>
         </div>
+        <button type="button" class="mobile-nav-trigger d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#publicMobileDrawer" aria-controls="publicMobileDrawer" aria-label="Open menu">
+          <i class="bi bi-list"></i>
+        </button>
       </div>
     </div>
   </header>
 
   <!-- PAGE HEADER -->
-  <div class="py-4 page-header-wrap">
+  <div class="py-4 page-header-wrap compare-page-header">
     <div class="container-fluid px-3 px-md-4 px-xl-5 d-flex justify-content-between align-items-center flex-wrap gap-2">
       <div>
         <h2 class="fw-bold mb-1" data-i18n="compare_title">Compare Two-Wheelers</h2>
         <p class="text-muted mb-0" data-i18n="compare_subtitle">Inspect rental tariffs, mileage, security deposits and specs side-by-side across Pune.</p>
       </div>
-      <a href="bikes.html" class="btn btn-sm btn-pedal-outline">
+      <a href="bikes.html" class="btn btn-sm btn-pedal-outline compare-back-btn">
         <i class="bi bi-arrow-left me-1"></i> <span data-i18n="compare_back_btn">Back to Explore Bikes</span>
       </a>
     </div>
   </div>
 
-  <main class="py-4 py-md-5">
+  <main class="py-4 py-md-5 compare-catalog-main">
     <div class="container-fluid px-3 px-md-4 px-xl-5">
       <div id="compareMatrixContainer">
         <!-- Rendered by PedalPalComparison.renderComparisonMatrix() -->
@@ -129,20 +132,20 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="site-footer mt-auto py-3">
-    <div class="container-fluid px-3 px-md-4 px-xl-5 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2 small text-white-50">
+  <footer class="site-footer bikes-compact-footer mt-auto py-2 py-md-3">
+    <div class="container-fluid px-3 px-md-4 px-xl-5 d-flex flex-column flex-md-row align-items-center justify-content-between gap-1 gap-md-2 small text-white-50">
       <div class="d-flex align-items-center gap-2">
         <span class="fw-bold text-white">PedalPal</span>
         <span>&bull; Pune Two-Wheeler Rentals</span>
       </div>
-      <div class="d-flex flex-wrap gap-3">
+      <div class="d-flex flex-wrap justify-content-center gap-2 gap-md-3 bikes-footer-links">
         <a href="customer-dashboard.html" class="text-decoration-none text-white-50">Home</a>
         <a href="bikes.html" class="text-decoration-none text-white-50">Explore Bikes</a>
         <a href="compare.html" class="text-decoration-none text-white-50">Compare</a>
         <a href="wishlist.html" class="text-decoration-none text-white-50">Wishlist</a>
         <a href="my-bookings.html" class="text-decoration-none text-white-50">My Bookings</a>
       </div>
-      <div>&copy; 2026 PedalPal</div>
+      <div class="bikes-footer-copy">&copy; 2026 PedalPal</div>
     </div>
   </footer>
 
@@ -162,20 +165,47 @@
     </div>
   </div>
 
-  <div class="offcanvas offcanvas-end" tabindex="-1" id="publicMobileDrawer" aria-labelledby="publicMobileDrawerLabel">
-    <div class="offcanvas-header border-bottom">
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="publicMobileDrawer" aria-labelledby="publicMobileDrawerLabel" style="width: 300px;">
+    <div class="offcanvas-header border-bottom px-4 py-3">
       <div class="d-flex align-items-center gap-2">
         <img src="../images/icons/brand-logo.png" alt="PedalPal" width="32" height="32">
-        <h5 class="offcanvas-title fw-bold mb-0" id="publicMobileDrawerLabel">Pedal<span style="color:#0d9488;">Pal</span></h5>
+        <h5 class="offcanvas-title fw-bold mb-0" id="publicMobileDrawerLabel">Pedal<span style="color:#c25534;">Pal</span></h5>
       </div>
       <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
-    <div class="offcanvas-body d-flex flex-column gap-1 p-3">
+    <div class="offcanvas-body d-flex flex-column p-4 gap-2">
+      <div class="text-uppercase text-muted fw-bold px-2 mb-1" style="font-size: 11px; letter-spacing: 0.6px;">Navigation</div>
       <a href="../index.html" class="mobile-drawer-link"><i class="bi bi-house-door"></i> Home</a>
       <a href="bikes.html" class="mobile-drawer-link"><i class="bi bi-bicycle"></i> Explore Bikes</a>
       <a href="compare.html" class="mobile-drawer-link active"><i class="bi bi-arrow-left-right"></i> Compare</a>
-      <a href="wishlist.html" class="mobile-drawer-link"><i class="bi bi-heart"></i> Wishlist</a>
-      <a href="my-bookings.html" class="mobile-drawer-link"><i class="bi bi-card-checklist"></i> My Bookings</a>
+      <a href="../index.html#howItWorksSection" class="mobile-drawer-link"><i class="bi bi-info-circle"></i> How It Works</a>
+      <a href="../index.html#faqSection" class="mobile-drawer-link"><i class="bi bi-question-circle"></i> FAQs</a>
+
+      <hr class="my-3">
+
+      <div class="d-flex align-items-center justify-content-between px-2 py-1 mb-2">
+        <span class="small fw-bold text-muted"><i class="bi bi-translate me-1"></i> Language</span>
+        <div class="btn-group btn-group-sm" role="group">
+          <button type="button" class="btn btn-outline-teal lang-btn" data-lang="en">English</button>
+          <button type="button" class="btn btn-outline-teal lang-btn" data-lang="mr">मराठी</button>
+        </div>
+      </div>
+
+      <div id="mobileDrawerAuthSection">
+        <div class="text-uppercase text-muted fw-bold px-2 mt-2 mb-2" style="font-size: 11px; letter-spacing: 0.6px;">Account</div>
+        <div class="row g-2">
+          <div class="col-6 d-grid">
+            <a href="login.html" class="btn btn-pedal-accent rounded-pill fw-bold py-2" style="font-size: 14px;">
+              <i class="bi bi-box-arrow-in-right me-1"></i> Login
+            </a>
+          </div>
+          <div class="col-6 d-grid">
+            <a href="register.html" class="btn btn-outline-teal rounded-pill fw-bold py-2" style="font-size: 14px;">
+              <i class="bi bi-person-plus me-1"></i> Register
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
@@ -196,7 +226,43 @@
         await PedalPalStorage.init();
       }
       PedalPalComparison.renderComparisonMatrix('#compareMatrixContainer');
+
+      $('#publicMobileDrawer .mobile-drawer-link')
+        .on('mouseenter pointerenter', function () {
+          $(this).addClass('drawer-hover');
+        })
+        .on('mouseleave pointerleave', function () {
+          $(this).removeClass('drawer-hover');
+        });
+
+      try {
+        const curUser = JSON.parse(localStorage.getItem('pedalpal_current_user') || 'null');
+        if (curUser && curUser.role === 'customer') {
+          $('#mobileDrawerAuthSection').html(
+            '<div class="text-uppercase text-muted fw-bold px-2 mt-2 mb-2" style="font-size: 11px; letter-spacing: 0.6px;">Account</div>' +
+            '<a href="customer-dashboard.html" class="mobile-drawer-link"><i class="bi bi-person-circle"></i> Customer Dashboard</a>'
+          );
+        }
+      } catch (e) {}
+
+      // Back to Top floating button (Mobile & Desktop)
+      const $backToTop = $('#backToTopBtn');
+      $(window).on('scroll', function () {
+        if ($(this).scrollTop() > 260) {
+          $backToTop.addClass('visible');
+        } else {
+          $backToTop.removeClass('visible');
+        }
+      });
+      $backToTop.on('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
     });
   </script>
+
+  <!-- Back to Top Floating Button -->
+  <button type="button" id="backToTopBtn" class="home-back-to-top" aria-label="Back to top" title="Back to top">
+    <i class="bi bi-arrow-up"></i>
+  </button>
 </body>
 </html>

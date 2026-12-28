@@ -131,9 +131,82 @@ const Comparison = (function () {
         locCols += `<td class="text-center text-secondary small"><i class="bi bi-geo-alt text-terracotta me-1"></i>${bike.location}</td>`;
       });
 
+      let mobileBikeCards = '';
+      const mobileSpecRows = [
+        { label: 'Vehicle Class', values: [] },
+        { label: 'Transmission', values: [] },
+        { label: 'Mileage / Range', values: [] },
+        { label: 'Seating & Safety', values: [] },
+        { label: 'Rider Rating', values: [] },
+        { label: 'Pickup Area', values: [] }
+      ];
+
+      bikes.forEach(bike => {
+        const bikeImg = (bike.image && (bike.image.startsWith('http') || bike.image.startsWith('data:'))) ? bike.image : (imgPrefix + bike.image);
+        const fuelBadgeClass = bike.fuelType === 'Electric'
+          ? 'bg-success-subtle text-success border border-success-subtle'
+          : 'bg-warning-subtle text-warning-emphasis border border-warning-subtle';
+
+        mobileBikeCards += `
+          <div class="mobile-compare-bike-card">
+            <button type="button" class="btn btn-sm rounded-circle btn-remove-compare mobile-compare-remove" data-id="${bike.id}" title="Remove from comparison">
+              <i class="bi bi-x"></i>
+            </button>
+            <div class="mobile-compare-bike-thumb">
+              <img src="${bikeImg}" alt="${bike.name}">
+            </div>
+            <div class="mobile-compare-bike-info">
+              <div class="fw-bold text-dark mobile-compare-bike-title" title="${bike.name}">${bike.name}</div>
+              <div class="text-muted mobile-compare-bike-sub">${bike.brand} ${bike.model}</div>
+              <div class="d-flex align-items-center flex-wrap gap-2 mt-1 mb-2">
+                <span class="fw-bold text-terracotta mobile-compare-price">₹${bike.pricePerDay}<small class="text-muted fw-normal">/day</small></span>
+                <span class="badge bg-success-subtle text-success mobile-compare-dep">₹${bike.securityDeposit || 500} dep.</span>
+              </div>
+              <a href="${prefix}booking.html?id=${bike.id}" class="btn btn-sm btn-pedal-accent fw-bold px-3 py-1 rounded-pill ${!bike.isAvailable ? 'disabled' : ''}">
+                <i class="bi bi-calendar-check me-1"></i> Book Now
+              </a>
+            </div>
+          </div>
+        `;
+
+        mobileSpecRows[0].values.push({
+          name: bike.name,
+          html: `<span class="badge bg-light text-secondary border">${bike.category}</span><span class="badge ${fuelBadgeClass}">${bike.fuelType}</span>`
+        });
+        mobileSpecRows[1].values.push({ name: bike.name, html: `<span class="fw-semibold text-dark">${bike.transmission}</span>` });
+        mobileSpecRows[2].values.push({ name: bike.name, html: `<span class="fw-bold text-dark">${bike.mileageOrRange}</span>` });
+        mobileSpecRows[3].values.push({
+          name: bike.name,
+          html: `<span class="text-dark">${bike.seatingCapacity} Persons</span><span class="badge bg-light text-muted border mt-1">Helmet Free</span>`
+        });
+        mobileSpecRows[4].values.push({
+          name: bike.name,
+          html: `<span class="text-warning fw-bold">★ ${bike.rating}</span> <span class="text-muted">(${bike.reviewCount || 40})</span>`
+        });
+        mobileSpecRows[5].values.push({
+          name: bike.name,
+          html: `<span class="text-secondary"><i class="bi bi-geo-alt text-terracotta me-1"></i>${bike.location}</span>`
+        });
+      });
+
+      const mobileSpecsHtml = mobileSpecRows.map(row => `
+        <div class="mobile-compare-spec-card">
+          <div class="mobile-compare-spec-head">${row.label}</div>
+          <div class="mobile-compare-spec-grid cols-${bikes.length}">
+            ${row.values.map(v => `
+              <div class="mobile-compare-spec-cell">
+                <div class="mobile-compare-cell-bike text-truncate" title="${v.name}">${v.name}</div>
+                <div class="mobile-compare-cell-val">${v.html}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
       const tableHtml = `
         <div style="${maxWrapWidth} margin: 0 auto;">
-          <div class="table-responsive bg-white rounded-4 border p-2 p-md-3 mb-3 compare-table-wrap">
+          <!-- Desktop / Tablet Side-by-Side Table -->
+          <div class="d-none d-md-block table-responsive bg-white rounded-4 border p-2 p-md-3 mb-3 compare-table-wrap">
             <table class="table table-bordered align-middle compare-matrix-table mb-0">
               <thead>
                 <tr>
@@ -174,7 +247,17 @@ const Comparison = (function () {
             </table>
           </div>
 
-          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 px-1">
+          <!-- Mobile Spec-by-Spec Compare View -->
+          <div class="d-md-none mobile-compare-view mb-3">
+            <div class="mobile-compare-bikes mb-3">
+              ${mobileBikeCards}
+            </div>
+            <div class="mobile-compare-specs">
+              ${mobileSpecsHtml}
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 px-1 mobile-compare-actions">
             <button type="button" class="btn btn-sm btn-outline-danger" id="btnClearCompare">
               <i class="bi bi-trash me-1"></i> Clear Comparison List
             </button>

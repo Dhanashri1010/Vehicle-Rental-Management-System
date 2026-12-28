@@ -16,16 +16,26 @@
 
   <!-- TOP UTILITY BAR (NO FULL HEADER - ONLY HOME & LANG CONTROLS) -->
   <div class="auth-top-bar">
-    <div class="container d-flex justify-content-end align-items-center gap-2">
-      <div class="lang-select-wrapper">
-        <select class="form-select form-select-sm lang-select-dropdown" id="langSelectDropdown" aria-label="Select Language">
-          <option value="en" selected>English</option>
-          <option value="mr">मराठी</option>
-        </select>
-      </div>
-      <a href="../index.html" class="btn btn-sm btn-pedal-outline">
-        <i class="bi bi-house-door me-1"></i> Home
+    <div class="container d-flex justify-content-between justify-content-lg-end align-items-center gap-2">
+      <a href="../index.html" class="brand-wrapper d-lg-none text-decoration-none">
+        <div class="brand-logo-circle" style="width: 32px; height: 32px;">
+          <img src="../images/icons/brand-logo.png" alt="PedalPal Logo" width="24" height="24">
+        </div>
+        <div class="brand-name" style="font-size: 18px;">
+          <span class="brand-pedal">Pedal</span><span class="brand-pal">Pal</span>
+        </div>
       </a>
+      <div class="d-flex align-items-center gap-2">
+        <div class="lang-select-wrapper">
+          <select class="form-select form-select-sm lang-select-dropdown" id="langSelectDropdown" aria-label="Select Language">
+            <option value="en" selected>English</option>
+            <option value="mr">मराठी</option>
+          </select>
+        </div>
+        <a href="../index.html" class="btn btn-sm btn-pedal-outline">
+          <i class="bi bi-house-door me-1"></i> Home
+        </a>
+      </div>
     </div>
   </div>
 

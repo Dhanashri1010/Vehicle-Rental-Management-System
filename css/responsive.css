@@ -1,71 +1,1151 @@
 /* =====================================================================
    PedalPal Responsive Stylesheet (css/responsive.css)
-   Mobile navigation, responsive table cards, offcanvas menus
+   Website-first Mobile (<576px) & Tablet (576px-991px) Responsiveness
+   Laptop/Desktop (>= 992px) remains untouched
    ===================================================================== */
 
-/* Mobile Bottom Navigation Bar */
+/* Hide legacy native-style bottom app bar globally */
 .mobile-app-bar {
-  display: none;
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
+  display: none !important;
+}
+
+/* Mobile & Tablet Hamburger Trigger */
+.mobile-nav-trigger {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color, #e2e8f0);
   background: #ffffff;
-  border-top: 1px solid var(--border-color);
-  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
-  z-index: 1045;
-  padding: 6px 0;
-}
-
-.mobile-bar-item {
-  flex: 1;
-  text-align: center;
-  color: var(--slate-medium);
-  text-decoration: none;
-  display: flex;
-  flex-direction: column;
+  color: #1e293b;
+  display: inline-flex;
   align-items: center;
-  gap: 2px;
-  font-size: 12px;
-  font-weight: 700;
+  justify-content: center;
+  font-size: 20px;
+  padding: 0;
+  flex-shrink: 0;
 }
 
-.mobile-bar-item i {
-  font-size: 21.6px;
+.mobile-drawer-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  color: #1e293b;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
 }
 
-.mobile-bar-item.active,
-.mobile-bar-item:hover {
-  color: var(--primary-teal);
+.mobile-drawer-link:hover,
+.mobile-drawer-link.active {
+  background-color: #f0fdfa;
+  color: #0d9488;
+}
+
+body.home-page .mobile-drawer-link:hover,
+body.home-page .mobile-drawer-link:focus,
+body.home-page .mobile-drawer-link:active,
+body.home-page .mobile-drawer-link.drawer-hover,
+body.home-page .mobile-drawer-link.active {
+  background-color: rgba(194, 85, 52, 0.12) !important;
+  color: #c25534 !important;
 }
 
 /* Tablet & Mobile Breakpoints */
-@media (max-width: 991px) {
+@media (max-width: 991.98px) {
+  html,
+  body {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
   .desktop-nav-links {
+    display: none !important;
+  }
+
+  /* Section 1: Single-row compact website header */
+  .site-header .container-fluid,
+  .site-header .container {
+    flex-wrap: nowrap !important;
+    padding: 10px 12px !important;
+    gap: 6px !important;
+  }
+
+  .site-header .brand-wrapper {
+    gap: 6px !important;
+    flex-shrink: 0;
+  }
+
+  .site-header .brand-logo-circle {
+    width: 34px !important;
+    height: 34px !important;
+  }
+
+  .site-header .brand-logo-circle img {
+    width: 26px !important;
+    height: 26px !important;
+  }
+
+  .site-header .brand-name {
+    font-size: 18px !important;
+  }
+
+  .site-header .lang-select-dropdown {
+    font-size: 12px !important;
+    padding: 4px 22px 4px 8px !important;
+    max-width: 84px;
+  }
+
+  .site-header #loginDropdownBtn,
+  .site-header a[href*="register.html"] {
+    padding: 5px 10px !important;
+    font-size: 12.5px !important;
+    white-space: nowrap;
+  }
+
+  .mobile-nav-trigger {
+    width: 36px;
+    height: 36px;
+    font-size: 19px;
+  }
+
+  .nav-login-menu-panel {
+    min-width: 260px !important;
+    max-width: calc(100vw - 24px) !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .site-header .lang-select-wrapper,
+  .site-header #navAuthArea {
     display: none !important;
   }
 }
 
-@media (max-width: 768px) {
-  body {
-    padding-bottom: 72px; /* Prevent bottom bar clipping */
+@media (max-width: 767.98px) {
+  /* Section 2: Hero Banner, Showcase Bike Card & Search Card */
+  .hero-section-wrap {
+    padding: 24px 0 32px !important;
   }
 
-  .mobile-app-bar {
-    display: flex;
+  .hero-section-wrap .mb-5 {
+    margin-bottom: 24px !important;
+  }
+
+  .hero-trust-badge {
+    font-size: 11.5px !important;
+    padding: 6px 12px !important;
+    line-height: 1.35 !important;
+    margin-bottom: 14px !important;
+  }
+
+  .hero-section-wrap h1.display-5 {
+    font-size: 28px !important;
+    line-height: 1.18 !important;
+  }
+
+  .hero-section-wrap p.lead {
+    font-size: 15px !important;
+    line-height: 1.55 !important;
+  }
+
+  .hero-section-wrap .btn-lg {
+    padding: 9px 18px !important;
+    font-size: 14px !important;
+  }
+
+  .hero-showcase-card {
+    height: 290px !important;
+    min-height: 290px !important;
+    border-radius: 18px !important;
+  }
+
+  .hero-showcase-top {
+    padding: 12px !important;
+    gap: 6px !important;
+  }
+
+  .badge-live-pulse,
+  .badge-rating-glass {
+    font-size: 10.5px !important;
+    padding: 5px 10px !important;
+    white-space: nowrap !important;
+  }
+
+  .hero-showcase-bottom {
+    padding: 14px !important;
+  }
+
+  .hero-showcase-title {
+    font-size: 20px !important;
+    margin-bottom: 6px !important;
+  }
+
+  .hero-meta-pill {
+    font-size: 11px !important;
+    padding: 4px 8px !important;
+  }
+
+  .hero-price-amount {
+    font-size: 20px !important;
+  }
+
+  .hero-deposit-badge {
+    font-size: 11px !important;
+    padding: 4px 9px !important;
   }
 
   .hero-search-container {
-    padding: 18px;
+    padding: 14px !important;
+    border-radius: 18px !important;
+  }
+
+  .hero-search-container .row.g-3 {
+    --bs-gutter-x: 10px;
+    --bs-gutter-y: 10px;
+  }
+
+  .hero-search-container .search-field-unit {
+    padding: 10px 12px !important;
+    border-radius: 12px !important;
+  }
+
+  .hero-search-container .search-field-label {
+    font-size: 10.5px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hero-search-container .search-field-input,
+  .hero-search-container .search-field-val {
+    font-size: 13px !important;
+  }
+
+  .hero-search-container .mt-4 {
+    margin-top: 12px !important;
+  }
+
+  .hero-search-container .btn-lg {
+    width: 100% !important;
+    padding: 11px 18px !important;
+    font-size: 15px !important;
+  }
+
+  /* Section 3: Explore By Category */
+  .category-section-wrap {
+    padding: 32px 0 !important;
+  }
+
+  .category-section-wrap .row.g-4 {
+    --bs-gutter-x: 12px;
+    --bs-gutter-y: 12px;
+  }
+
+  .category-section-wrap .pedal-card {
+    padding: 16px 10px !important;
+    border-radius: 16px !important;
+  }
+
+  .category-section-wrap .category-emblem-box {
+    width: 44px !important;
+    height: 44px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .category-section-wrap h5 {
+    font-size: 15px !important;
+  }
+
+  .category-section-wrap small {
+    font-size: 11.5px !important;
+    line-height: 1.35;
+    display: block;
+  }
+
+  /* Section 4: Popular Bikes Ready for Rent (Horizontal 1-Card Carousel) */
+  #popularBikesSection {
+    padding: 34px 0 !important;
+  }
+
+  .home-filter-bar {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+
+  .home-filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .home-filter-tab {
+    white-space: nowrap !important;
+    flex-shrink: 0;
+  }
+
+  #homeBikesGrid {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  #homeBikesGrid::-webkit-scrollbar {
+    display: none;
+  }
+
+  #homeBikesGrid > [class*="col-"] {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    scroll-snap-align: start;
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+  }
+
+  .home-carousel-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    border: none;
+    padding: 0;
+    transition: all 0.2s ease;
+  }
+
+  .home-carousel-dot.active {
+    width: 22px;
+    background: #c25534;
+  }
+
+  /* Section 5: How PedalPal Works (Warm Matching Background + Reliable 1-Card Switcher) */
+  #howItWorksSection {
+    padding: 34px 0 !important;
+    background-color: transparent !important;
+    border-top: 1px solid rgba(194, 85, 52, 0.12) !important;
+    border-bottom: 1px solid rgba(194, 85, 52, 0.12) !important;
+  }
+
+  #howItWorksSection .mb-5 {
+    margin-bottom: 18px !important;
+  }
+
+  #howItWorksSection h2 {
+    font-size: 24px !important;
+  }
+
+  #howItWorksSection .fs-5 {
+    font-size: 14px !important;
+  }
+
+  #howItWorksRow > .col-12.col-md-4 {
+    display: none !important;
+  }
+
+  #howItWorksRow > .col-12.col-md-4.mobile-step-active {
+    display: block !important;
+    animation: fadeStepIn 0.25s ease;
+  }
+
+  @keyframes fadeStepIn {
+    from { opacity: 0; transform: translateX(8px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  #howItWorksSection .pedal-card {
+    display: flex !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+    gap: 14px !important;
+    padding: 16px 14px !important;
+    border-radius: 16px !important;
+  }
+
+  #howItWorksSection .step-emblem-box {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    margin: 0 !important;
+    flex-shrink: 0;
+  }
+
+  #howItWorksSection .step-emblem-box i {
+    font-size: 20px !important;
+  }
+
+  #howItWorksSection h4 {
+    font-size: 16px !important;
+    margin-bottom: 4px !important;
+  }
+
+  #howItWorksSection p {
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+  }
+
+  /* Section 6: Why Pune Rides with PedalPal (Compact 2x2 Heading-Only Grid) */
+  #whyUsSection {
+    padding: 34px 0 !important;
+  }
+
+  #whyUsSection .mb-5 {
+    margin-bottom: 18px !important;
+  }
+
+  #whyUsSection h2 {
+    font-size: 24px !important;
+  }
+
+  #whyUsSection .fs-5 {
+    font-size: 14px !important;
+  }
+
+  #whyUsSection .row.g-4 {
+    --bs-gutter-x: 12px;
+    --bs-gutter-y: 12px;
+  }
+
+  #whyUsSection .pedal-card {
+    padding: 18px 10px !important;
+    border-radius: 16px !important;
+  }
+
+  #whyUsSection .empty-state-icon {
+    width: 44px !important;
+    height: 44px !important;
+    font-size: 20px !important;
+    margin-bottom: 10px !important;
+  }
+
+  #whyUsSection h5 {
+    font-size: 14px !important;
+    margin-bottom: 0 !important;
+    line-height: 1.3;
+  }
+
+  #whyUsSection .pedal-card p {
+    display: none !important;
+  }
+
+  /* Section 7: What Pune Riders Say (Horizontal Swipeable Cards) */
+  .testimonials-section-wrap {
+    padding: 34px 0 !important;
+  }
+
+  .testimonials-section-wrap .mb-5 {
+    margin-bottom: 18px !important;
+  }
+
+  .testimonials-section-wrap h2 {
+    font-size: 24px !important;
+  }
+
+  .testimonials-section-wrap .fs-5 {
+    font-size: 13.5px !important;
+  }
+
+  .testimonials-section-wrap .row.g-4 {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    --bs-gutter-x: 12px;
+    padding-bottom: 6px;
+  }
+
+  .testimonials-section-wrap .row.g-4::-webkit-scrollbar {
+    display: none;
+  }
+
+  .testimonials-section-wrap .row.g-4 > .col-12.col-md-4 {
+    flex: 0 0 86% !important;
+    max-width: 86% !important;
+    scroll-snap-align: start;
+  }
+
+  .testimonial-card-modern {
+    padding: 18px 16px !important;
+    border-radius: 18px !important;
+  }
+
+  .testimonial-card-modern p,
+  .testimonial-card-modern .testimonial-quote {
+    font-size: 13.5px !important;
+    line-height: 1.5 !important;
+  }
+
+  /* Section 8: FAQs (Compact Accordion & Support Callout) */
+  #faqSection {
+    padding: 30px 0 !important;
+  }
+
+  #faqSection .mb-5 {
+    margin-bottom: 18px !important;
+  }
+
+  #faqSection h2 {
+    font-size: 24px !important;
+  }
+
+  .faq-accordion-card {
+    margin-bottom: 8px !important;
+    border-radius: 14px !important;
+  }
+
+  .faq-btn {
+    padding: 12px 14px !important;
+    font-size: 14px !important;
+    gap: 10px !important;
+    line-height: 1.35 !important;
+  }
+
+  .faq-icon-bubble {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    font-size: 14px !important;
+  }
+
+  .faq-body-text {
+    padding: 0 14px 14px !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+  }
+
+  .faq-callout-box {
+    padding: 16px 14px !important;
+    margin-top: 16px !important;
+    gap: 10px !important;
+    border-radius: 16px !important;
+  }
+
+  .faq-callout-box .btn-pedal-accent {
+    padding: 9px 18px !important;
+    font-size: 14px !important;
+  }
+
+  /* Section 9: Global Footer (Compact Mobile Layout) */
+  .site-footer {
+    padding: 30px 0 22px !important;
+  }
+
+  .site-footer .row.g-4 {
+    --bs-gutter-y: 18px;
+  }
+
+  .site-footer p.text-light {
+    font-size: 13.5px !important;
+    margin-bottom: 8px !important;
+  }
+
+  .footer-links-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px 12px;
+  }
+
+  .footer-links-grid .footer-link {
+    margin-bottom: 0 !important;
+    font-size: 13.5px !important;
+  }
+
+  .footer-partner-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px !important;
+  }
+
+  .footer-partner-card small {
+    margin-bottom: 0 !important;
+    line-height: 1.35;
+  }
+
+  .footer-partner-card .btn-pedal-accent {
+    width: auto !important;
+    white-space: nowrap;
+    padding: 7px 14px !important;
+    font-size: 13px !important;
+    flex-shrink: 0;
+  }
+
+  .site-footer .footer-bottom {
+    padding-right: 48px;
+    text-align: left !important;
+    font-size: 12px !important;
+    margin-top: 18px !important;
+    padding-top: 14px !important;
   }
 
   .horizontal-filter-card {
-    padding: 18px 14px;
+    padding: 16px 14px;
+    margin-bottom: 18px;
   }
 
   .filter-header-bar {
     flex-wrap: wrap;
     gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+  }
+
+  .filter-header-bar small.text-muted {
+    display: none;
+  }
+
+  /* Explore Bikes Page: Section 1 & 2 Mobile Layout */
+  .page-header-wrap {
+    padding: 14px 0 12px !important;
+  }
+
+  .page-header-wrap h2 {
+    font-size: 22px !important;
+    margin-bottom: 2px !important;
+  }
+
+  .page-header-wrap #bikeResultsCount {
+    font-size: 13px !important;
+  }
+
+  .bikes-sort-bar {
+    width: 100%;
+    justify-content: space-between;
+    margin-top: 6px;
+  }
+
+  .mobile-filter-toggle-btn {
+    border: 1.5px solid #c25534 !important;
+    color: #c25534 !important;
+    background: #fff !important;
+    padding: 6px 14px !important;
+    font-size: 13px !important;
+    white-space: nowrap;
+  }
+
+  .mobile-filter-toggle-btn[aria-expanded="true"] {
+    background: #c25534 !important;
+    color: #fff !important;
+  }
+
+  .mobile-filter-badge {
+    background: #c25534;
+    color: #fff;
+    font-size: 11px;
+  }
+
+  .mobile-filter-toggle-btn[aria-expanded="true"] .mobile-filter-badge {
+    background: #fff;
+    color: #c25534;
+  }
+
+  body.customer-portal-view .mobile-filter-toggle-btn {
+    border-color: #0d9488 !important;
+    color: #0d9488 !important;
+  }
+
+  body.customer-portal-view .mobile-filter-toggle-btn[aria-expanded="true"] {
+    background: #0d9488 !important;
+    color: #fff !important;
+  }
+
+  body.customer-portal-view .mobile-filter-badge {
+    background: #0d9488;
+  }
+
+  body.customer-portal-view .mobile-filter-toggle-btn[aria-expanded="true"] .mobile-filter-badge {
+    background: #fff;
+    color: #0d9488;
+  }
+
+  .bikes-sort-bar .bikes-sort-trigger {
+    min-width: 145px !important;
+    max-width: 170px;
+    height: 34px !important;
+    font-size: 12.5px !important;
+    padding: 0 12px !important;
+  }
+
+  .bikes-catalog-main {
+    padding-top: 14px !important;
+    padding-bottom: 28px !important;
+  }
+
+  .horizontal-filter-card .btn-filter-pill {
+    padding: 6px 12px !important;
+    font-size: 12.5px !important;
+  }
+
+  .mobile-apply-close-filters-btn {
+    background-color: #c25534 !important;
+    border-color: #c25534 !important;
+    color: #ffffff !important;
+    font-size: 13.5px !important;
+  }
+
+  body.customer-portal-view .mobile-apply-close-filters-btn {
+    background-color: #0d9488 !important;
+    border-color: #0d9488 !important;
+    color: #ffffff !important;
+  }
+
+  /* Explore Bikes Page: Section 3 Option A — Compact Vertical Bike Cards */
+  #bikesCatalogGrid > div {
+    margin-bottom: 14px !important;
+  }
+
+  #bikesCatalogGrid .bike-card {
+    border-radius: 16px !important;
+  }
+
+  #bikesCatalogGrid .bike-card-img-wrap {
+    height: 158px !important;
+  }
+
+  #bikesCatalogGrid .bike-card-badge-top-left {
+    top: 8px !important;
+    left: 8px !important;
+  }
+
+  #bikesCatalogGrid .bike-card-badge-bottom-left {
+    bottom: 8px !important;
+    left: 8px !important;
+  }
+
+  #bikesCatalogGrid .badge-catalog-pill,
+  #bikesCatalogGrid .badge-vehicle-pill,
+  #bikesCatalogGrid .bike-card-img-wrap .badge {
+    font-size: 10.5px !important;
+    padding: 3px 8px !important;
+  }
+
+  #bikesCatalogGrid .bike-card-wishlist-btn {
+    width: 30px !important;
+    height: 30px !important;
+    font-size: 13px !important;
+  }
+
+  #bikesCatalogGrid .bike-carousel-prev,
+  #bikesCatalogGrid .bike-carousel-next {
+    width: 26px !important;
+    height: 26px !important;
+    font-size: 12px !important;
+  }
+
+  #bikesCatalogGrid .bike-card-body {
+    padding: 10px 12px 12px !important;
+  }
+
+  #bikesCatalogGrid .bike-card-body > .mb-3 {
+    margin-bottom: 8px !important;
+  }
+
+  #bikesCatalogGrid .bike-card-title {
+    font-size: 16px !important;
+    margin-bottom: 4px !important;
+  }
+
+  #bikesCatalogGrid .price-val {
+    font-size: 17.5px !important;
+  }
+
+  #bikesCatalogGrid .bike-card-body .mt-auto.pt-2.border-top {
+    padding-top: 8px !important;
+  }
+
+  #bikesCatalogGrid .bike-card-body .d-flex.gap-2 > a.btn {
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+    font-size: 12.5px !important;
+  }
+
+  #bikesCatalogGrid .btn-add-compare {
+    margin-top: 6px !important;
+    padding: 4px 8px !important;
+    font-size: 12px !important;
+  }
+
+  /* Explore Bikes Page: Section 4 — Minimal Compact Footer */
+  .site-footer.bikes-compact-footer {
+    padding: 12px 0 10px !important;
+    margin-top: 8px !important;
+    font-size: 11.5px !important;
+  }
+
+  .site-footer.bikes-compact-footer .bikes-footer-links {
+    gap: 6px 12px !important;
+  }
+
+  .site-footer.bikes-compact-footer .bikes-footer-copy {
+    font-size: 11px !important;
+    opacity: 0.75;
+  }
+
+  .home-back-to-top {
+    right: 14px !important;
+    bottom: 16px !important;
+    width: 40px !important;
+    height: 40px !important;
+    font-size: 18px !important;
+  }
+
+  /* Compare Page: Section 1 — Compact Header */
+  .compare-page-header p.text-muted {
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+  }
+
+  .compare-back-btn {
+    font-size: 12.5px !important;
+    padding: 5px 12px !important;
+  }
+
+  /* Compare Page: Section 2 — Mobile Spec-by-Spec View */
+  .mobile-compare-bikes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .mobile-compare-bike-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #ffffff;
+    border: 1px solid #ede3d7;
+    border-radius: 16px;
+    padding: 10px 12px;
+    box-shadow: 0 2px 10px rgba(35, 27, 24, 0.04);
+  }
+
+  body.customer-portal-view .mobile-compare-bike-card {
+    border-color: #e2e8f0;
+  }
+
+  .mobile-compare-remove {
+    position: absolute !important;
+    top: 8px !important;
+    right: 8px !important;
+    width: 26px !important;
+    height: 26px !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #fee2e2 !important;
+    background: #ffffff !important;
+    color: #ef4444 !important;
+    z-index: 2;
+  }
+
+  .mobile-compare-bike-thumb {
+    width: 96px;
+    height: 78px;
+    flex-shrink: 0;
+    background: #fbf8f4;
+    border: 1px solid #ede3d7;
+    border-radius: 12px;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  body.customer-portal-view .mobile-compare-bike-thumb {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+  }
+
+  .mobile-compare-bike-thumb img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+
+  .mobile-compare-bike-info {
+    flex: 1;
+    min-width: 0;
+    padding-right: 22px;
+  }
+
+  .mobile-compare-bike-title {
+    font-size: 14.5px;
+    line-height: 1.25;
+  }
+
+  .mobile-compare-bike-sub {
+    font-size: 12px;
+  }
+
+  .mobile-compare-price {
+    font-size: 16px;
+  }
+
+  .mobile-compare-dep {
+    font-size: 11px !important;
+  }
+
+  .mobile-compare-specs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .mobile-compare-spec-card {
+    background: #ffffff;
+    border: 1px solid #ede3d7;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  body.customer-portal-view .mobile-compare-spec-card {
+    border-color: #e2e8f0;
+  }
+
+  .mobile-compare-spec-head {
+    background: #faf6f1;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 7px 12px;
+    border-bottom: 1px solid #ede3d7;
+  }
+
+  body.customer-portal-view .mobile-compare-spec-head {
+    background: #f8fafc;
+    border-bottom-color: #e2e8f0;
+  }
+
+  .mobile-compare-spec-grid {
+    display: grid;
+  }
+
+  .mobile-compare-spec-grid.cols-1 {
+    grid-template-columns: 1fr;
+  }
+
+  .mobile-compare-spec-grid.cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mobile-compare-spec-grid.cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mobile-compare-spec-cell {
+    padding: 9px 10px;
+    text-align: center;
+    border-right: 1px solid #f1eae0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  body.customer-portal-view .mobile-compare-spec-cell {
+    border-right-color: #e2e8f0;
+  }
+
+  .mobile-compare-spec-cell:last-child {
+    border-right: none;
+  }
+
+  .mobile-compare-cell-bike {
+    width: 100%;
+    font-size: 11px;
+    font-weight: 600;
+    color: #94a3b8;
+  }
+
+  .mobile-compare-cell-val {
+    font-size: 12.5px;
+    line-height: 1.35;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .mobile-compare-cell-val .badge {
+    font-size: 10.5px;
+    white-space: normal;
+  }
+
+  .compare-catalog-main {
+    padding-top: 14px !important;
+    padding-bottom: 20px !important;
+  }
+
+  .mobile-compare-actions {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px !important;
+    padding: 0 !important;
+  }
+
+  .mobile-compare-actions > .btn {
+    border-radius: 999px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    padding: 8px 10px !important;
+    white-space: nowrap;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Auth Pages (Login & Register): Sections 1, 2, 3 Mobile Polish */
+  body.home-page.auth-page .auth-top-bar {
+    padding: 12px 12px 8px 12px !important;
+  }
+
+  body.home-page.auth-page .auth-top-bar > .container {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    max-width: 100% !important;
+    justify-content: space-between !important;
+  }
+
+  body.home-page.auth-page .auth-top-bar .brand-logo-circle {
+    width: 30px !important;
+    height: 30px !important;
+  }
+
+  body.home-page.auth-page .auth-top-bar .brand-name {
+    font-size: 16.5px !important;
+  }
+
+  body.home-page.auth-page .auth-top-bar .lang-select-dropdown {
+    min-width: 0 !important;
+    width: auto !important;
+    max-width: 105px !important;
+    font-size: 12px !important;
+    padding: 4px 26px 4px 10px !important;
+  }
+
+  body.home-page.auth-page .auth-top-bar .btn-pedal-outline {
+    font-size: 12px !important;
+    padding: 4px 10px !important;
+  }
+
+  body.home-page.auth-page .auth-main-wrap {
+    padding: 20px 6px 18px !important;
+  }
+
+  body.home-page.auth-page .auth-main-wrap > .container {
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+    max-width: 100% !important;
+  }
+
+  body.home-page.auth-page .auth-main-wrap > .container > .row {
+    --bs-gutter-x: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  body.home-page.auth-page .auth-main-wrap > .container > .row > .col-12 {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  body.home-page.auth-page .login-card-wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  body.home-page.auth-page .auth-card {
+    padding: 18px 14px 16px !important;
+    border-radius: 16px !important;
+  }
+
+  body.home-page.auth-page .auth-role-tabs {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    width: 100% !important;
+    gap: 4px !important;
+    padding: 4px !important;
+  }
+
+  body.home-page.auth-page .auth-role-tab {
+    flex: unset !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    font-size: 12px !important;
+    padding: 8px 4px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  body.home-page.auth-page .site-footer {
+    padding: 8px 10px !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Register Page Mobile Polish */
+  body.home-page.auth-page .register-card-wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  body.home-page.auth-page .register-card {
+    padding: 16px 14px 14px !important;
+  }
+
+  body.home-page.auth-page .register-role-row .role-option-label {
+    padding: 10px 8px !important;
+    border-radius: 12px !important;
+    text-align: center !important;
+  }
+
+  body.home-page.auth-page .register-role-row .role-option-label .d-flex {
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+  }
+
+  body.home-page.auth-page .register-role-row .role-option-icon {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    max-width: 30px !important;
+    min-height: 30px !important;
+    max-height: 30px !important;
+    font-size: 14px !important;
+    border-radius: 8px !important;
+  }
+
+  body.home-page.auth-page .register-role-row strong {
+    font-size: 12px !important;
+    line-height: 1.25 !important;
+  }
+
+  body.home-page.auth-page .register-role-row small {
+    display: none !important;
+  }
+
+  body.home-page.auth-page .register-card .row.g-2 {
+    --bs-gutter-y: 0.45rem;
   }
 
   .portal-sidebar {
