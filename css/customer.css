@@ -18,11 +18,14 @@ body {
   background: #ffffff;
   border: 1px solid rgba(226, 232, 240, 0.9);
   border-radius: var(--radius-lg);
-  padding: 20px;
+  padding: 24px 20px;
   box-shadow: var(--shadow-sm);
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 16px;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
   transition: border-color 0.2s ease;
 }
 
@@ -32,27 +35,29 @@ body {
 }
 
 .stat-icon-wrapper {
-  width: 50px;
-  height: 50px;
+  width: 48px;
+  height: 48px;
   border-radius: var(--radius-md);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 24px;
+  font-size: 22px;
 }
 
 .stat-val {
-  font-size: 28.8px;
+  font-size: 32px;
   font-weight: 900;
   color: var(--dark-navy);
-  line-height: 1;
+  line-height: 1.05;
 }
 
 .stat-label {
-  font-size: 13.6px;
+  font-size: 12.5px;
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
   color: var(--slate-medium);
-  margin-top: 4px;
+  margin-top: 6px;
 }
 
 /* CUSTOMER BOOKING CARD (STATIONARY, CLEAN WARM UI) */

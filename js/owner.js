@@ -240,17 +240,15 @@ const Owner = (function () {
         if (bikes.length === 0) {
           $tbody.html(`
             <tr>
-              <td colspan="7" class="text-center py-5">
-                <div class="mb-3">
-                  <div class="d-inline-flex align-items-center justify-content-center rounded-circle" style="width: 60px; height: 60px; background: #fffbeb; color: #d97706;">
-                    <i class="bi bi-bicycle fs-2"></i>
-                  </div>
+              <td colspan="7" class="text-center p-4 border-0">
+                <div class="owner-empty-state-card w-100 py-5 px-4 rounded-4">
+                  <img src="../images/empty-bookings.svg" alt="No two-wheelers" width="175" height="135" class="mb-3">
+                  <h5 class="fw-bold mb-1 text-dark">No Two-Wheelers Found</h5>
+                  <p class="text-muted small mb-3">Adjust your search filter or list a new two-wheeler to begin earning in Pune.</p>
+                  <a href="add-bike.html" class="btn btn-host-accent px-4 py-2">
+                    <i class="bi bi-plus-lg me-1"></i> List New Bike
+                  </a>
                 </div>
-                <h5 class="fw-bold mb-1 text-dark">No Two-Wheelers Found</h5>
-                <p class="text-muted small mb-3">Adjust your search filter or list a new two-wheeler to begin earning in Pune.</p>
-                <a href="add-bike.html" class="btn btn-host-accent px-4 py-2">
-                  <i class="bi bi-plus-lg me-1"></i> List New Bike
-                </a>
               </td>
             </tr>
           `);
@@ -1168,14 +1166,12 @@ const Owner = (function () {
         if (filtered.length === 0) {
           $container.html(`
             <tr>
-              <td colspan="7" class="text-center py-5">
-                <div class="mb-3">
-                  <div class="d-inline-flex align-items-center justify-content-center rounded-circle" style="width: 54px; height: 54px; background: #fffbeb; color: #d97706;">
-                    <i class="bi bi-inbox fs-3"></i>
-                  </div>
+              <td colspan="7" class="text-center p-4 border-0">
+                <div class="owner-empty-state-card w-100 py-5 px-4 rounded-4">
+                  <img src="../images/empty-bookings.svg" alt="No rental records" width="175" height="135" class="mb-3">
+                  <h5 class="fw-bold mb-1 text-dark">No Rental Records Found</h5>
+                  <p class="text-muted small mb-0">There are no rental bookings matching the selected status filter or search criteria.</p>
                 </div>
-                <h6 class="fw-bold mb-1 text-dark">No Rental Records Found</h6>
-                <p class="text-muted small mb-0">There are no rental bookings matching the selected status filter or search criteria.</p>
               </td>
             </tr>
           `);

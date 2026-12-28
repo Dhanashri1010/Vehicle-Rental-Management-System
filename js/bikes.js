@@ -370,6 +370,9 @@ const Bikes = (function () {
           bike = {
             id: v.id,
             ownerId: v.ownerId,
+            ownerName: v.ownerName || '',
+            pickupAddress: v.pickupAddress || '',
+            deliveryAvailable: !!(v.pricing && v.pricing.deliveryAvailable),
             name: v.name || `${v.brand || ''} ${v.model || ''}`.trim(),
             brand: v.brand || '',
             model: v.variant ? `${v.model || ''} (${v.variant})`.trim() : (v.model || ''),
@@ -454,9 +457,11 @@ const Bikes = (function () {
       const prefix = getPathPrefix();
       const storedOwner = !isNumericId ? PedalPalStorage.getUserById(bike.ownerId) : null;
       const owner = storedOwner || {
-        name: bike.ownerId ? `Verified Pune Host (#${bike.ownerId})` : 'Verified Pune Host',
-        badge: 'Identity & RC Verified',
-        phone: 'Contact shared upon booking'
+        name: bike.ownerName || `Pune Host Partner (${bike.location || 'Pune'})`,
+        badge: 'Identity, RC & Insurance Verified',
+        phone: bike.pickupAddress
+          ? `Pickup: ${bike.pickupAddress}${bike.deliveryAvailable ? ' • Delivery Available' : ''}`
+          : 'Contact shared upon booking'
       };
       const reviews = isNumericId ? [] : PedalPalStorage.getReviews(bike.id);
 
@@ -569,10 +574,25 @@ const Bikes = (function () {
         $rules.html('<div class="col-12 small text-muted">Standard Pune two-wheeler rental terms &amp; valid Driving Licence required.</div>');
       }
 
-      // Owner Info
+      // Owner Info (fetch safe public host profile from identity-service when numeric ownerId exists)
       $('#detailOwnerName').text(owner.name);
       $('#detailOwnerBadge').text(owner.badge || 'Verified Owner');
       $('#detailOwnerPhone').text(owner.phone && /^\d/.test(owner.phone) ? `+91 ${owner.phone}` : (owner.phone || 'Contact shared upon booking'));
+
+      if (isNumericId && bike.ownerId && typeof PedalPalApi !== 'undefined' && PedalPalApi.request) {
+        PedalPalApi.request(`/users/hosts/${encodeURIComponent(bike.ownerId)}`).then(hostRes => {
+          if (hostRes.ok && hostRes.data && hostRes.data.fullName) {
+            const h = hostRes.data;
+            $('#detailOwnerName').text(h.fullName);
+            const yr = h.memberSince ? new Date(h.memberSince).getFullYear() : '';
+            const badgeText = h.verified
+              ? `Identity & RC Verified${yr ? ' • Host since ' + yr : ''}`
+              : `Registered Pune Host${yr ? ' • Since ' + yr : ''}`;
+            $('#detailOwnerBadge').html(`<i class="bi bi-patch-check-fill me-1"></i>${badgeText}`);
+            $('#detailOwnerPhone').text(`Hub: ${bike.location || 'Pune'} • Contact shared upon booking`);
+          }
+        });
+      }
 
       // Action buttons
       $('#detailBookBtn').attr('href', `${prefix}booking.html?id=${bike.id}`);
@@ -587,7 +607,20 @@ const Bikes = (function () {
       const $revContainer = $('#detailReviewsContainer');
       $revContainer.empty();
       if (reviews.length === 0) {
-        $revContainer.html('<p class="text-muted">No reviews yet. Be the first to ride and review!</p>');
+        $revContainer.html(`
+          <div class="text-center py-4 px-3 rounded-4 border" style="background: linear-gradient(135deg, #f8fafc 0%, #f0fdfa 100%); border-color: #e2e8f0 !important;">
+            <svg width="112" height="88" viewBox="0 0 112 88" fill="none" xmlns="http://www.w3.org/2000/svg" class="mb-2" aria-hidden="true">
+              <ellipse cx="56" cy="46" rx="44" ry="32" fill="#CCFBF1" fill-opacity="0.45"/>
+              <rect x="24" y="20" width="64" height="44" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="2.2"/>
+              <path d="M40 64L34 74L48 64" fill="#FFFFFF" stroke="#0D9488" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M56 31L58.7 36.5L64.8 37.4L60.4 41.7L61.4 47.7L56 44.8L50.6 47.7L51.6 41.7L47.2 37.4L53.3 36.5L56 31Z" fill="#FDE047" stroke="#D97706" stroke-width="1.6" stroke-linejoin="round"/>
+              <circle cx="88" cy="24" r="4" fill="#99F6E4"/>
+              <circle cx="22" cy="60" r="3" fill="#FDE68A"/>
+            </svg>
+            <h6 class="fw-bold text-dark mb-1">No Reviews Yet</h6>
+            <p class="text-muted small mb-0">Be the first rider to book and share your experience!</p>
+          </div>
+        `);
       } else {
         reviews.forEach(r => {
           $revContainer.append(`

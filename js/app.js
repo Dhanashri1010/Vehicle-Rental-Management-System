@@ -264,6 +264,22 @@ function setupNavbar() {
         `;
       }
 
+      if (user.role === 'customer' || user.role === 'owner') {
+        const targetRole = user.role === 'customer' ? 'owner' : 'customer';
+        const switchLabel = user.role === 'customer' ? 'Switch to Owner Portal' : 'Switch to Customer Portal';
+        const switchSub = user.role === 'customer' ? 'List & manage your bikes' : 'Browse & rent two-wheelers';
+        menuItemsHtml += `
+          <button type="button" class="nav-user-menu-item w-100 text-start border-0 bg-transparent btn-switch-portal" data-target-role="${targetRole}">
+            <div class="nav-user-item-icon" style="background:#fef3c7;color:#b45309;"><i class="bi bi-arrow-left-right"></i></div>
+            <div class="nav-user-item-text">
+              <span class="nav-user-item-title">${switchLabel}</span>
+              <span class="nav-user-item-sub">${switchSub}</span>
+            </div>
+            <i class="bi bi-chevron-right nav-user-item-arrow"></i>
+          </button>
+        `;
+      }
+
       const roleSubtext = user.role === 'owner' ? 'Fleet Host' : (user.role === 'admin' ? 'Admin Console' : 'Verified Rider');
       $userArea.html(`
         <div class="dropdown">
@@ -308,6 +324,21 @@ function setupNavbar() {
   $(document).off('click', '#navLogoutBtn').on('click', '#navLogoutBtn', function (e) {
     e.preventDefault();
     PedalPalAuth.logout();
+  });
+
+  // Handle Customer <-> Owner Portal Switcher
+  $(document).off('click', '.btn-switch-portal').on('click', '.btn-switch-portal', async function (e) {
+    e.preventDefault();
+    const targetRole = $(this).data('target-role');
+    const $btn = $(this);
+    $btn.prop('disabled', true);
+    const res = await PedalPalAuth.switchPortalRole(targetRole);
+    if (!res.success) {
+      $btn.prop('disabled', false);
+      if (typeof PedalPalNotifications !== 'undefined') {
+        PedalPalNotifications.showToast(res.message || 'Could not switch portal.', 'error');
+      }
+    }
   });
 }
 

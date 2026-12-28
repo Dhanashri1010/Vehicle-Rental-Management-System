@@ -123,12 +123,12 @@ const Customer = (function () {
       if (bookings.length === 0) {
         $tbody.html(`
           <tr>
-            <td colspan="6" class="text-center py-5 border-0">
-              <div class="customer-empty-state-card p-4 rounded-4 border mx-auto" style="max-width: 520px;">
-                <img src="${imgPrefix}images/empty-bookings.svg" alt="No booking history" width="104" height="80" class="mb-2">
-                <h6 class="fw-bold text-dark mb-1">No Booking History Yet</h6>
-                <p class="text-muted small mb-3">Once you book a two-wheeler, your rental receipts and trip history will appear here.</p>
-                <a href="${prefix}bikes.html" class="btn btn-sm btn-outline-teal rounded-pill px-3 fw-semibold">
+            <td colspan="6" class="text-center py-3 border-0">
+              <div class="customer-empty-state-card w-100 py-5 px-4 rounded-4 border">
+                <img src="${imgPrefix}images/empty-bookings.svg" alt="No booking history" width="175" height="135" class="mb-3">
+                <h5 class="fw-bold text-dark mb-1">No Booking History Yet</h5>
+                <p class="text-muted small mb-3 mx-auto" style="max-width: 420px;">Once you book a two-wheeler, your rental receipts and trip history will appear here.</p>
+                <a href="${prefix}bikes.html" class="btn btn-sm btn-outline-teal rounded-pill px-4 py-2 fw-semibold">
                   <i class="bi bi-compass me-1"></i> Explore Bikes
                 </a>
               </div>

@@ -12,6 +12,35 @@ const Notifications = (function () {
     }
   }
 
+  function ensureNotificationsModal() {
+    const existing = document.getElementById('notificationsModal');
+    if (existing) {
+      $(existing).find('.modal-dialog').addClass('modal-dialog-centered modal-dialog-scrollable');
+      return;
+    }
+    $('body').append(`
+      <div class="modal fade" id="notificationsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+          <div class="modal-content rounded-4 border-0 shadow-lg overflow-hidden">
+            <div class="modal-header border-bottom px-4 py-3" style="background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);">
+              <h5 class="modal-title fw-bold text-dark d-flex align-items-center gap-2 mb-0">
+                <i class="bi bi-bell-fill text-teal"></i>
+                <span>Notifications</span>
+              </h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-3" id="notificationsListContainer"></div>
+            <div class="modal-footer border-top px-4 py-2 d-none">
+              <button type="button" class="btn btn-sm btn-outline-teal rounded-pill px-3 fw-semibold" id="btnMarkAllNotifsRead">
+                <i class="bi bi-check2-all me-1"></i>Mark All as Read
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `);
+  }
+
   return {
     updateBadge() {
       const user = PedalPalStorage.getCurrentUser();
@@ -109,6 +138,7 @@ const Notifications = (function () {
     },
 
     renderModalList() {
+      ensureNotificationsModal();
       const user = PedalPalStorage.getCurrentUser();
       const notifs = PedalPalStorage.getNotifications(user ? user.id : null);
       const $list = $('#notificationsListContainer');
@@ -120,8 +150,17 @@ const Notifications = (function () {
         if ($footerBtn.length) $footerBtn.closest('.modal-footer').addClass('d-none');
         $list.html(`
           <div class="text-center py-5 px-3">
-            <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width: 68px; height: 68px; background: linear-gradient(135deg, #ccfbf1 0%, #f0fdfa 100%); color: #0d9488; border: 1px solid rgba(13, 148, 136, 0.2);">
-              <i class="bi bi-bell-check fs-2"></i>
+            <div class="mb-3">
+              <svg width="128" height="104" viewBox="0 0 128 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <ellipse cx="64" cy="54" rx="52" ry="40" fill="#F0FDFA"/>
+                <circle cx="24" cy="34" r="4" fill="#99F6E4"/>
+                <circle cx="105" cy="30" r="5" fill="#FDE68A"/>
+                <circle cx="100" cy="78" r="3.5" fill="#A7F3D0"/>
+                <path d="M64 22C51.85 22 42 31.85 42 44V58L35 66V70H93V66L86 58V44C86 31.85 76.15 22 64 22Z" fill="#FFFFFF" stroke="#0D9488" stroke-width="2.6" stroke-linejoin="round"/>
+                <path d="M56 70C56 74.418 59.582 78 64 78C68.418 78 72 74.418 72 70" stroke="#0D9488" stroke-width="2.6" stroke-linecap="round"/>
+                <circle cx="84" cy="32" r="13" fill="#DCFCE7" stroke="#16A34A" stroke-width="2.2"/>
+                <path d="M78.5 32L82.2 35.7L89.5 28.5" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
             </div>
             <h5 class="fw-bold text-dark mb-1">You're all caught up!</h5>
             <p class="text-muted small mb-0">No new notifications right now. Booking updates and alerts will appear here.</p>

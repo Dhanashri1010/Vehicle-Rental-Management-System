@@ -1,6 +1,8 @@
 package com.rental.identity_service.service;
 
+import com.rental.identity_service.dto.AuthResponse;
 import com.rental.identity_service.dto.ChangePasswordRequest;
+import com.rental.identity_service.dto.PublicHostResponse;
 import com.rental.identity_service.dto.UpdateProfileRequest;
 import com.rental.identity_service.dto.UserResponse;
 import com.rental.identity_service.entity.AccountStatus;
@@ -10,6 +12,7 @@ import com.rental.identity_service.exception.InvalidRequestException;
 import com.rental.identity_service.exception.ResourceNotFoundException;
 import com.rental.identity_service.repository.RoleRepository;
 import com.rental.identity_service.repository.UserRepository;
+import com.rental.identity_service.security.JwtService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,17 +30,41 @@ public class UserService {
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
     private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
 
     public UserService(UserRepository userRepository,
                        RoleRepository roleRepository,
-                       PasswordEncoder passwordEncoder) {
+                       PasswordEncoder passwordEncoder,
+                       JwtService jwtService) {
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;
         this.passwordEncoder = passwordEncoder;
+        this.jwtService = jwtService;
+    }
+
+    @Transactional(readOnly = true)
+    public AuthResponse issueFreshToken(Long userId) {
+        User user = findUser(userId);
+        return new AuthResponse(
+                jwtService.generateToken(user),
+                "Bearer",
+                jwtService.getExpirationSeconds(),
+                UserResponse.from(user)
+        );
     }
 
     public UserResponse getProfile(Long userId) {
         return UserResponse.from(findUser(userId));
+    }
+
+    @Transactional(readOnly = true)
+    public PublicHostResponse getPublicHostProfile(Long hostUserId) {
+        User user = findUser(hostUserId);
+        boolean isOwner = user.getRoles().stream().anyMatch(role -> "OWNER".equals(role.getName()));
+        if (!isOwner) {
+            throw new ResourceNotFoundException("Host not found");
+        }
+        return PublicHostResponse.from(user);
     }
 
     @Transactional

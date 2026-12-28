@@ -266,6 +266,45 @@ const Auth = (function () {
         : { success: false, message: res.message };
     },
 
+    async switchPortalRole(targetFrontendRole) {
+      const user = this.getCurrentUser();
+      const token = this.getStoredToken();
+      if (!user || !token || typeof PedalPalApi === 'undefined') {
+        return { success: false, message: 'Please sign in first.' };
+      }
+      if (targetFrontendRole !== 'owner' && targetFrontendRole !== 'customer') {
+        return { success: false, message: 'Unsupported portal role.' };
+      }
+
+      const targetBackendRole = toBackendRole(targetFrontendRole);
+      const currentRoles = Array.isArray(user.roles) ? user.roles : [];
+
+      if (!currentRoles.includes(targetBackendRole)) {
+        const addRes = await PedalPalApi.request('/users/me/roles', {
+          method: 'POST',
+          body: { role: targetBackendRole }
+        });
+        if (!addRes.ok) {
+          return { success: false, message: addRes.message || 'Could not activate role.' };
+        }
+        const refreshRes = await PedalPalApi.request('/users/me/refresh-token', { method: 'POST' });
+        if (!refreshRes.ok || !refreshRes.data || !refreshRes.data.token) {
+          return { success: false, message: 'Role activated, please sign in again to refresh session.' };
+        }
+        saveAuthSession(refreshRes.data, targetFrontendRole);
+      } else {
+        user.role = targetFrontendRole;
+        PedalPalStorage.setCurrentUser(user);
+      }
+
+      const isPages = window.location.pathname.includes('/pages/');
+      const prefix = isPages ? '' : 'pages/';
+      window.location.href = targetFrontendRole === 'owner'
+        ? prefix + 'owner-dashboard.html'
+        : prefix + 'customer-dashboard.html';
+      return { success: true };
+    },
+
     logout() {
       const currentUser = this.getCurrentUser();
       const isAdminSession = window.location.pathname.includes('admin-') || (currentUser && currentUser.role === 'admin');

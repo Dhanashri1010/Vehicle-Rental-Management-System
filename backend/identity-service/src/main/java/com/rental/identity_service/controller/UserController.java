@@ -53,4 +53,9 @@ public class UserController {
                                    @PathVariable String role) {
         return userService.removeRole(principal.getUser().getId(), role);
     }
+
+    @PostMapping("/refresh-token")
+    public AuthResponse refreshToken(@AuthenticationPrincipal CustomUserDetails principal) {
+        return userService.issueFreshToken(principal.getUser().getId());
+    }
 }

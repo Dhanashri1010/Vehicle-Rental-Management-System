@@ -30,6 +30,7 @@ import java.util.TreeSet;
 public class VehicleBaseResponse {
 
     private Long id;
+    private Long ownerId;
     private String name;
     private VehicleCategory category;
     private boolean electric;
@@ -74,6 +75,7 @@ public class VehicleBaseResponse {
                                            List<VehiclePhoto> photos,
                                            boolean includeOwnerInstructions) {
         response.setId(vehicle.getId());
+        response.setOwnerId(vehicle.getOwnerId());
         response.setName(vehicle.getName());
         response.setCategory(vehicle.getCategory());
         response.setElectric(vehicle.getCategory().isElectric());
