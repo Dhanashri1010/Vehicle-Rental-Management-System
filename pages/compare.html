@@ -238,10 +238,34 @@
       try {
         const curUser = JSON.parse(localStorage.getItem('pedalpal_current_user') || 'null');
         if (curUser && curUser.role === 'customer') {
-          $('#mobileDrawerAuthSection').html(
-            '<div class="text-uppercase text-muted fw-bold px-2 mt-2 mb-2" style="font-size: 11px; letter-spacing: 0.6px;">Account</div>' +
-            '<a href="customer-dashboard.html" class="mobile-drawer-link"><i class="bi bi-person-circle"></i> Customer Dashboard</a>'
+          const drawerAvatar = (curUser.avatar && (curUser.avatar.startsWith('data:image/') || curUser.avatar.startsWith('http')))
+            ? curUser.avatar
+            : (curUser.avatar ? '../' + curUser.avatar : '../images/avatars/default-user.svg');
+          $('#publicMobileDrawerLabel').html('Pedal<span style="color:#0d9488;">Pal</span>');
+          $('#publicMobileDrawer .offcanvas-body').html(
+            '<div class="text-uppercase text-muted fw-bold px-2 mb-1" style="font-size: 11px; letter-spacing: 0.6px;">Navigation</div>' +
+            '<a href="customer-dashboard.html" class="mobile-drawer-link"><i class="bi bi-house-door"></i> Home</a>' +
+            '<a href="bikes.html" class="mobile-drawer-link"><i class="bi bi-bicycle"></i> Explore Bikes</a>' +
+            '<a href="compare.html" class="mobile-drawer-link active"><i class="bi bi-arrow-left-right"></i> Compare</a>' +
+            '<a href="wishlist.html" class="mobile-drawer-link"><i class="bi bi-heart"></i> Wishlist</a>' +
+            '<a href="my-bookings.html" class="mobile-drawer-link"><i class="bi bi-card-checklist"></i> My Bookings</a>' +
+            '<hr class="my-3">' +
+            '<div class="d-flex align-items-center justify-content-between px-2 py-1 mb-2">' +
+              '<span class="small fw-bold text-muted"><i class="bi bi-translate me-1"></i> Language</span>' +
+              '<div class="btn-group btn-group-sm" role="group">' +
+                '<button type="button" class="btn btn-outline-teal lang-btn" data-lang="en">English</button>' +
+                '<button type="button" class="btn btn-outline-teal lang-btn" data-lang="mr">मराठी</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="text-uppercase text-muted fw-bold px-2 mt-2 mb-1" style="font-size: 11px; letter-spacing: 0.6px;">Account</div>' +
+            '<a href="profile.html" class="mobile-drawer-link"><img src="' + drawerAvatar + '" alt="Profile" class="mobile-drawer-profile-avatar"> My Profile</a>' +
+            '<button type="button" class="mobile-drawer-link border-0 bg-transparent text-start w-100 btn-switch-portal" data-target-role="owner"><i class="bi bi-arrow-left-right text-warning"></i> Switch to Owner Portal</button>' +
+            '<button type="button" class="mobile-drawer-link border-0 bg-transparent text-start w-100 text-danger" id="mobileDrawerLogoutBtn"><i class="bi bi-box-arrow-right"></i> Sign Out</button>'
           );
+          $('#mobileDrawerLogoutBtn').on('click', function () {
+            $('#navLogoutBtn').trigger('click');
+          });
+          if (window.PedalPalI18n && PedalPalI18n.init) PedalPalI18n.init();
         }
       } catch (e) {}
 

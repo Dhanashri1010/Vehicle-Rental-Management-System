@@ -1703,3 +1703,43 @@ const Admin = (function () {
 })();
 
 window.PedalPalAdmin = Admin;
+
+$(document).ready(async function () {
+  var $drawerBadge = $('#adminDrawerPendingBadge');
+  if (!$drawerBadge.length) return;
+
+  function setDrawerBadge(n) {
+    var count = parseInt(n, 10) || 0;
+    $drawerBadge.text(count);
+    $drawerBadge.toggle(count > 0);
+  }
+
+  var existingEl = document.getElementById('adminPendingBadgeCount') || document.getElementById('statBikePending');
+  if (existingEl) {
+    setDrawerBadge($(existingEl).text().trim());
+    if (typeof MutationObserver !== 'undefined') {
+      new MutationObserver(function () {
+        setDrawerBadge($(existingEl).text().trim());
+      }).observe(existingEl, { childList: true, characterData: true, subtree: true });
+    }
+  }
+
+  try {
+    if (window.PedalPalApi && typeof PedalPalApi.getAllVehiclesAdmin === 'function') {
+      var list = await PedalPalApi.getAllVehiclesAdmin();
+      if (Array.isArray(list)) {
+        var pending = list.filter(function (v) {
+          var st = String(v.approvalStatus || '').toUpperCase();
+          return st === 'PENDING' || v.isApproved === false;
+        }).length;
+        setDrawerBadge(pending);
+        return;
+      }
+    }
+    if (window.PedalPalStorage && typeof PedalPalStorage.getBikes === 'function') {
+      var bikes = PedalPalStorage.getBikes() || [];
+      var pendingLocal = bikes.filter(function (b) { return b.isApproved === false; }).length;
+      setDrawerBadge(pendingLocal);
+    }
+  } catch (e) { /* silent fallback */ }
+});

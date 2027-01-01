@@ -1118,18 +1118,33 @@
 
   <script>
     // Home Page Initializer
-    $(document).ready(function () {
-      // If user is already logged in, route them directly to their role home dashboard
+    $(document).ready(async function () {
+      // Verify stored session against backend GET /api/users/me before redirecting
       if (window.PedalPalStorage && PedalPalStorage.getCurrentUser) {
         const curUser = PedalPalStorage.getCurrentUser();
-        if (curUser) {
-          if (curUser.role === 'customer') {
-            window.location.replace('pages/customer-dashboard.html');
-            return;
-          } else if (curUser.role === 'owner') {
-            window.location.replace('pages/owner-dashboard.html');
-            return;
+        const token = localStorage.getItem('pedalpal_jwt_token');
+        if (curUser && token) {
+          try {
+            const verifyRes = await fetch('/api/users/me', {
+              headers: { 'Authorization': 'Bearer ' + token }
+            });
+            if (verifyRes.ok) {
+              if (curUser.role === 'customer') {
+                window.location.replace('pages/customer-dashboard.html');
+                return;
+              } else if (curUser.role === 'owner') {
+                window.location.replace('pages/owner-dashboard.html');
+                return;
+              }
+            } else if (verifyRes.status === 401 || verifyRes.status === 403) {
+              localStorage.removeItem('pedalpal_jwt_token');
+              PedalPalStorage.setCurrentUser(null);
+            }
+          } catch (e) {
+            // Backend unreachable; stay on public homepage without forced redirect
           }
+        } else if (curUser && !token) {
+          PedalPalStorage.setCurrentUser(null);
         }
       }
 

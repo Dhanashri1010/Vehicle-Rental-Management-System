@@ -40,19 +40,23 @@ const BookingFlow = (function () {
     bookingState.durationHours = hours;
 
     const days = Math.ceil(hours / 24);
-    bookingState.rentAmount = days * selectedBike.pricePerDay;
-    bookingState.securityDeposit = selectedBike.securityDeposit;
+    bookingState.rentAmount = Math.round(days * selectedBike.pricePerDay * 100) / 100;
+    bookingState.securityDeposit = Math.round(Number(selectedBike.securityDeposit || 0) * 100) / 100;
     bookingState.deliveryFee = bookingState.pickupOption === 'DOORSTEP_DELIVERY' ? 0 : 0; // Free within Pune
-    bookingState.taxes = Math.round(bookingState.rentAmount * 0.12); // 12% GST simulation
-    bookingState.totalAmount = bookingState.rentAmount + bookingState.securityDeposit + bookingState.deliveryFee + bookingState.taxes;
+    bookingState.taxes = Math.round(bookingState.rentAmount * 0.12); // 12% GST
+    bookingState.totalAmount = Math.round((bookingState.rentAmount + bookingState.securityDeposit + bookingState.deliveryFee + bookingState.taxes) * 100) / 100;
 
-    // Update Step 4 DOM
-    $('#calcDuration').text(`${days} Day(s) (${hours} hrs)`);
-    $('#calcRent').text(`₹${bookingState.rentAmount}`);
-    $('#calcDeposit').text(`₹${bookingState.securityDeposit}`);
-    $('#calcDelivery').text(bookingState.deliveryFee === 0 ? 'FREE' : `₹${bookingState.deliveryFee}`);
-    $('#calcTaxes').text(`₹${bookingState.taxes}`);
-    $('#calcTotal').text(`₹${bookingState.totalAmount}`);
+    const fmt = (n) => Number.isInteger(n) ? `${n}` : n.toFixed(2);
+    const durText = `${days} Day(s) (${hours} hrs)`;
+    const delivText = bookingState.deliveryFee === 0 ? 'FREE' : `₹${fmt(bookingState.deliveryFee)}`;
+
+    // Update Step 4 DOM + Live Summary Sidebar
+    $('#calcDuration, #sideCalcDuration').text(durText);
+    $('#calcRent, #sideCalcRent').text(`₹${fmt(bookingState.rentAmount)}`);
+    $('#calcDeposit, #sideCalcDeposit').text(`₹${fmt(bookingState.securityDeposit)}`);
+    $('#calcDelivery, #sideCalcDelivery').text(delivText);
+    $('#calcTaxes, #sideCalcTaxes').text(`₹${fmt(bookingState.taxes)}`);
+    $('#calcTotal, #sideCalcTotal').text(`₹${fmt(bookingState.totalAmount)}`);
   }
 
   function validateStep(step) {

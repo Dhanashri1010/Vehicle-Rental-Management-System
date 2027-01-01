@@ -32,6 +32,22 @@ const PedalPalApi = (function () {
     setToken(null);
   }
 
+  function handleUnauthorized(status, path, hadToken) {
+    if (status !== 401 || !hadToken || (path && path.startsWith('/auth/'))) {
+      return;
+    }
+    clearToken();
+    try { localStorage.removeItem('pedalpal_current_user'); } catch (e) {}
+    const pathname = window.location.pathname || '';
+    const isPages = pathname.includes('/pages/');
+    const isAdminPage = pathname.includes('admin-');
+    if (isAdminPage) {
+      window.location.replace(isPages ? 'admin-login.html' : 'pages/admin-login.html');
+    } else if (!pathname.endsWith('login.html')) {
+      window.location.replace(isPages ? 'login.html' : 'pages/login.html');
+    }
+  }
+
   async function request(path, options = {}) {
     const baseUrl = options.baseUrl || IDENTITY_BASE_URL;
     const headers = Object.assign({ 'Content-Type': 'application/json' }, options.headers || {});
@@ -58,6 +74,7 @@ const PedalPalApi = (function () {
       }
 
       if (!response.ok) {
+        handleUnauthorized(response.status, path, !!token);
         let errMsg = (data && data.message) ? data.message : `Request failed (${response.status})`;
         if (data && data.errors && typeof data.errors === 'object') {
           const firstErr = Object.values(data.errors)[0];
@@ -109,6 +126,7 @@ const PedalPalApi = (function () {
       }
 
       if (!response.ok) {
+        handleUnauthorized(response.status, path, !!token);
         let errMsg = (data && data.message) ? data.message : `Upload failed (${response.status})`;
         if (data && data.errors && typeof data.errors === 'object') {
           const firstErr = Object.values(data.errors)[0];

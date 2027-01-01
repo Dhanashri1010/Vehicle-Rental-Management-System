@@ -179,6 +179,7 @@ function setupNavbar() {
         av = rootPrefix + 'images/avatars/default-user.svg';
       }
       $staticNavAvatar.attr('src', av).attr('alt', user.name || 'User');
+      $('.mobile-drawer-profile-avatar').attr('src', av).attr('alt', user.name || 'Profile');
     }
 
     // 3. Role-specific User Profile Dropdown

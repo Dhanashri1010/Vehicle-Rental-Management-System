@@ -9,6 +9,29 @@
   display: none !important;
 }
 
+/* Floating Back-to-Top Button */
+.back-to-top-btn {
+  position: fixed;
+  right: 16px;
+  bottom: 18px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  color: #ffffff;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+  z-index: 1030;
+  cursor: pointer;
+}
+
+.back-to-top-btn.show {
+  display: inline-flex;
+}
+
 /* Mobile & Tablet Hamburger Trigger */
 .mobile-nav-trigger {
   width: 38px;
@@ -36,6 +59,16 @@
   font-size: 15px;
   text-decoration: none;
   transition: background-color 0.15s ease;
+}
+
+.mobile-drawer-link i {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
 }
 
 .mobile-drawer-link:hover,
@@ -111,6 +144,82 @@ body.home-page .mobile-drawer-link.active {
     font-size: 19px;
   }
 
+  .site-header #navNotifBellBtn {
+    width: 36px !important;
+    height: 36px !important;
+    padding: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-drawer-link:hover,
+  .mobile-drawer-link:focus,
+  .mobile-drawer-link.drawer-hover,
+  .mobile-drawer-link.active {
+    background-color: #f0fdfa;
+    color: #0d9488;
+  }
+
+  .mobile-drawer-profile-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid #0d9488;
+    flex-shrink: 0;
+  }
+
+  .mobile-drawer-link > i:first-child,
+  .offcanvas .btn-switch-portal > i,
+  .offcanvas #mobileDrawerLogoutBtn > i {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .offcanvas .btn-switch-portal > i {
+    background-color: rgba(245, 158, 11, 0.14);
+  }
+
+  .offcanvas #mobileDrawerLogoutBtn > i {
+    background-color: rgba(239, 68, 68, 0.1);
+  }
+
+  /* Owner Portal Drawer Amber Theme */
+  body.owner-portal-body #ownerMobileDrawer .mobile-drawer-link:hover,
+  body.owner-portal-body #ownerMobileDrawer .mobile-drawer-link:focus,
+  body.owner-portal-body #ownerMobileDrawer .mobile-drawer-link.drawer-hover,
+  body.owner-portal-body #ownerMobileDrawer .mobile-drawer-link.active {
+    background-color: rgba(217, 119, 6, 0.12) !important;
+    color: #b45309 !important;
+  }
+
+  body.owner-portal-body #ownerMobileDrawer .mobile-drawer-profile-avatar {
+    border-color: #d97706 !important;
+  }
+
+  body.owner-portal-body #ownerMobileDrawer .btn-switch-portal > i {
+    background-color: rgba(13, 148, 136, 0.12);
+  }
+
+  .btn-outline-amber {
+    color: #b45309;
+    border-color: #d97706;
+  }
+
+  .btn-outline-amber.active,
+  .btn-outline-amber:hover {
+    background-color: #d97706;
+    border-color: #d97706;
+    color: #ffffff;
+  }
+
   .nav-login-menu-panel {
     min-width: 260px !important;
     max-width: calc(100vw - 24px) !important;
@@ -119,8 +228,13 @@ body.home-page .mobile-drawer-link.active {
 
 @media (max-width: 575.98px) {
   .site-header .lang-select-wrapper,
-  .site-header #navAuthArea {
+  .site-header #navAuthArea,
+  .owner-portal-header:not(.owner-profile-header) #navUserDropdownArea {
     display: none !important;
+  }
+
+  .owner-profile-header #navUserDropdownArea {
+    display: flex !important;
   }
 }
 
@@ -779,7 +893,7 @@ body.home-page .mobile-drawer-link.active {
   /* Explore Bikes Page: Section 4 — Minimal Compact Footer */
   .site-footer.bikes-compact-footer {
     padding: 12px 0 10px !important;
-    margin-top: 8px !important;
+    margin-top: auto !important;
     font-size: 11.5px !important;
   }
 
@@ -1148,6 +1262,665 @@ body.home-page .mobile-drawer-link.active {
     --bs-gutter-y: 0.45rem;
   }
 
+  /* Customer Portal Home: Section 1 */
+  body.customer-portal-view {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .customer-dash-main {
+    padding-top: 18px !important;
+    padding-bottom: 24px !important;
+  }
+
+  .customer-dash-main h2 {
+    font-size: 22px !important;
+  }
+
+  .customer-dash-main p.text-muted {
+    font-size: 13.5px !important;
+  }
+
+  /* Customer Portal Home: Section 2 — 2x2 Compact KPI Cards */
+  .customer-dash-main .customer-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    margin-bottom: 20px !important;
+  }
+
+  .customer-dash-main .stat-metric-card {
+    padding: 14px 10px !important;
+    gap: 6px !important;
+    border-radius: 14px !important;
+  }
+
+  .customer-dash-main .stat-icon-wrapper {
+    width: 38px !important;
+    height: 38px !important;
+    font-size: 18px !important;
+    border-radius: 10px !important;
+  }
+
+  .customer-dash-main .stat-val {
+    font-size: 24px !important;
+  }
+
+  .customer-dash-main .stat-label {
+    font-size: 10.5px !important;
+    margin-top: 2px !important;
+    line-height: 1.25 !important;
+  }
+
+  /* Customer Portal Home: Section 3 & 4 — Current Ride + Recent Activity */
+  .customer-dash-main .mb-5 {
+    margin-bottom: 20px !important;
+  }
+
+  .customer-dash-main h4 {
+    font-size: 17px !important;
+  }
+
+  .customer-dash-main .customer-booking-card {
+    padding: 14px 12px !important;
+    border-radius: 16px !important;
+  }
+
+  .customer-dash-main .customer-booking-card .table-responsive {
+    overflow-x: visible !important;
+  }
+
+  .customer-dash-main .customer-booking-card thead {
+    display: none !important;
+  }
+
+  .customer-dash-main .customer-booking-card table,
+  .customer-dash-main .customer-booking-card tbody,
+  .customer-dash-main .customer-booking-card tr,
+  .customer-dash-main .customer-booking-card td {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  .customer-dash-main .customer-booking-card tr {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    background: #ffffff;
+  }
+
+  .customer-dash-main .customer-booking-card tr:has(td[colspan]) {
+    border: none;
+    padding: 0;
+    margin-bottom: 0;
+  }
+
+  .customer-dash-main .customer-booking-card td {
+    border: none !important;
+    padding: 4px 0 !important;
+    text-align: left !important;
+  }
+
+  .customer-dash-main .customer-booking-card td[colspan] {
+    text-align: center !important;
+    padding: 0 !important;
+  }
+
+  /* Customer Portal Wishlist Mobile Polish */
+  .wishlist-hero-section h2 {
+    font-size: 22px !important;
+  }
+
+  .wishlist-hero-section p.text-muted {
+    font-size: 13.5px !important;
+  }
+
+  #wishlistGrid .bike-card-img-wrap {
+    height: 158px !important;
+  }
+
+  #wishlistGrid .bike-card-body {
+    padding: 12px !important;
+  }
+
+  /* Customer Portal My Bookings Mobile Polish */
+  .bookings-main h2 {
+    font-size: 22px !important;
+  }
+
+  .bookings-main p.text-muted {
+    font-size: 13.5px !important;
+  }
+
+  .bookings-filter-strip {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+
+  .bookings-filter-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bookings-filter-strip .booking-filter-btn {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    font-size: 12.5px !important;
+    padding: 6px 12px !important;
+  }
+
+  /* Customer Portal Bike Details Mobile Polish */
+  .bike-detail-header {
+    padding: 12px 0 12px !important;
+  }
+
+  .detail-breadcrumb-nav,
+  .detail-top-badges {
+    display: none !important;
+  }
+
+  .bike-detail-header h1#detailBikeNameHeading {
+    font-size: 21px !important;
+    line-height: 1.25 !important;
+  }
+
+  .detail-header-actions .btn {
+    padding: 5px 12px !important;
+    font-size: 12.5px !important;
+  }
+
+  #bikeDetailsContent {
+    padding-top: 12px !important;
+    padding-bottom: 20px !important;
+  }
+
+  #bikeDetailsContent .row.g-4 {
+    --bs-gutter-y: 0.75rem;
+    margin-bottom: 12px !important;
+  }
+
+  #bikeDetailsContent .bg-white.border.rounded-4.p-4 {
+    padding: 14px !important;
+    border-radius: 16px !important;
+  }
+
+  #bikeDetailsContent .detail-main-img-box {
+    min-height: 205px !important;
+    padding: 10px !important;
+  }
+
+  #bikeDetailsContent #detailMainImage {
+    max-height: 185px !important;
+  }
+
+  #bikeDetailsContent .badge-catalog-pill {
+    font-size: 9.5px !important;
+    padding: 4px 9px !important;
+    white-space: nowrap !important;
+    letter-spacing: 0.2px !important;
+  }
+
+  #bikeDetailsContent .d-flex.justify-content-between.align-items-center.mb-3 {
+    gap: 8px !important;
+    margin-bottom: 10px !important;
+  }
+
+  #bikeDetailsContent .text-success.small.fw-bold {
+    font-size: 11px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+
+  #bikeDetailsContent .p-4.rounded-4.mb-3.text-white {
+    padding: 14px !important;
+  }
+
+  #bikeDetailsContent .p-3.rounded-3.bg-light.border {
+    padding: 10px !important;
+  }
+
+  #bikeDetailsContent h5 {
+    font-size: 16px !important;
+  }
+
+  /* Customer Portal Profile Mobile Polish */
+  .site-header #navUserDropdownArea .nav-user-btn {
+    padding: 4px 12px 4px 5px !important;
+    gap: 8px !important;
+  }
+
+  .site-header #navUserDropdownArea .nav-user-avatar-img {
+    width: 34px !important;
+    height: 34px !important;
+  }
+
+  .site-header #navUserDropdownArea .nav-user-info-stack {
+    display: flex !important;
+    text-align: left;
+  }
+
+  .site-header #navUserDropdownArea .nav-user-name-title {
+    font-size: 12.5px !important;
+    max-width: 110px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .site-header #navUserDropdownArea .nav-user-subtext {
+    font-size: 10px !important;
+  }
+
+  .profile-hero-actions {
+    width: 100%;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+  }
+
+  .profile-hero-actions .btn {
+    flex: 1 1 0;
+    padding: 7px 10px !important;
+    font-size: 12.5px !important;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .profile-main h2 {
+    font-size: 22px !important;
+  }
+
+  .profile-main p.text-muted {
+    font-size: 13.5px !important;
+  }
+
+  .profile-main .pedal-card {
+    padding: 16px 14px !important;
+    border-radius: 16px !important;
+  }
+
+  .profile-main .row.g-4 {
+    --bs-gutter-y: 0.75rem;
+  }
+
+  .profile-main .row.g-3 {
+    --bs-gutter-y: 0.5rem;
+  }
+
+  .profile-main .p-3.rounded-3.bg-light.border {
+    padding: 10px 12px !important;
+  }
+
+  .profile-main .form-label {
+    font-size: 13px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .profile-main .form-control,
+  .profile-main .form-select {
+    font-size: 13.5px !important;
+    padding: 7px 12px !important;
+  }
+
+  .profile-form-actions {
+    width: 100%;
+    gap: 8px !important;
+  }
+
+  .profile-form-actions .btn {
+    flex: 1 1 0;
+    padding: 8px 12px !important;
+    font-size: 13px !important;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  /* Booking Checkout Page (pages/booking.html) Mobile Polish */
+  #bookingMainContainer {
+    padding-top: 14px !important;
+    padding-bottom: 24px !important;
+  }
+
+  #bookingMainContainer .checkout-stepper {
+    margin-bottom: 14px !important;
+  }
+
+  #bookingMainContainer .checkout-step .step-circle {
+    width: 30px !important;
+    height: 30px !important;
+    font-size: 12.5px !important;
+  }
+
+  #bookingMainContainer .checkout-step .step-label {
+    font-size: 10.5px !important;
+    line-height: 1.2 !important;
+    text-align: center;
+  }
+
+  #bookingMainContainer .pedal-card {
+    padding: 16px 14px !important;
+    border-radius: 16px !important;
+  }
+
+  #bookingMainContainer .checkout-step-panel h4 {
+    font-size: 17px !important;
+  }
+
+  #bookingMainContainer .checkout-step-panel p.text-muted.small {
+    font-size: 12.5px !important;
+    margin-bottom: 14px !important;
+  }
+
+  #bookingMainContainer .row.g-3 {
+    --bs-gutter-y: 0.65rem;
+  }
+
+  #bookingMainContainer .btn-booking-primary,
+  #bookingMainContainer .btn-pedal-secondary {
+    padding: 9px 14px !important;
+    font-size: 12.5px !important;
+    white-space: nowrap;
+  }
+
+  #bookingMainContainer .d-flex.justify-content-between.align-items-center {
+    gap: 8px;
+  }
+
+  #bookingMainContainer .delivery-selection-card,
+  #bookingMainContainer .payment-method-tile {
+    padding: 12px !important;
+  }
+
+  #bookingMainContainer .booking-bike-preview-img {
+    width: 72px !important;
+    height: 56px !important;
+    object-fit: contain;
+  }
+
+  /* Owner Portal Dashboard Mobile Polish */
+  body.owner-portal-body .owner-welcome-banner {
+    padding: 14px 0 !important;
+  }
+
+  body.owner-portal-body .owner-welcome-banner h2 {
+    font-size: 22px !important;
+  }
+
+  body.owner-portal-body .owner-welcome-banner .btn-host-accent,
+  body.owner-portal-body .owner-welcome-banner .btn-host-outline {
+    padding: 6px 13px !important;
+    font-size: 12.5px !important;
+  }
+
+  body.owner-portal-body main.container-fluid {
+    padding-top: 14px !important;
+    padding-bottom: 24px !important;
+  }
+
+  body.owner-portal-body .owner-stat-card {
+    padding: 12px 10px !important;
+    border-radius: 14px !important;
+    min-height: 0 !important;
+    gap: 4px !important;
+  }
+
+  body.owner-portal-body .owner-stat-card .d-flex.mb-2 {
+    margin-bottom: 4px !important;
+    gap: 4px !important;
+  }
+
+  body.owner-portal-body .owner-stat-icon-bubble {
+    width: 34px !important;
+    height: 34px !important;
+    font-size: 16px !important;
+    border-radius: 10px !important;
+  }
+
+  body.owner-portal-body .owner-stat-card .stat-label {
+    font-size: 10.5px !important;
+  }
+
+  body.owner-portal-body .owner-stat-card .stat-value {
+    font-size: 22px !important;
+    line-height: 1.1 !important;
+    margin-bottom: 4px !important;
+  }
+
+  body.owner-portal-body .owner-stat-card .badge {
+    font-size: 10px !important;
+    padding: 2px 6px !important;
+  }
+
+  /* Owner My Bikes Mobile Fleet Cards */
+  body.owner-portal-body .fleet-table-card {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  body.owner-portal-body .fleet-table-card > .p-3.px-4 {
+    padding: 12px 14px !important;
+    border-radius: 14px !important;
+    border: 1px solid #ede3d7 !important;
+    margin-bottom: 10px;
+  }
+
+  body.owner-portal-body .fleet-table-card .table-responsive {
+    overflow-x: visible !important;
+  }
+
+  body.owner-portal-body .fleet-table thead {
+    display: none !important;
+  }
+
+  body.owner-portal-body .fleet-table,
+  body.owner-portal-body .fleet-table tbody,
+  body.owner-portal-body .fleet-table tr,
+  body.owner-portal-body .fleet-table td {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  body.owner-portal-body .fleet-table tbody tr {
+    background: #ffffff;
+    border: 1px solid #ede3d7;
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(35, 27, 24, 0.04);
+  }
+
+  body.owner-portal-body .fleet-table tbody tr:has(td[colspan]) {
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  body.owner-portal-body .fleet-table tbody td {
+    border: none !important;
+    padding: 4px 0 !important;
+    text-align: left !important;
+  }
+
+  body.owner-portal-body .fleet-table tbody td:first-child {
+    padding-bottom: 8px !important;
+    margin-bottom: 6px;
+    border-bottom: 1px solid #f1eae0 !important;
+  }
+
+  body.owner-portal-body .fleet-table tbody td:nth-child(2),
+  body.owner-portal-body .fleet-table tbody td:nth-child(3) {
+    display: inline-block !important;
+    width: auto !important;
+    margin-right: 6px;
+  }
+
+  body.owner-portal-body .fleet-table tbody td:nth-child(4),
+  body.owner-portal-body .fleet-table tbody td:nth-child(5),
+  body.owner-portal-body .fleet-table tbody td:nth-child(6) {
+    display: inline-flex !important;
+    width: auto !important;
+    align-items: center;
+    margin-right: 12px;
+    margin-top: 6px;
+  }
+
+  body.owner-portal-body .fleet-table tbody td:last-child {
+    margin-top: 10px;
+    padding-top: 10px !important;
+    border-top: 1px dashed #e2e8f0 !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+    gap: 8px !important;
+    flex-wrap: wrap;
+  }
+
+  body.owner-portal-body .fleet-table tbody td[colspan] {
+    display: block !important;
+    width: 100% !important;
+    text-align: center !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+
+  /* Owner Add Bike Form Mobile Polish */
+  body.owner-portal-body .owner-form-card {
+    padding: 16px 14px !important;
+    border-radius: 16px !important;
+  }
+
+  body.owner-portal-body .owner-form-card h5 {
+    font-size: 16px !important;
+  }
+
+  body.owner-portal-body .owner-form-card .rounded-circle,
+  body.owner-portal-body .owner-form-card .rounded-3 {
+    flex-shrink: 0;
+  }
+
+  body.owner-portal-body .owner-form-card select.form-select {
+    padding-right: 28px !important;
+    text-overflow: ellipsis;
+  }
+
+  body.owner-portal-body .photo-upload-box {
+    padding: 14px 10px !important;
+  }
+
+  body.owner-portal-body .add-bike-form-actions {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px !important;
+  }
+
+  body.owner-portal-body .add-bike-form-actions > a,
+  body.owner-portal-body .add-bike-form-actions > button[type="submit"] {
+    width: 100%;
+    padding: 8px 10px !important;
+    font-size: 13px !important;
+    text-align: center;
+  }
+
+  body.owner-portal-body .add-bike-form-actions #btnCreateAndSubmitVehicle {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 10px 14px !important;
+    font-size: 14px !important;
+  }
+
+  /* Owner Rental Requests Scrollable Status Strip & Search */
+  body.owner-portal-body .host-booking-tabs-bar {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px !important;
+    padding: 6px !important;
+    width: 100% !important;
+  }
+
+  body.owner-portal-body .host-booking-tabs-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  body.owner-portal-body .host-booking-tab {
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+    font-size: 12.5px !important;
+    padding: 6px 10px !important;
+  }
+
+  body.owner-portal-body .owner-bookings-search-wrap {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  /* Owner Vehicle Ops Modal (Photos, Docs, Availability, Maintenance, Damage) */
+  #ownerVehicleOpsModal .modal-header {
+    padding: 12px 14px !important;
+  }
+
+  #ownerVehicleOpsModal .modal-header .rounded-3 {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  #ownerVehicleOpsModal #opsModalVehicleTitle {
+    font-size: 16px !important;
+    line-height: 1.25 !important;
+  }
+
+  #ownerVehicleOpsModal .modal-body {
+    padding: 14px !important;
+  }
+
+  #ownerVehicleOpsModal #ownerOpsTabs {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px !important;
+    padding-bottom: 10px !important;
+    margin-bottom: 14px !important;
+  }
+
+  #ownerVehicleOpsModal #ownerOpsTabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  #ownerVehicleOpsModal #ownerOpsTabs .nav-item {
+    flex-shrink: 0;
+  }
+
+  #ownerVehicleOpsModal #ownerOpsTabs .nav-link {
+    white-space: nowrap !important;
+    font-size: 12.5px !important;
+    padding: 6px 12px !important;
+  }
+
+  #ownerVehicleOpsModal .owner-ops-panel {
+    padding: 12px !important;
+    margin-bottom: 14px !important;
+  }
+
+  #ownerDocPreviewModal .modal-header {
+    padding: 10px 12px !important;
+    gap: 8px !important;
+  }
+
+  #ownerDocPreviewModal #ownerDocPreviewTitle {
+    font-size: 14px !important;
+  }
+
   .portal-sidebar {
     width: 100% !important;
     position: static !important;
@@ -1189,4 +1962,639 @@ body.home-page .mobile-drawer-link.active {
     font-size: 13.6px;
     color: var(--slate-medium);
   }
+
+  /* =========================================================
+     ADMIN PORTAL OVERVIEW MOBILE (admin-dashboard.html)
+     ========================================================= */
+  body.admin-body .admin-navbar {
+    padding: 8px 0 !important;
+  }
+
+  body.admin-body .admin-welcome-banner {
+    padding: 14px 0 !important;
+  }
+
+  body.admin-body .admin-role-badge {
+    font-size: 10.5px !important;
+    padding: 4px 10px !important;
+    line-height: 1.35 !important;
+  }
+
+  body.admin-body .admin-header-title {
+    font-size: 22px !important;
+    line-height: 1.2 !important;
+    margin-bottom: 6px !important;
+  }
+
+  body.admin-body .admin-header-subtitle {
+    font-size: 12.8px !important;
+    margin-bottom: 10px !important;
+  }
+
+  body.admin-body .admin-welcome-banner .btn-admin-primary,
+  body.admin-body .admin-welcome-banner .btn-admin-outline {
+    padding: 8px 12px !important;
+    font-size: 12.5px !important;
+  }
+
+  body.admin-body .admin-kpi-card {
+    padding: 12px 10px !important;
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+  }
+
+  body.admin-body .admin-kpi-icon {
+    width: 36px !important;
+    height: 36px !important;
+    font-size: 16px !important;
+    margin-bottom: 8px !important;
+  }
+
+  body.admin-body .admin-kpi-value {
+    font-size: 20px !important;
+  }
+
+  body.admin-body .admin-kpi-label {
+    font-size: 11px !important;
+  }
+
+  body.admin-body .admin-kpi-trend {
+    font-size: 11px !important;
+  }
+
+  body.admin-body .admin-card {
+    padding: 14px 12px !important;
+    border-radius: 14px !important;
+  }
+
+  body.admin-body .admin-card-title {
+    font-size: 15px !important;
+    line-height: 1.3 !important;
+  }
+
+  body.admin-body .admin-card-subtitle {
+    font-size: 12.2px !important;
+  }
+
+  /* Approvals Desk Mobile Alignment */
+  body.admin-body .approvals-desk-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    padding: 12px !important;
+  }
+
+  body.admin-body .approvals-desk-row > div:last-child {
+    margin-left: 0 !important;
+    width: 100% !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+
+  body.admin-body .approvals-desk-row > div:last-child .text-end {
+    text-align: left !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+
+  body.admin-body .approvals-desk-row .approval-actions {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  body.admin-body .approvals-desk-row .approval-actions .btn {
+    flex: 1 1 0 !important;
+    justify-content: center !important;
+    padding: 7px 10px !important;
+    font-size: 12.5px !important;
+  }
+
+  /* Live Bookings & Financial Audit Table Mobile Fix (prevents horizontal clipping) */
+  body.admin-body .admin-table {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  body.admin-body .admin-table thead {
+    display: none !important;
+  }
+
+  body.admin-body .admin-table tbody,
+  body.admin-body .admin-table tr,
+  body.admin-body .admin-table td {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  body.admin-body .admin-table td[colspan] {
+    padding: 20px 10px !important;
+    white-space: normal !important;
+  }
+
+  /* Safety & Escrow Governance Single-Line Pills */
+  body.admin-body .compliance-check-item {
+    gap: 10px !important;
+    padding: 9px 0 !important;
+  }
+
+  body.admin-body .compliance-check-item > span:first-child {
+    font-size: 12.5px !important;
+    line-height: 1.35 !important;
+  }
+
+  body.admin-body .compliance-badge-ok,
+  body.admin-body .compliance-badge-neutral {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    font-size: 11px !important;
+    padding: 4px 9px !important;
+  }
+
+  /* Admin Compact Footer */
+  body.admin-body .admin-footer {
+    padding: 14px 0 !important;
+    font-size: 11.5px !important;
+    text-align: center !important;
+  }
+
+  body.admin-body .admin-footer .d-flex {
+    justify-content: center !important;
+    gap: 6px !important;
+  }
+
+  /* =========================================================
+     ADMIN CUSTOMERS DIRECTORY MOBILE (admin-customers.html)
+     ========================================================= */
+  body.admin-body .admin-kpi-card .kpi-header {
+    gap: 6px !important;
+    margin-bottom: 6px !important;
+  }
+
+  body.admin-body .admin-kpi-card .kpi-title {
+    font-size: 10.5px !important;
+    line-height: 1.25 !important;
+  }
+
+  body.admin-body .admin-kpi-card .kpi-value {
+    font-size: 20px !important;
+    line-height: 1.15 !important;
+  }
+
+  body.admin-body .admin-kpi-card .kpi-icon-wrap {
+    width: 34px !important;
+    height: 34px !important;
+    font-size: 15px !important;
+    flex-shrink: 0 !important;
+  }
+
+  body.admin-body .admin-kpi-card .kpi-footer {
+    font-size: 10.8px !important;
+  }
+
+  body.admin-body .admin-card-header {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+
+  body.admin-body .admin-card-header > .d-flex {
+    width: 100% !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  body.admin-body .admin-pill-group {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+    width: 100% !important;
+  }
+
+  body.admin-body .admin-pill-btn {
+    flex: 1 1 30% !important;
+    text-align: center !important;
+    font-size: 11.8px !important;
+    padding: 6px 6px !important;
+    white-space: nowrap !important;
+  }
+
+  body.admin-body #adminCustAreaFilter,
+  body.admin-body .admin-area-dropdown {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  /* Compact 2-column Grid Card per Customer / Host / Bike Row */
+  body.admin-body #adminCustomersTbody tr,
+  body.admin-body #adminOwnersTbody tr,
+  body.admin-body #adminBikesTbody tr {
+    display: grid !important;
+    grid-template-columns: 1fr auto;
+    gap: 6px 10px;
+    align-items: center;
+    padding: 12px !important;
+    margin-bottom: 10px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+  }
+
+  body.admin-body #adminCustomersTbody td,
+  body.admin-body #adminOwnersTbody td,
+  body.admin-body #adminBikesTbody td {
+    padding: 0 !important;
+    border: none !important;
+  }
+
+  body.admin-body #adminCustomersTbody td[colspan],
+  body.admin-body #adminOwnersTbody td[colspan],
+  body.admin-body #adminBikesTbody td[colspan] {
+    grid-column: 1 / -1 !important;
+    padding: 20px 10px !important;
+  }
+
+  body.admin-body #adminCustomersTbody td:nth-child(1),
+  body.admin-body #adminOwnersTbody td:nth-child(1),
+  body.admin-body #adminBikesTbody td:nth-child(1) {
+    grid-column: 1 / 2;
+    grid-row: 1;
+  }
+
+  body.admin-body #adminCustomersTbody td:nth-child(5),
+  body.admin-body #adminOwnersTbody td:nth-child(5),
+  body.admin-body #adminBikesTbody td:nth-child(5) {
+    grid-column: 2 / 3;
+    grid-row: 1;
+    justify-self: end;
+    text-align: right !important;
+  }
+
+  body.admin-body #adminCustomersTbody td:nth-child(5) > .d-flex,
+  body.admin-body #adminOwnersTbody td:nth-child(5) > .d-flex,
+  body.admin-body #adminBikesTbody td:nth-child(5) > .d-flex {
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    gap: 2px !important;
+  }
+
+  body.admin-body #adminCustomersTbody td:nth-child(2),
+  body.admin-body #adminOwnersTbody td:nth-child(2),
+  body.admin-body #adminBikesTbody td:nth-child(2) {
+    grid-column: 1 / 2;
+    grid-row: 2;
+  }
+
+  body.admin-body #adminCustomersTbody td:nth-child(3),
+  body.admin-body #adminOwnersTbody td:nth-child(3),
+  body.admin-body #adminBikesTbody td:nth-child(3) {
+    grid-column: 2 / 3;
+    grid-row: 2;
+    justify-self: end;
+  }
+
+  body.admin-body #adminCustomersTbody td:nth-child(4),
+  body.admin-body #adminOwnersTbody td:nth-child(4),
+  body.admin-body #adminBikesTbody td:nth-child(4) {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    border-top: 1px dashed #e2e8f0 !important;
+    padding-top: 6px !important;
+    margin-top: 2px;
+  }
+
+  body.admin-body #adminCustomersTbody td:nth-child(6),
+  body.admin-body #adminOwnersTbody td:nth-child(6),
+  body.admin-body #adminBikesTbody td:nth-child(6) {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    text-align: left !important;
+    padding-top: 4px !important;
+  }
+
+  body.admin-body #adminCustomersTbody td:nth-child(6) > .d-inline-flex,
+  body.admin-body #adminOwnersTbody td:nth-child(6) > .d-inline-flex,
+  body.admin-body #adminBikesTbody td:nth-child(6) > .d-inline-flex {
+    display: flex !important;
+    width: 100% !important;
+    gap: 8px !important;
+  }
+
+  body.admin-body #adminCustomersTbody td:nth-child(6) .btn-toggle-user-status,
+  body.admin-body #adminOwnersTbody td:nth-child(6) > .d-inline-flex > .btn:first-child,
+  body.admin-body #adminBikesTbody td:nth-child(6) > .d-inline-flex > .btn:first-child {
+    flex: 1 1 0 !important;
+    justify-content: center !important;
+  }
+
+  body.admin-body #customerDetailsModal .modal-body,
+  body.admin-body #hostDetailsModal .modal-body,
+  body.admin-body #bikeInspectionModal .modal-body {
+    padding: 16px !important;
+  }
+
+  /* Admin Vehicle Verification & Documents Modal (#adminVehicleVerifyModal) */
+  body.admin-body #adminVehicleVerifyModal .modal-header {
+    padding: 12px 14px !important;
+  }
+
+  body.admin-body #adminVehicleVerifyModal .modal-header > .d-flex > div:first-child {
+    width: 34px !important;
+    height: 34px !important;
+  }
+
+  body.admin-body #adminVehicleVerifyModal .modal-header > .d-flex > div:first-child i {
+    font-size: 15px !important;
+  }
+
+  body.admin-body #adminVehicleVerifyModal #adminVerifyVehicleTitle {
+    font-size: 15px !important;
+  }
+
+  body.admin-body #adminVehicleVerifyModal .modal-body {
+    padding: 12px !important;
+  }
+
+  body.admin-body #adminVehicleVerifyModal .modal-body > div:first-child {
+    padding: 12px !important;
+    margin-bottom: 14px !important;
+  }
+
+  body.admin-body #adminVehicleVerifyModal #adminDecisionReasonInput {
+    margin-bottom: 10px !important;
+    font-size: 12.8px !important;
+    padding: 7px 10px !important;
+  }
+
+  body.admin-body #adminVehicleVerifyModal .modal-body > div:first-child .d-flex.flex-wrap {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 6px !important;
+  }
+
+  body.admin-body #adminVehicleVerifyModal .btn-admin-vehicle-decision[data-action="approve"] {
+    grid-column: 1 / -1 !important;
+  }
+
+  body.admin-body #adminVehicleVerifyModal .btn-admin-vehicle-decision {
+    width: 100% !important;
+    padding: 6px 8px !important;
+    font-size: 11.8px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  body.admin-body #adminVerifyDocsList > div {
+    padding: 10px !important;
+    gap: 8px !important;
+  }
+
+  body.admin-body #adminVerifyDocsList > div > div:first-child {
+    width: 100% !important;
+    gap: 10px !important;
+  }
+
+  body.admin-body #adminVerifyDocsList > div > div:first-child > div:first-child {
+    width: 30px !important;
+    height: 30px !important;
+  }
+
+  body.admin-body #adminVerifyDocsList > div > div:first-child > div:first-child i {
+    font-size: 14px !important;
+  }
+
+  body.admin-body #adminVerifyDocsList > div > div:first-child > div:last-child {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+
+  body.admin-body #adminVerifyDocsList > div > div:first-child > div:last-child > div:first-child {
+    font-size: 12.5px !important;
+    justify-content: space-between !important;
+  }
+
+  body.admin-body #adminVerifyDocsList > div > div:first-child > div:last-child > div:last-child {
+    font-size: 11px !important;
+    word-break: break-all !important;
+  }
+
+  body.admin-body #adminVerifyDocsList > div > div:last-child {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 6px !important;
+  }
+
+  body.admin-body #adminVerifyDocsList > div > div:last-child .btn {
+    padding: 5px 6px !important;
+    font-size: 11.5px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  body.admin-body #adminVerifyHistoryList .admin-timeline-item {
+    padding: 10px !important;
+  }
+
+  /* Admin Bookings Directory Mobile Cards (#adminBookingsTbody) */
+  body.admin-body #adminBookingsTbody tr {
+    display: grid !important;
+    grid-template-columns: 1fr auto;
+    gap: 6px 10px;
+    align-items: center;
+    padding: 12px !important;
+    margin-bottom: 10px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+  }
+
+  body.admin-body #adminBookingsTbody td {
+    padding: 0 !important;
+    border: none !important;
+  }
+
+  body.admin-body #adminBookingsTbody td[colspan] {
+    grid-column: 1 / -1 !important;
+    padding: 20px 10px !important;
+  }
+
+  body.admin-body #adminBookingsTbody td:nth-child(1) {
+    grid-column: 1 / 2;
+    grid-row: 1;
+  }
+
+  body.admin-body #adminBookingsTbody td:nth-child(6) {
+    grid-column: 2 / 3;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  body.admin-body #adminBookingsTbody td:nth-child(2) {
+    grid-column: 1 / 2;
+    grid-row: 2;
+  }
+
+  body.admin-body #adminBookingsTbody td:nth-child(5) {
+    grid-column: 2 / 3;
+    grid-row: 2;
+    justify-self: end;
+    text-align: right !important;
+  }
+
+  body.admin-body #adminBookingsTbody td:nth-child(3) {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    border-top: 1px dashed #e2e8f0 !important;
+    padding-top: 6px !important;
+  }
+
+  body.admin-body #adminBookingsTbody td:nth-child(4) {
+    grid-column: 1 / -1;
+    grid-row: 4;
+  }
+
+  body.admin-body #adminBookingsTbody td:nth-child(7) {
+    grid-column: 1 / -1;
+    grid-row: 5;
+    text-align: left !important;
+    padding-top: 4px !important;
+  }
+
+  body.admin-body #adminBookingsTbody td:nth-child(7) .btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  body.admin-body #bookingAuditModal .modal-body {
+    padding: 16px !important;
+  }
+
+  /* =========================================================
+     ADMIN ANALYTICS & REPORTS MOBILE (admin-reports.html)
+     ========================================================= */
+  body.admin-body .admin-card-header > .badge,
+  body.admin-body .admin-card-header > span.badge {
+    align-self: flex-start !important;
+    width: auto !important;
+  }
+
+  body.admin-body .admin-card .d-flex.justify-content-between.mb-1 {
+    font-size: 12.2px !important;
+    gap: 8px !important;
+    align-items: center !important;
+  }
+
+  body.admin-body .admin-card .d-flex.justify-content-between.mb-1 > span:last-child {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+
+  body.admin-body #topBikesReportList .list-group-item {
+    padding: 10px 0 !important;
+    gap: 8px !important;
+  }
+
+  body.admin-body #topBikesReportList .list-group-item > .d-flex {
+    gap: 8px !important;
+    min-width: 0 !important;
+  }
+
+  body.admin-body #topBikesReportList .list-group-item > .d-flex > span:first-child {
+    width: 22px !important;
+    font-size: 15px !important;
+    flex-shrink: 0 !important;
+  }
+
+  body.admin-body #topBikesReportList .list-group-item h6 {
+    font-size: 13px !important;
+  }
+
+  body.admin-body #topBikesReportList .list-group-item small {
+    font-size: 11px !important;
+  }
+
+  body.admin-body #topBikesReportList .list-group-item .text-end {
+    flex-shrink: 0 !important;
+  }
+
+  body.admin-body #topBikesReportList .list-group-item .badge {
+    white-space: nowrap !important;
+    font-size: 11px !important;
+    padding: 3px 8px !important;
+  }
+
+  body.admin-body .admin-card .table {
+    font-size: 12.5px !important;
+  }
+
+  body.admin-body .admin-card .table td:last-child {
+    white-space: nowrap !important;
+  }
+}
+
+/* Admin Custom Area Dropdown Popup (All Viewports) */
+body.admin-body .admin-area-dropdown-btn {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+  min-width: 185px;
+}
+
+body.admin-body .admin-area-dropdown-btn:hover,
+body.admin-body .admin-area-dropdown-btn:focus {
+  border-color: #15803d;
+  background: #ffffff;
+  color: #1e293b;
+  box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.12);
+}
+
+body.admin-body .admin-area-dropdown-menu {
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+  padding: 6px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+body.admin-body .admin-area-dropdown-menu .dropdown-item {
+  border-radius: 9px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+body.admin-body .admin-area-dropdown-menu .dropdown-item:hover,
+body.admin-body .admin-area-dropdown-menu .dropdown-item.active {
+  background: rgba(21, 128, 61, 0.1);
+  color: #15803d;
+}
+
+/* Admin Mobile Drawer Green Theme (applies < 1200px) */
+body.admin-body #adminMobileDrawer .mobile-drawer-link {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+body.admin-body #adminMobileDrawer .mobile-drawer-link:hover,
+body.admin-body #adminMobileDrawer .mobile-drawer-link.active {
+  background: rgba(21, 128, 61, 0.1) !important;
+  color: #15803d !important;
+}
+
+body.admin-body #adminMobileDrawer .mobile-drawer-link.text-danger:hover {
+  background: rgba(220, 38, 38, 0.08) !important;
+  color: #dc2626 !important;
 }
