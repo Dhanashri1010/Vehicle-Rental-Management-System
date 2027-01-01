@@ -90,9 +90,9 @@ public class VehicleService {
         Vehicle vehicle = new Vehicle();
         // The owner always comes from the verified token, never from the request
         vehicle.setOwnerId(user.getUserId());
-        applyDetails(vehicle, request, registrationNumber);
-        applyCollections(vehicle, request);
-        vehicle = vehicleRepository.save(vehicle);
+        applyDetails(vehicle, request, registrationNumber); // apply's vehicle basic information
+        applyCollections(vehicle, request); // apply's vehicle purposes and features
+        vehicle = vehicleRepository.save(vehicle); // save's the vehicle
 
         applySections(vehicle, request);
         if (request.getPricing() != null) {
@@ -178,6 +178,9 @@ public class VehicleService {
                     "Only vehicles in NOT_SUBMITTED, REJECTED or CORRECTION_REQUESTED state can be submitted");
         }
 
+
+        // Ensures pricing, at least one public photo, and valid RC, Insurance,
+        // and (for non-EV) PUC documents exist before admin submission.
         validateReadyForSubmission(vehicle);
 
         HistoryEventType eventType = oldVerification == VerificationStatus.NOT_SUBMITTED

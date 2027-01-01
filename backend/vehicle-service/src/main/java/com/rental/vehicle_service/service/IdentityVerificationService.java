@@ -10,7 +10,7 @@ import feign.FeignException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
-@Slf4j
+@Slf4j // Lombok annotation that automatically creates a log object
 @Service
 public class IdentityVerificationService {
 
